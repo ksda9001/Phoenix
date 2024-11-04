@@ -9,16 +9,19 @@
     <version>1.0</version>
 
     <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-        <spring-boot.version>2.3.7.RELEASE</spring-boot.version>
-        <druid.version>1.2.11</druid.version>
-        <pagehelper.version>1.4.2</pagehelper.version>
-        <mybatis-plus.version>3.5.2</mybatis-plus.version>
-        <mybatis.version>2.2.2</mybatis.version>
-        <fastjson2.version>2.0.23</fastjson2.version>
+        <spring-boot.version>3.3.5</spring-boot.version>
+        <druid.version>1.2.23</druid.version>
+        <pagehelper.version>2.1.0</pagehelper.version>
+        <mybatis-plus.version>3.5.9</mybatis-plus.version>
+        <mybatis.version>3.0.3</mybatis.version>
+        <fastjson2.version>2.0.53</fastjson2.version>
+        <shiro.version>2.0.1</shiro.version>
+        <mybatis-compiler.version>3.13.0</mybatis-compiler.version>
+        <spring-boot-maven.version>3.3.5</spring-boot-maven.version>
     </properties>
 
     <dependencies>
@@ -41,6 +44,12 @@
             <scope>runtime</scope>
             <optional>true</optional>
         </dependency>
+        <!-- pagehelper分页依赖 -->
+        <dependency>
+            <groupId>com.github.pagehelper</groupId>
+            <artifactId>pagehelper-spring-boot-starter</artifactId>
+            <version>${pagehelper.version}</version>
+        </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
@@ -50,6 +59,12 @@
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
             <scope>runtime</scope>
+        </dependency>
+        <!-- Shiro依赖 -->
+        <dependency>
+            <groupId>org.apache.shiro</groupId>
+            <artifactId>shiro-spring-boot-starter</artifactId>
+            <version>${shiro.version}</version>
         </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
@@ -83,12 +98,41 @@
             <artifactId>junit</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>org.projectlombok</groupId>
-            <artifactId>lombok</artifactId>
-            <version>1.18.16</version>
-            <scope>provided</scope>
-        </dependency>
     </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${mybatis-compiler.version}</version>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+                <version>${spring-boot-maven.version}</version>
+                <configuration>
+                    <mainClass>com.phoenix.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
 </project>
