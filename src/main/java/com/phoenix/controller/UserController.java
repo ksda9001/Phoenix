@@ -56,21 +56,38 @@ public class UserController {
             //进行Shiro认证
             subject.login(new UsernamePasswordToken(username, password));
             Users userEntity = userService.selectUserByUsername(username);
-            //置空防止前台捕获？
+            //置空防止前台捕获
             userEntity.setPassword(null);
             user.setSalt(null);
             httpServletRequest.getSession().setAttribute("user", userEntity);
             if (userEntity.getRole().equals("user")) {
-                return "redirect:/shift";
+                return "user/general";
             }
+            //已在ShiroConfig中进行权限校验
             return "control/index";
         }
         model.addAttribute("loginmsg", "用户名或密码错误");
         return "control/login";
     }
 
-    @GetMapping("/shift")
-    public ModelAndView shift() {
-        return new ModelAndView("redirect:http://127.0.0.1:8080");
+    @PostMapping("/userEdit")
+    public String userEdit(Model model, Users user, String userPassword2) {
+        //后端密码校验
+        String password = user.getPassword();
+        if (userPassword2 != null && password != null) {
+            if (!userPassword2.equals(password)) {
+                model.addAttribute("msg", "密码不一致");
+            }
+        }
+        String sw = "userEdit"; //区分注册和修改
+        Boolean edit = userService.register(user, sw);
+        if (edit) {
+            model.addAttribute("msg", "修改成功");
+        } else {
+            model.addAttribute("msg", "修改失败");
+        }
+        //修改完成后将数据带回前端
+        model.addAttribute("user", user);
+        return "/user/userEdit";
     }
 }

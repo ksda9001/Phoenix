@@ -16,14 +16,6 @@ import java.util.Map;
 
 @Configuration
 public class ShiroConfig {
-//    @Bean
-//    @ConditionalOnMissingBean
-//    public DefaultAdvisorAutoProxyCreator defaultAdvisorAutoProxyCreator() {
-//        DefaultAdvisorAutoProxyCreator defaultAAP = new DefaultAdvisorAutoProxyCreator();
-//        defaultAAP.setProxyTargetClass(true);
-//        return defaultAAP;
-//    }
-
     @Bean
     public AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor(SecurityManager securityManager) {
         AuthorizationAttributeSourceAdvisor authorizationAttributeSourceAdvisor = new AuthorizationAttributeSourceAdvisor();
@@ -49,7 +41,7 @@ public class ShiroConfig {
         DefaultShiroFilterChainDefinition chainDefinition = new DefaultShiroFilterChainDefinition();
 
         // 配置角色校验路径
-        //        chainDefinition.addPathDefinition("/admin/**", "authc, roles[admin]");
+        chainDefinition.addPathDefinition("/admin/**", "authc, roles[admin]");
 
         // 配置较为详细的权限校验路径
         //        chainDefinition.addPathDefinition("/docs/**", "authc, perms[document:read]");

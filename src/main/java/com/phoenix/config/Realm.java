@@ -25,7 +25,6 @@ public class Realm extends AuthorizingRealm {
         String username = (String) principalCollection.getPrimaryPrincipal();
         Users userEntity = userService.selectUserByUsername(username);
         //查询用户的角色
-        //TODO 可能存在设计失误
         String role = userEntity.getRole();
         Set<String> permissionSet = new HashSet<String>();
         permissionSet.add(role);

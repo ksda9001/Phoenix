@@ -4,6 +4,7 @@ import com.phoenix.entity.ResponseData;
 import com.phoenix.entity.Users;
 import com.phoenix.service.UserService;
 import com.phoenix.service.AdminService;
+import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.stereotype.Controller;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -17,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
+@RequiresRoles(value = {"admin"})
 @RequestMapping("/admin")
 public class AdminController {
     @Autowired
@@ -24,8 +26,6 @@ public class AdminController {
     @Autowired
     UserService userService;
 
-    //shiro权限校验
-    //@RequiresRoles(value = {"admin"})
     @RequestMapping("/adminList")
     public String adminList(Model model,
                             @RequestParam(value = "keywords", defaultValue = "") String keywords,
