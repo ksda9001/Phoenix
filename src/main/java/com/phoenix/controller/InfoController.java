@@ -33,12 +33,12 @@ public class InfoController {
 
     @PostMapping("/userMemberAdd")
     public String userMemberAdd(Model model, UserMember userMember) {
-
+        Boolean add = userMemberService;
     }
 
     @PostMapping("/groupMemberAdd")
     public String groupMemberAdd(Model model, GroupMember groupMember) {
-
+        Boolean add = groupMemberService;
     }
 
     @RequestMapping("/memberList")
