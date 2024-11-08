@@ -13,4 +13,6 @@ public interface UserMapper {
     Boolean editUser(Users user);
 
     Users getUserByID(String userID);
+
+    Boolean updateUser(Users user);
 }

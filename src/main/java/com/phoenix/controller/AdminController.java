@@ -61,7 +61,6 @@ public class AdminController {
     @PostMapping("/adminAdd")
     public void adminAdd(Model model, Users user, String userPassword2) {
         //此处的用户名校验主要用于向前端提供错误信息
-        //TODO i18n
         if (userService.selectUserByUsername(user.getUserName()) != null) {
             model.addAttribute("msg", "用户名已存在");
         }

@@ -3,6 +3,7 @@ package com.phoenix.controller;
 import com.phoenix.entity.Users;
 import com.phoenix.service.UserService;
 import org.apache.shiro.SecurityUtils;
+import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,11 +20,6 @@ public class CommonController {
         return "control/login";
     }
 
-//    @RequestMapping({"/","/index"})
-//    public String index() {
-//        return "index";
-//    }
-
     @GetMapping("/register")
     public String register() {
         return "control/register";
@@ -32,6 +28,11 @@ public class CommonController {
     @GetMapping("/welcome")
     public String welcome() {
         return "control/welcome";
+    }
+
+    @GetMapping("/userWelcome")
+    public String userWelcome() {
+        return "user/userWelcome";
     }
 
     //系统登出
@@ -47,6 +48,15 @@ public class CommonController {
         Users user = userService.selectUserByID(userID);
         model.addAttribute("user", user);
         return "admin/adminEdit";
+    }
+
+    //区分用于权限管理
+    @GetMapping("/editSelf")
+    public String editSelf(Model model) {
+        Subject currentUser = SecurityUtils.getSubject();
+        Users user = (Users) currentUser.getPrincipal();
+        model.addAttribute("user", user);
+        return "user/userEdit";
     }
 
     @GetMapping("/adminAdd")

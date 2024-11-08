@@ -19,13 +19,4 @@ public interface UserService {
 
     //更新用户信息
     Boolean updateUser(Users user);
-
-    //查找所有用户信息
-    List<Users> selectAllUsers();
-
-    //通过ID删除用户
-    Boolean deleteUserByID(String id);
-
-    //通过用户名删除用户
-    Boolean deleteUserByUsername(String username);
 }

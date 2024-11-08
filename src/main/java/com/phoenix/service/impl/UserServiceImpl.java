@@ -9,6 +9,7 @@ import com.phoenix.entity.Users;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
+
 import java.util.List;
 
 @Service
@@ -21,7 +22,7 @@ public class UserServiceImpl implements UserService {
     public Boolean register(Users user, String sw) {
         //后端校验
         //确保 姓名，密码，电话，邮箱，地址已输入
-        if (StringUtils.isEmpty(user.getPassword()) || StringUtils.isEmpty(user.getUserName()) || StringUtils.isEmpty(user.getUserEmail()) || StringUtils.isEmpty(user.getUserPhone()) || StringUtils.isEmpty(user.getUserAddress())) {
+        if (StringUtils.isEmpty(user.getPassword()) || StringUtils.isEmpty(user.getUserName()) || StringUtils.isEmpty(user.getUserPhone()) || StringUtils.isEmpty(user.getUserNick())) {
             return false;
         }
         //防止用户名重复
@@ -102,23 +103,40 @@ public class UserServiceImpl implements UserService {
         return userMapper.getUserByID(userID);
     }
 
+    //用户修改自己信息
     @Override
     public Boolean updateUser(Users user) {
-        return null;
-    }
-
-    @Override
-    public List<Users> selectAllUsers() {
-        return null;
-    }
-
-    @Override
-    public Boolean deleteUserByID(String id) {
-        return null;
-    }
-
-    @Override
-    public Boolean deleteUserByUsername(String username) {
-        return null;
+        //后端校验
+        //确保 姓名，密码，电话，邮箱，地址已输入
+        if (StringUtils.isEmpty(user.getPassword()) || StringUtils.isEmpty(user.getUserName()) || StringUtils.isEmpty(user.getUserPhone()) || StringUtils.isEmpty(user.getUserNick())) {
+            return false;
+        }
+        //防止用户名重复
+        //Empty != NULL
+        //若为用户修改则不进行校验
+        if (userMapper.getUserByUsername(user.getUserName()) != null) {
+            return false;
+        }
+        //判断是否加盐，如没有则进行加盐
+        if (user.getSalt() == null || user.getSalt().equals("")) {
+            SaltRandom saltRandom = new SaltRandom();
+            ConfPassword confPassword = new ConfPassword();
+            XMLUtil xmlUtil = new XMLUtil();
+            String salt = saltRandom.getRandomSalt();
+            //设置加盐
+            user.setSalt(salt);
+            String password = confPassword.getPassword(user.getPassword(), user.getSalt(), xmlUtil.getText());
+            //设置密码
+            user.setPassword(password);
+        }
+        try {
+            Boolean bo = userMapper.updateUser(user);
+            if (bo) {
+                return true;
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 }

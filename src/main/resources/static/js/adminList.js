@@ -234,11 +234,3 @@ function topage(num){
     // 获取当前路径 URL 然后为路径 url 拼接关键字参数并重新提交
     window.location = window.location.pathname + "?" + keywords + "&pageNum=" + num;
 }
-
-// //搜索（暂时无用）
-//     function search() {
-//         //获取关键字并进行序列化
-//         var keywords = $("input[name=keywords]").serialize();
-//         //获取当前路径URL并拼接关键字
-//         window.location = window.location.pathname + "?" + keywords;
-//     }

@@ -22,14 +22,14 @@ public class UserController {
     @PostMapping("/register")
     public String register(Model model, Users user, String userPassword2) {
         //此处的用户名校验主要用于向前端提供错误信息
-        //TODO i18n
         if (userService.selectUserByUsername(user.getUserName()) != null) {
             model.addAttribute("loginmsg", "用户名已注册");
         }
         //后端密码校验
         String password = user.getPassword();
         if (userPassword2 != null && password != null) {
-            if (!userPassword2.equals(password)) {
+            //密码由6到16位的字母或数字组成
+            if (!userPassword2.equals(password) || userPassword2.length() < 6 || userPassword2.length() > 16) {
                 model.addAttribute("registermsg", "注册失败");
                 return "control/register";
             }
@@ -61,7 +61,7 @@ public class UserController {
             user.setSalt(null);
             httpServletRequest.getSession().setAttribute("user", userEntity);
             if (userEntity.getRole().equals("user")) {
-                return "user/general";
+                return "user/index";
             }
             //已在ShiroConfig中进行权限校验
             return "control/index";
@@ -70,17 +70,17 @@ public class UserController {
         return "control/login";
     }
 
+    //与Admin去分防止用户修改自身权限
     @PostMapping("/userEdit")
-    public String userEdit(Model model, Users user, String userPassword2) {
-        //后端密码校验
+    public String adminEdit(Model model, Users user, String userPassword2) {
+        //后端新密码校验
         String password = user.getPassword();
         if (userPassword2 != null && password != null) {
             if (!userPassword2.equals(password)) {
                 model.addAttribute("msg", "密码不一致");
             }
         }
-        String sw = "userEdit"; //区分注册和修改
-        Boolean edit = userService.register(user, sw);
+        Boolean edit = userService.updateUser(user);
         if (edit) {
             model.addAttribute("msg", "修改成功");
         } else {
@@ -88,6 +88,7 @@ public class UserController {
         }
         //修改完成后将数据带回前端
         model.addAttribute("user", user);
+
         return "/user/userEdit";
     }
 }

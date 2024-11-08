@@ -16,29 +16,35 @@
     <link rel="stylesheet" th:href="@{/h-ui/css/H-ui.min.css}" type="text/css"/>
     <link rel="stylesheet" th:href="@{/h-ui.admin/css/H-ui.admin.css}" type="text/css"/>
     <link rel="stylesheet" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}" type="text/css"/>
-    <link id="skin" rel="stylesheet" th:href="@{/h-ui.admin/skin/red/skin.css}" type="text/css"/>
+    <link id="skin" rel="stylesheet" th:href="@{/h-ui.admin/skin/green/skin.css}" type="text/css"/>
     <link rel="stylesheet" th:href="@{/h-ui.admin/css/style.css}" type="text/css"/>
     <!--[if IE 6]>
     <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
     <script>DD_belatedPNG.fix('*');</script>
     <![endif]-->
-    <title>编辑管理员</title>
+    <title>编辑账户信息</title>
 </head>
 <body>
 <article class="page-container">
     <form class="form form-horizontal" id="form-admin-add" method="post" onsubmit="return passwordCheck()"
-          th:action="@{/templates/admin/adminEdit}">
+          th:action="@{/templates/userEdit}">
         <input class="hidden" name="userID" th:value="${user.userID}">
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3">管理员：</label>
+            <label class="form-label col-xs-4 col-sm-3">用户：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="userName" readonly="readonly" th:value="${user.userName}" type="text">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>密码：</label>
+            <label class="form-label col-xs-4 col-sm-3">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input autocomplete="off" class="input-text" name="password" placeholder="密码"
+                <input type="text" class="input-text" readonly="readonly" name="userNick" th:value="${user.userNick}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>新密码：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input autocomplete="off" class="input-text" name="password" placeholder="密码必须由6到16位的字母或数字组合而成"
                        type="password">
             </div>
         </div>
@@ -50,49 +56,10 @@
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3">角色：</label>
-            <div class="formControls col-xs-8 col-sm-9"> <span class="select-box" style="width:150px;">
-			<select class="select" name="role" size="1">
-				<option th:selected="${user.role=='admin'}" value="admin">管理员</option>
-				<option th:selected="${user.role=='user'}" value="user">用户</option>
-			</select>
-			</span></div>
-        </div>
-        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>手机：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="userPhone" placeholder="请输入11位手机号" th:value="${user.userPhone}"
                        type="text">
-            </div>
-        </div>
-        <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>邮箱：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="userEmail" placeholder="@" th:value="${user.userEmail}" type="text">
-            </div>
-        </div>
-        <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>账户状态：</label>
-            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
-                <select class="select" name="userStatus" size="1">
-                    <option th:selected="${user.userStatus=='enable'}" value="enable">启用</option>
-                    <option th:selected="${user.userStatus=='disable'}" value="disable">停用</option>
-                </select>
-            </div>
-        </div>
-        <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>性别：</label>
-            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
-                <select class="select" name="userSex" size="1">
-                    <option th:selected="${user.userSex=='男'}" value="男">男</option>
-                    <option th:selected="${user.userSex=='女'}" value="女">女</option>
-                </select>
-            </div>
-        </div>
-        <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>地址：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="userAddress" th:value="${user.userAddress}" type="text">
             </div>
         </div>
         <div class="row cl">

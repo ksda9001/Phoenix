@@ -1,15 +1,24 @@
 function passwordCheck() {
+    var userName = document.getElementsByName("userName")[0].value;
+    var userNick = document.getElementsByName("userNick")[0].value;
     var userPassword = document.getElementsByName("password")[0].value;
     var userPassword2 = document.getElementsByName("userPassword2")[0].value;
     var tel = document.getElementsByName("userPhone")[0].value;
-    var email = document.getElementsByName("userEmail")[0].value;
-    var reg = /^([a-zA-Z]|[0-9])(\w|\-)+@[a-zA-Z0-9]+\.([a-zA-Z]{2,4})$/;
-    if (userPassword !== userPassword2) {
-        alert("密码不一致！");
+    const check = /^[a-zA-Z0-9]{6,16}$/;
+    if (userName == null) {
+        alert("用户名不能为空！");
         return false;
     }
-    if (!(reg.test(email))) {
-        alert("邮箱格式不正确!");
+    if (userNick == null) {
+        alert("姓名不能为空！");
+        return false;
+    }
+    if (!check.test(password)) {
+        alert("密码必须是6到16位的字母或数字组合！");
+        return false;
+    }
+    if (userPassword !== userPassword2) {
+        alert("密码不一致！");
         return false;
     }
     if (tel.length !== 11) {

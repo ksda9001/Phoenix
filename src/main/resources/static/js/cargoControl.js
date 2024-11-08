@@ -1,4 +1,4 @@
-//页面载入完后即启动
+/页面载入完后即启动
 window.onload = function () {
     //复选框
     var all = document.querySelector('#all');

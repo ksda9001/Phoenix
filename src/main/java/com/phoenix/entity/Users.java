@@ -15,12 +15,7 @@ public class Users implements Serializable {
     private String userName;
     private String password;
     private String userNick;
-    private String userHead; //头像
-    private String userSex;
-    private String userAddress;
     private String userPhone;
-    private String userEmail;
-    private Date userBirthday;
     private String salt; //加盐
     //安全验证问题
     private String safeQuestion1;
