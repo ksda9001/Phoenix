@@ -11,8 +11,6 @@
     <script type="text/javascript" th:src="@{/lib/html5shiv.js}"></script>
     <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
     <![endif]-->
-    <script type="text/javascript" th:src="@{/js/register.js}"></script>
-    <script type="text/javascript" th:src="@{/js/adminList.js}"></script>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui/css/H-ui.min.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/H-ui.admin.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}"/>
@@ -22,12 +20,11 @@
     <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
     <script>DD_belatedPNG.fix('*');</script>
     <![endif]-->
-    <title>添加管理员</title>
+    <title>未央区羽毛球协会团体会员登记表</title>
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-admin-add" th:action="@{/templates/admin/adminAdd}" method="post"
-          onsubmit="return passwordCheck()">
+    <form class="form form-horizontal" id="form-admin-add" th:action="@{/templates/info/groupMemberAdd}" method="post">
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>管理员：</label>
             <div class="formControls col-xs-8 col-sm-9">
