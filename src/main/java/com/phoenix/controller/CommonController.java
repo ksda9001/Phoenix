@@ -63,4 +63,14 @@ public class CommonController {
     public String adminAdd() {
         return "admin/adminAdd";
     }
+
+    @GetMapping("/memberInfo")
+    public String memberInfo() {
+        return "user/memberInfo";
+    }
+
+    @GetMapping("/groupInfo")
+    public String groupInfo() {
+        return "user/groupInfo";
+    }
 }

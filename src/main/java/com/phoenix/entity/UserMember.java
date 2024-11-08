@@ -1,0 +1,25 @@
+package com.phoenix.entity;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+import java.io.Serializable;
+import java.util.Date;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class UserMember implements Serializable {
+    private Integer infoID;
+    private String userName;
+    private String userSex;
+    private Date userBirthday;
+    private String userEthnicity;
+    private String userParty;
+    private String userWork;
+    private String userPhone;
+    private String userBirthPlace;
+    private String userResume;
+    private String reviewComments;
+}
