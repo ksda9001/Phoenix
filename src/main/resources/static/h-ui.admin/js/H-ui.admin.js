@@ -106,7 +106,6 @@ function creatIframe(href,titleName){
 
 	show_nav.find('li').removeClass("active");
 	show_nav.append('<li class="active"><span data-href="'+href+'">'+titleName+'</span><i></i><em></em></li>');
-  console.log('1');
 
   show_nav.find('li').contextMenu('Huiadminmenu', {
     bindings: {

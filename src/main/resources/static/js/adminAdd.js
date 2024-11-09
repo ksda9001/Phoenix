@@ -17,10 +17,6 @@ $(function () {
             },
             userPassword2: {
                 required: true,
-                equalTo: "#password"
-            },
-            userSex: {
-                required: true,
             },
             userPhone: {
                 required: true,

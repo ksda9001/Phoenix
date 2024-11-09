@@ -59,7 +59,8 @@ public class CommonController {
     @GetMapping("/editSelf")
     public String editSelf(Model model) {
         Subject currentUser = SecurityUtils.getSubject();
-        Users user = (Users) currentUser.getPrincipal();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
         model.addAttribute("user", user);
         return "user/userEdit";
     }

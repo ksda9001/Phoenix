@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -113,8 +114,8 @@ public class UserServiceImpl implements UserService {
         }
         //防止用户名重复
         //Empty != NULL
-        //若为用户修改则不进行校验
-        if (userMapper.getUserByUsername(user.getUserName()) != null) {
+        Users userCheck = userMapper.getUserByUsername(user.getUserName());
+        if (userCheck != null && !Objects.equals(userCheck.getUserID(), user.getUserID())) {
             return false;
         }
         //判断是否加盐，如没有则进行加盐

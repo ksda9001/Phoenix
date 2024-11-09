@@ -60,6 +60,7 @@ public class UserController {
             userEntity.setPassword(null);
             user.setSalt(null);
             httpServletRequest.getSession().setAttribute("user", userEntity);
+            model.addAttribute("user",user);
             if (userEntity.getRole().equals("user")) {
                 return "user/index";
             }
@@ -83,6 +84,8 @@ public class UserController {
         Boolean edit = userService.updateUser(user);
         if (edit) {
             model.addAttribute("msg", "修改成功");
+            SecurityUtils.getSubject().logout();
+            return "control/login";
         } else {
             model.addAttribute("msg", "修改失败");
         }

@@ -158,11 +158,9 @@
                     <target>21</target>
                     <compilerArgs>
                         <parameters>true</parameters>
-                    </compilerArgs>
-                    <encoding>UTF-8</encoding>
-                    <compilerArgs>
                         <arg>-parameters</arg>
                     </compilerArgs>
+                    <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
             <plugin>

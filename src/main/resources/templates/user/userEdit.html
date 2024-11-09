@@ -12,7 +12,6 @@
     <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
     <![endif]-->
     <script th:src="@{/js/register.js}" type="text/javascript"></script>
-    <script th:src="@{/js/adminList.js}" type="text/javascript"></script>
     <link rel="stylesheet" th:href="@{/h-ui/css/H-ui.min.css}" type="text/css"/>
     <link rel="stylesheet" th:href="@{/h-ui.admin/css/H-ui.admin.css}" type="text/css"/>
     <link rel="stylesheet" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}" type="text/css"/>
@@ -27,36 +26,37 @@
 <body>
 <article class="page-container">
     <form class="form form-horizontal" id="form-admin-add" method="post" onsubmit="return passwordCheck()"
-          th:action="@{/templates/userEdit}">
+          th:action="@{/userEdit}">
         <input class="hidden" name="userID" th:value="${user.userID}">
+        <br><br>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3">用户：</label>
+            <label class="form-label col-xs-4 col-sm-2">用户：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="userName" readonly="readonly" th:value="${user.userName}" type="text">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3">姓名：</label>
+            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" readonly="readonly" name="userNick" th:value="${user.userNick}">
+                <input type="text" class="input-text" name="userNick" th:value="${user.userNick}">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>新密码：</label>
+            <label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>新密码：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input autocomplete="off" class="input-text" name="password" placeholder="密码必须由6到16位的字母或数字组合而成"
                        type="password">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>确认密码：</label>
+            <label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>确认密码：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input autocomplete="off" class="input-text" name="userPassword2" placeholder="确认新密码"
                        type="password">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-3"><span class="c-red">*</span>手机：</label>
+            <label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>手机号：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="userPhone" placeholder="请输入11位手机号" th:value="${user.userPhone}"
                        type="text">
@@ -78,7 +78,6 @@
 <script th:src="@{/h-ui.admin/js/H-ui.admin.js}" type="text/javascript"></script>
 
 <!--请在下方写此页面业务相关的脚本-->
-<script th:src="@{/lib/My97DatePicker/4.8/WdatePicker.js}" type="text/javascript"></script>
 <script th:src="@{/lib/datatables/1.10.15/jquery.dataTables.min.js}" type="text/javascript"></script>
 <script th:src="@{/lib/laypage/1.2/laypage.js}" type="text/javascript"></script>
 </body>

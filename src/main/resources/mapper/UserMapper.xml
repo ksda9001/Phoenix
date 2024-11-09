@@ -24,7 +24,7 @@
             salt       =#{salt},
             role       =#{role},
             userStatus =#{userStatus},
-            userPhone  =#{userPhone},
+            userPhone  =#{userPhone}
             WHERE userID = #{userID}
     </update>
 
@@ -34,7 +34,7 @@
             userNick  =#{userNick},
             password  =#{password},
             salt      =#{salt},
-            userPhone =#{userPhone},
+            userPhone =#{userPhone}
             WHERE userID = #{userID}
     </update>
 

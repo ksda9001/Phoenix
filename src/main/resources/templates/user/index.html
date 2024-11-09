@@ -27,16 +27,16 @@
 <body>
 <header class="navbar-wrapper">
     <div class="navbar navbar-fixed-top">
-        <div class="container-fluid cl"><a class="logo navbar-logo f-l mr-10 hidden-xs">羽毛球管理平台</a>
-            <a class="logo navbar-logo-m f-l mr-10 visible-xs">羽毛球管理平台</a>
+        <div class="container-fluid cl"><a class="logo navbar-logo f-l mr-10 hidden-xs">羽毛球信息平台</a>
+            <a class="logo navbar-logo-m f-l mr-10 visible-xs">羽毛球信息平台</a>
             <span class="logo navbar-slogan f-l mr-10 hidden-xs">v1.0</span>
             <a aria-hidden="false" class="nav-toggle Hui-iconfont visible-xs" href="javascript:;">&#xe667;</a>
             <nav id="Hui-userbar" class="nav navbar-nav navbar-userbar hidden-xs">
                 <ul class="cl">
                     <li class="dropDown dropDown_hover">
-                        <a href="#" class="dropDown_A">admin <i class="Hui-iconfont">&#xe6d5;</i></a>
+                        <a href="#" class="dropDown_A"> <a th:text="${user.userName}"></a></a>
                         <ul class="dropDown-menu menu radius box-shadow">
-                            <li><a th:href="@{/editSelf}">编辑账户信息</a></li>
+                            <li><a th:href="@{/editSelf}" target="mainContent">编辑账户信息</a></li>
                             <li><a href="/logout">退出</a></li>
                         </ul>
                     </li>
@@ -84,6 +84,20 @@
                     <li><a data-href="/info/groupInfo" target="mainContent"
                            th:href="@{/editGroupInfo}"
                            data-title="编辑团体会员登记">编辑团体会员登记</a></li>
+                </ul>
+            </dd>
+        </dl>
+        <dl id="menu-info">
+            <dt><i class="Hui-iconfont">&#xe616;</i> 账户管理<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            </dt>
+            <dd>
+                <ul>
+                    <li><a data-href="/editSelf" target="mainContent"
+                           th:href="@{/editSelf}"
+                           data-title="编辑账户信息">编辑账户信息</a></li>
+                    <li><a data-href="/logout"
+                           th:href="@{/logout}"
+                           data-title="退出">退出</a></li>
                 </ul>
             </dd>
         </dl>
