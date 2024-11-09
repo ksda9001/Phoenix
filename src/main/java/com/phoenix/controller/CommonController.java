@@ -35,6 +35,11 @@ public class CommonController {
         return "user/userWelcome";
     }
 
+    @GetMapping("/error")
+    public String error() {
+        return "error";
+    }
+
     //系统登出
     @RequestMapping("/logout")
     public String logout() {
@@ -72,5 +77,15 @@ public class CommonController {
     @GetMapping("/groupInfo")
     public String groupInfo() {
         return "user/groupInfo";
+    }
+
+    @GetMapping("/editMemberInfo")
+    public String editMemberInfo() {
+        return "user/memberInfoEdit";
+    }
+
+    @GetMapping("/editGroupInfo")
+    public String editGroupInfo() {
+        return "user/groupInfoEdit";
     }
 }

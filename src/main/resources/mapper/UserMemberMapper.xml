@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phoenix.mapper.UserMemberMapper">
+    <resultMap id="BaseResult" type="com.phoenix.entity.UserMember">
+        <id property="infoID" column="infoID"/>
+        <result property="userName" column="userName"/>
+        <result property="userSex" column="userSex"/>
+        <result property="userBirthday" column="userBirthday"/>
+        <result property="userEthnicity" column="userEthnicity"/>
+        <result property="userParty" column="userParty"/>
+        <result property="userWork" column="userWork"/>
+        <result property="userPhone" column="userPhone"/>
+        <result property="userBirthPlace" column="userBirthPlace"/>
+        <result property="userResume" column="userResume"/>
+        <result property="reviewComments" column="reviewComments"/>
+        <result property="userID" column="userID"/>
+    </resultMap>
+
+    <insert id="addUserMember">
+        INSERT user_member (userName, userSex, userBirthday, userEthnicity, userParty, userWork, userPhone,
+                            userBirthPlace, userResume, reviewComments, userID)
+        VALUES (#{userName}, #{userSex}, #{userBirthday}, #{userEthnicity}, #{userParty}, #{userWork}, #{userPhone},
+                #{userBirthPlace}, #{userResume}, #{reviewComments}, #{userID})
+    </insert>
+
+    <update id="updateUserMember">
+        UPDATE user_member
+        SET userName       = #{userName},
+            userSex        = #{userSex},
+            userBirthday   = #{userBirthday},
+            userEthnicity  = #{userEthnicity},
+            userParty      = #{userParty},
+            userWork       = #{userWork},
+            userPhone      = #{userPhone},
+            userBirthPlace = #{userBirthPlace},
+            userResume     = #{userResume},
+            reviewComments = #{reviewComments}
+        WHERE infoID = #{infoID}
+    </update>
+    <delete id="deleteUserMember">
+
+    </delete>
+    <select id="selectNSearch" resultType="com.phoenix.entity.UserMember" resultMap="BaseResult">
+        SELECT *
+        FROM user_member
+        WHERE 1 = 1
+          AND (infoID LIKE '%${keywords}' OR
+               userName LIKE '%${keywords}' OR
+               userBirthday LIKE '%${keywords}' OR
+               userEthnicity LIKE '%${keywords}' OR
+               userParty LIKE '%${keywords}' OR
+               userWork LIKE '%${keywords}' OR
+               userPhone LIKE '%${keywords}' OR
+               userBirthPlace LIKE '%${keywords}')
+          AND userID = #{userID}
+    </select>
+
+
+</mapper>

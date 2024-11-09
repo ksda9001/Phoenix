@@ -1,5 +1,20 @@
 package com.phoenix.service;
 
-public interface UserMemberService {
+import com.phoenix.entity.UserMember;
 
+import java.util.List;
+import java.util.Map;
+
+public interface UserMemberService {
+    //列表查找
+    List<UserMember> selectNSearch(Map<String, Object> search, Integer userID);
+
+    //添加
+    Boolean addUserMember(UserMember userMember);
+
+    //删除
+    Boolean deleteUserMember(Integer infoID);
+
+    //修改
+    Boolean updateUserMember(UserMember userMember);
 }

@@ -15,11 +15,6 @@ public class AdminServiceImpl implements AdminService {
     AdminMapper adminMapper;
 
     @Override
-    public List<Users> getAllManagers() {
-        return adminMapper.getAllManagers();
-    }
-
-    @Override
     public List<Users> selectNSearch(Map<String, Object> search) {
         return adminMapper.selectNSearch(search);
     }

@@ -1,12 +1,36 @@
 package com.phoenix.service.impl;
 
+import com.phoenix.entity.UserMember;
 import com.phoenix.mapper.UserMemberMapper;
 import com.phoenix.service.UserMemberService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Map;
+
 @Service
 public class UserMemberServiceImpl implements UserMemberService {
     @Autowired
     UserMemberMapper userMemberMapper;
+
+    @Override
+    public List<UserMember> selectNSearch(Map<String, Object> search, Integer userID) {
+        return userMemberMapper.selectNSearch(search,userID);
+    }
+
+    @Override
+    public Boolean addUserMember(UserMember userMember) {
+        return userMemberMapper.addUserMember(userMember);
+    }
+
+    @Override
+    public Boolean deleteUserMember(Integer infoID) {
+        return userMemberMapper.deleteUserMember(infoID);
+    }
+
+    @Override
+    public Boolean updateUserMember(UserMember userMember) {
+        return userMemberMapper.updateUserMember(userMember);
+    }
 }

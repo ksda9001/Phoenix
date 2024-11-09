@@ -19,4 +19,5 @@ public class GroupMember implements Serializable {
     private String orgMail;
     private String orgResume;
     private String reviewComments;
+    private Integer userID;
 }

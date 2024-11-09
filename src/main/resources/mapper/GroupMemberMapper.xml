@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phoenix.mapper.GroupMemberMapper">
+    <resultMap id="BaseResult" type="com.phoenix.entity.GroupMember">
+        <id property="groupID" column="groupID"/>
+        <result property="orgName" column="orgName"/>
+        <result property="orgLoc" column="orgLoc"/>
+        <result property="orgContact" column="orgContact"/>
+        <result property="orgPhone" column="orgPhone"/>
+        <result property="orgEmail" column="orgEmail"/>
+        <result property="orgMail" column="orgMail"/>
+        <result property="orgResume" column="orgResume"/>
+        <result property="reviewComments" column="reviewComments"/>
+        <result property="userID" column="userID"/>
+    </resultMap>
+    <insert id="addGroupMember">
+        INSERT INTO group_member (orgName, orgLoc, orgContact, orgPhone, orgEmail, orgMail, orgResume, reviewComments,
+                                  userID)
+        VALUES (#{orgName}, #{orgLoc}, #{orgContact}, #{orgPhone}, #{orgEmail}, #{orgMail}, #{orgResume},
+                #{reviewComments}, #{userID})
+    </insert>
+
+    <update id="updateGroupMember">
+        UPDATE group_member
+        SET orgName        = #{orgName},
+            orgLoc         = #{orgLoc},
+            orgContact     = #{orgContact},
+            orgPhone       = #{orgPhone},
+            orgEmail       = #{orgEmail},
+            orgMail        = #{orgMail},
+            orgResume      = #{orgResume},
+            reviewComments = #{reviewComments}
+        WHERE groupID = #{groupID}
+    </update>
+
+    <delete id="deleteGroupMember">
+        DELETE
+        FROM group_member
+        WHERE groupID = #{groupID}
+    </delete>
+    <!--    1=1使之始终生效-->
+    <select id="selectNSearch" resultType="com.phoenix.entity.GroupMember" resultMap="BaseResult">
+        SELECT *
+        FROM group_member
+        WHERE 1 = 1
+          AND (groupID LIKE '%${keywords}' OR
+               orgName LIKE '%${keywords}' OR
+               orgLoc LIKE '%${keywords}' OR
+               orgContact LIKE '%${keywords}' OR
+               orgPhone LIKE '%${keywords}' OR
+               orgEmail LIKE '%${keywords}' OR
+               orgMail LIKE '%${keywords}')
+          AND userID = #{userID}
+    </select>
+
+</mapper>

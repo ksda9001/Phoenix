@@ -22,4 +22,5 @@ public class UserMember implements Serializable {
     private String userBirthPlace;
     private String userResume;
     private String reviewComments;
+    private Integer userID;
 }

@@ -1,4 +1,18 @@
 package com.phoenix.mapper;
 
+import com.phoenix.entity.UserMember;
+import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
+import java.util.Map;
+
+@Mapper
 public interface UserMemberMapper {
+    List<UserMember> selectNSearch(Map<String, Object> search, Integer userID);
+
+    Boolean addUserMember(UserMember userMember);
+
+    Boolean deleteUserMember(Integer infoID);
+
+    Boolean updateUserMember(UserMember userMember);
 }
