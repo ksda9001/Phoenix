@@ -15,10 +15,9 @@ import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -64,7 +63,7 @@ public class InfoController {
         return "user/groupInfo";
     }
 
-    @RequestMapping("/userMemberList")
+    @RequestMapping("/userMemberEdit")
     public String userMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
 //进行分页，提供关键字查询
         //pageSize为分页的行数
@@ -79,10 +78,10 @@ public class InfoController {
         PageInfo<UserMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/user/memberInfo";
+        return "/user/memberInfoEdit";
     }
 
-    @RequestMapping("/groupMemberList")
+    @RequestMapping("/groupMemberEdit")
     public String groupMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
 //进行分页，提供关键字查询
         //pageSize为分页的行数
@@ -96,6 +95,56 @@ public class InfoController {
         PageInfo<GroupMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/user/groupInfo";
+        return "/user/groupInfoEdit";
+    }
+
+    @DeleteMapping("/memberDel")
+    @ResponseBody
+    public ResponseData<String> adminDel(@RequestParam String userID) {
+        //Some Magic.
+        String[] IDS = userID.split(",");
+        List<String> IDList = Arrays.asList(IDS);
+        int test = userMemberService.adminDelete(IDList);
+        if (test > 0) {
+            return new ResponseData<>(200, "删除成功！", null);
+        } else {
+            return new ResponseData<>(500, "删除失败！", null);
+        }
+    }
+
+    @DeleteMapping("/groupDel")
+    @ResponseBody
+    public ResponseData<String> adminDel(@RequestParam String userID) {
+        //Some Magic.
+        String[] IDS = userID.split(",");
+        List<String> IDList = Arrays.asList(IDS);
+        int test = groupMemberService.adminDelete(IDList);
+        if (test > 0) {
+            return new ResponseData<>(200, "删除成功！", null);
+        } else {
+            return new ResponseData<>(500, "删除失败！", null);
+        }
+    }
+
+    @DeleteMapping("/delMember/{infoID}")
+    @ResponseBody
+    public ResponseData<String> del(@PathVariable String infoID) {
+        Boolean test = groupMemberService.deleteGroupMember(Integer.valueOf(infoID));
+        if (test) {
+            return new ResponseData<>(200, "删除成功！", null);
+        } else {
+            return new ResponseData<>(500, "删除失败！", null);
+        }
+    }
+
+    @DeleteMapping("/delGroup/{groupID}")
+    @ResponseBody
+    public ResponseData<String> delGroup(@PathVariable String groupID) {
+        Boolean test = groupMemberService.deleteGroupMember(Integer.valueOf(groupID));
+        if (test) {
+            return new ResponseData<>(200, "删除成功！", null);
+        } else {
+            return new ResponseData<>(500, "删除失败！", null);
+        }
     }
 }
