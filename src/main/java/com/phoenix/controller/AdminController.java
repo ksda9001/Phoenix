@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 @Controller
-@RequiresRoles(value = {"admin"})
+@RequiresRoles("admin")
 @RequestMapping("/admin")
 public class AdminController {
     @Autowired

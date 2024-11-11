@@ -26,9 +26,15 @@ public class Realm extends AuthorizingRealm {
         Users userEntity = userService.selectUserByUsername(username);
         //查询用户的角色
         String role = userEntity.getRole();
-        Set<String> permissionSet = new HashSet<String>();
-        permissionSet.add(role);
-        info.setStringPermissions(permissionSet);
+        Set<String> r = new HashSet<>();
+        if (role != null) {
+            String[] roles = role.split("\\+");
+            for (int i = 0; i < roles.length; i++) {
+                r.add(roles[i].toString());
+            }
+            //放入该用户权限信息
+            info.setRoles(r);
+        }
         return info;
     }
 

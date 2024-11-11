@@ -39,8 +39,7 @@ public class ShiroConfig {
     @Bean
     public ShiroFilterChainDefinition shiroFilterChainDefinition() {
         DefaultShiroFilterChainDefinition chainDefinition = new DefaultShiroFilterChainDefinition();
-
-        // 配置角色校验路径
+// 配置角色校验路径
         chainDefinition.addPathDefinition("/admin/**", "authc, roles[admin]");
 
         // 配置较为详细的权限校验路径
@@ -63,7 +62,6 @@ public class ShiroConfig {
         map.put("/login", "anon");
         map.put("/register", "anon");
 //        map.put("/druid/*","anon");
-//        map.put("admin/editState/*","anon");
         chainDefinition.addPathDefinitions(map);
         // 配置需要登录认证的路径拦截
         chainDefinition.addPathDefinition("/**", "authc");
