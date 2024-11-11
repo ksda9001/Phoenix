@@ -98,14 +98,15 @@ public class InfoController {
         return "/user/groupInfoEdit";
     }
 
+    //批量删除
     @DeleteMapping("/memberDel")
     @ResponseBody
-    public ResponseData<String> adminDel(@RequestParam String userID) {
+    public ResponseData<String> memberDel(@RequestParam String infoID) {
         //Some Magic.
-        String[] IDS = userID.split(",");
+        String[] IDS = infoID.split(",");
         List<String> IDList = Arrays.asList(IDS);
-        int test = userMemberService.adminDelete(IDList);
-        if (test > 0) {
+        Boolean test = userMemberService.deleteUserMemberByList(IDList);
+        if (test) {
             return new ResponseData<>(200, "删除成功！", null);
         } else {
             return new ResponseData<>(500, "删除失败！", null);
@@ -118,7 +119,7 @@ public class InfoController {
         //Some Magic.
         String[] IDS = userID.split(",");
         List<String> IDList = Arrays.asList(IDS);
-        int test = groupMemberService.adminDelete(IDList);
+        int test = groupMemberService.deleteGroupMemberByList(IDList);
         if (test > 0) {
             return new ResponseData<>(200, "删除成功！", null);
         } else {
@@ -126,10 +127,11 @@ public class InfoController {
         }
     }
 
+    //单条删除
     @DeleteMapping("/delMember/{infoID}")
     @ResponseBody
     public ResponseData<String> del(@PathVariable String infoID) {
-        Boolean test = groupMemberService.deleteGroupMember(Integer.valueOf(infoID));
+        Boolean test = userMemberService.deleteUserMember(Integer.valueOf(infoID));
         if (test) {
             return new ResponseData<>(200, "删除成功！", null);
         } else {

@@ -56,7 +56,7 @@ function info_del(t) {
     var check = Check();
     // 获取所有页面要删除的数据集合，并判断用户至少选择了一条数据
     if (check) {
-        var userId = $("input[name=userID]");
+        var infoID = $("input[name=infoID]");
         var obj = Array.from(document.querySelectorAll('.item')); // 获取复选框
         var objLen = obj.length; // 获取复选框总数
         var i;
@@ -68,12 +68,12 @@ function info_del(t) {
                 num++;
             }
         }
-        layer.confirm('确认要删除选中的' + num + '个账户吗？', function () {
+        layer.confirm('确认要删除选中的' + num + '条记录吗？', function () {
             $.ajax({
                 type: "delete",
                 dataType: "json",
                 url: $(t).attr("_href"),
-                data: userId.serialize(),
+                data: infoID.serialize(),
                 async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
                 success: function (data) {
                     if (data.code === 200) {
