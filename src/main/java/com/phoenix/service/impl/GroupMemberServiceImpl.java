@@ -31,7 +31,7 @@ public class GroupMemberServiceImpl implements GroupMemberService {
 
     @Override
     public Boolean deleteGroupMemberByList(List<String> IDList) {
-        return null;
+        return groupMemberMapper.deleteGroupMemberByList(IDList);
     }
 
     @Override

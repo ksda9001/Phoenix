@@ -31,7 +31,7 @@ public class UserMemberServiceImpl implements UserMemberService {
 
     @Override
     public Boolean deleteUserMemberByList(List<String> IDList) {
-        return null;
+        return userMemberMapper.deleteUserMemberByList(IDList);
     }
 
     @Override

@@ -16,4 +16,5 @@ public interface GroupMemberMapper {
 
     Boolean updateGroupMember(GroupMember groupMember);
 
+    Boolean deleteGroupMemberByList(List<String> idList);
 }

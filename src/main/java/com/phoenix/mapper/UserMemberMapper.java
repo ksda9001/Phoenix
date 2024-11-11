@@ -15,4 +15,6 @@ public interface UserMemberMapper {
     Boolean deleteUserMember(Integer infoID);
 
     Boolean updateUserMember(UserMember userMember);
+
+    Boolean deleteUserMemberByList(List<String> idList);
 }
