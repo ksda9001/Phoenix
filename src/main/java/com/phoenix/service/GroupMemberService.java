@@ -13,6 +13,8 @@ public interface GroupMemberService {
     Boolean addGroupMember(GroupMember groupMember);
     //删除
     Boolean deleteGroupMember(Integer groupID);
+
+    Boolean deleteGroupMemberByList(List<String> IDList);
     //修改
     Boolean updateGroupMember(GroupMember groupMember);
 }
