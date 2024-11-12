@@ -8,7 +8,7 @@ import java.util.Map;
 
 public interface GroupMemberService {
     //列表查找
-    List<GroupMember> selectNSearch(Map<String, Object> search, Integer userID);
+    List<GroupMember> selectNSearch(Map<String, Object> search);
     //添加
     Boolean addGroupMember(GroupMember groupMember);
     //删除

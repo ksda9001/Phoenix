@@ -8,7 +8,7 @@ import java.util.Map;
 
 @Mapper
 public interface UserMemberMapper {
-    List<UserMember> selectNSearch(Map<String, Object> search, Integer userID);
+    List<UserMember> selectNSearch(Map<String, Object> search);
 
     Boolean addUserMember(UserMember userMember);
 

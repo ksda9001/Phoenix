@@ -43,7 +43,7 @@
                                                                th:attr="_href=@{/info/memberDel}"
                                                                onclick="info_del(this)"
                                                                class="btn btn-danger radius"><i class="Hui-iconfont">&#xe6e2;</i> 批量删除</a> <a
-            href="javascript:void(0);" onclick="info_add('添加会员','/memberInfo','800','500')"
+            href="javascript:void(0);" onclick="info_add('添加会员','/memberInfo','','')"
             class="btn btn-primary radius"><i class="Hui-iconfont">&#xe600;</i> 添加会员</a>
     </span> <span
             class="r">共有数据：<strong>[[${result.data.total}]]</strong> 条</span></div>
@@ -53,25 +53,23 @@
             <th scope="col" colspan="11">会员列表</th>
         </tr>
         <tr class="text-c">
-            <th width="25"><input type="checkbox" id='all'></th>
-            <th width="20">序号</th>
-            <th width="40">姓名</th>
-            <th width="40">性别</th>
-            <th width="90">出生日期</th>
-            <th width="60">民族</th>
+            <th width="10"><input type="checkbox" id='all'></th>
+            <th>姓名</th>
+            <th>性别</th>
+            <th>出生日期</th>
+            <th>民族</th>
             <th>政治面貌</th>
-            <th width="100">工作单位</th>
-            <th width="100">联系电话</th>
-            <th width="150">籍贯</th>
-            <th width="165">操作</th>
+            <th>工作单位</th>
+            <th>联系电话</th>
+            <th>籍贯</th>
+            <th>状态</th>
+            <th>操作</th>
         </tr>
         </thead>
         <tbody>
         <!--		遍历传入数据-->
         <tr class="text-c" th:each="m : ${result.data.list}">
             <td><input type="checkbox" class='item' th:value="${m.infoID}" name="infoID"/></td>
-            <!--            行计数器-->
-            <td th:text="${mStat.count}"></td>
             <td th:text="${m.userName}"></td>
             <td th:utext="${m.userSex}"></td>
             <td th:utext="${m.userBirthday}"></td>
@@ -80,14 +78,11 @@
             <td th:utext="${m.userWork}"></td>
             <td th:utext="${m.userPhone}"></td>
             <td th:utext="${m.userBirthPlace}"></td>
-            <td class="td-status"><span class="label label-success radius"
-                                        th:utext="${m.userStatus == 'enable'} ? '已启用' : ''"></span><span
-                    class="label label-default radius" th:utext="${m.userStatus != 'enable'} ? '已禁用' : ''"></span>
-            </td>
+            <td th:utext="${m.status}"></td>
             <td class="td-manage">
                 <a title="编辑"
                    href="javascript:void(0);"
-                   th:onclick="|member_edit('编辑','@{/editMember?infoID={id}(id=${m.infoID})}','800','500');|"
+                   th:onclick="|info_edit('编辑','@{/editMember?infoID={id}(id=${m.infoID})}','','');|"
                    class="ml-5"
                    style="text-decoration:none"><i
                         class="Hui-iconfont">&#xe6df;</i></a> <a title="删除" href="javascript:void(0);"

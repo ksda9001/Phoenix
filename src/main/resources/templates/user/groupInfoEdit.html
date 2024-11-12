@@ -45,7 +45,7 @@
                                                                th:attr="_href=@{/info/groupDel}"
                                                                onclick="info_del(this)"
                                                                class="btn btn-danger radius"><i class="Hui-iconfont">&#xe6e2;</i> 批量删除</a> <a
-            href="javascript:void(0);" onclick="info_add('添加团体会员','/groupInfo','800','500')"
+            href="javascript:void(0);" onclick="info_add('添加团体会员','/groupInfo','','')"
             class="btn btn-primary radius"><i class="Hui-iconfont">&#xe600;</i> 添加团体会员</a>
     </span> <span
             class="r">共有数据：<strong>[[${result.data.total}]]</strong> 条</span></div>
@@ -55,34 +55,32 @@
             <th scope="col" colspan="10">团体会员列表</th>
         </tr>
         <tr class="text-c">
-            <th width="25"><input type="checkbox" id='all'></th>
-            <th width="40">序号</th>
-            <th width="40">单位名称</th>
-            <th width="150">单位地址</th>
-            <th width="90">手机</th>
-            <th width="150">邮箱</th>
-            <th width="150">邮编</th>
-            <th>角色</th>
-            <th width="165">是否已启用</th>
-            <th width="165">操作</th>
+            <th width="10"><input type="checkbox" id='all'></th>
+            <th>单位名称</th>
+            <th>单位地址</th>
+            <th>联系人</th>
+            <th>手机</th>
+            <th>联系邮箱</th>
+            <th>单位邮编</th>
+            <th>状态</th>
+            <th>操作</th>
         </tr>
         </thead>
         <tbody>
         <!--		遍历传入数据-->
         <tr class="text-c" th:each="m : ${result.data.list}">
             <td><input type="checkbox" class='item' th:value="${m.groupID}" name="groupID"/></td>
-            <!--            行计数器-->
-            <td th:text="${mStat.count}"></td>
             <td th:text="${m.orgName}"></td>
             <td th:utext="${m.orgLoc}"></td>
             <td th:utext="${m.orgContact}"></td>
             <td th:utext="${m.orgPhone}"></td>
             <td th:utext="${m.orgEmail}"></td>
             <td th:utext="${m.orgMail}"></td>
+            <td th:utext="${m.status}"></td>
             <td class="td-manage">
                 <a title="编辑"
                    href="javascript:void(0);"
-                   th:onclick="|admin_edit('编辑','@{/editGroup?groupID={id}(id=${m.groupID})}','800','500');|"
+                   th:onclick="|info_edit('编辑','@{/editGroup?groupID={id}(id=${m.groupID})}','','');|"
                    class="ml-5"
                    style="text-decoration:none"><i
                         class="Hui-iconfont">&#xe6df;</i></a> <a title="删除" href="javascript:void(0);"

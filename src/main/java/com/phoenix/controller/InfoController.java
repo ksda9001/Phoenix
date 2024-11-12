@@ -17,8 +17,6 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.*;
 
 @Controller
@@ -34,30 +32,48 @@ public class InfoController {
 
     @PostMapping("/userMemberAdd")
     public String userMemberAdd(Model model, UserMember userMember) {
-        Subject currentUser = SecurityUtils.getSubject();
-        String userName = (String) currentUser.getPrincipal();
-        Users user = userService.selectUserByUsername(userName);
-        userMember.setUserID(user.getUserID());
-        Boolean add = userMemberService.addUserMember(userMember);
-        if (add) {
-            model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
-        } else {
-            model.addAttribute("msg", "提交失败");
+        if (userMember.getInfoID() != null){
+            Boolean update = userMemberService.updateUserMember(userMember);
+            if (update) {
+                model.addAttribute("msg", "修改成功");
+            } else {
+                model.addAttribute("msg", "修改失败");
+            }
+        }else{
+            Subject currentUser = SecurityUtils.getSubject();
+            String userName = (String) currentUser.getPrincipal();
+            Users user = userService.selectUserByUsername(userName);
+            userMember.setUserID(user.getUserID());
+            Boolean add = userMemberService.addUserMember(userMember);
+            if (add) {
+                model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+            } else {
+                model.addAttribute("msg", "提交失败");
+            }
         }
         return "user/memberInfo";
     }
 
     @PostMapping("/groupMemberAdd")
     public String groupMemberAdd(Model model, GroupMember groupMember) {
-        Subject currentUser = SecurityUtils.getSubject();
-        String userName = (String) currentUser.getPrincipal();
-        Users user = userService.selectUserByUsername(userName);
-        groupMember.setUserID(user.getUserID());
-        Boolean add = groupMemberService.addGroupMember(groupMember);
-        if (add) {
-            model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
-        } else {
-            model.addAttribute("msg", "提交失败");
+        if (groupMember.getGroupID() != null){
+            Boolean update = groupMemberService.updateGroupMember(groupMember);
+            if (update) {
+                model.addAttribute("msg", "修改成功");
+            } else {
+                model.addAttribute("msg", "修改失败");
+            }
+        }else {
+            Subject currentUser = SecurityUtils.getSubject();
+            String userName = (String) currentUser.getPrincipal();
+            Users user = userService.selectUserByUsername(userName);
+            groupMember.setUserID(user.getUserID());
+            Boolean add = groupMemberService.addGroupMember(groupMember);
+            if (add) {
+                model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+            } else {
+                model.addAttribute("msg", "提交失败");
+            }
         }
         return "user/groupInfo";
     }
@@ -72,7 +88,8 @@ public class InfoController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        List<UserMember> list = userMemberService.selectNSearch(search, user.getUserID());
+        search.put("userID", user.getUserID());
+        List<UserMember> list = userMemberService.selectNSearch(search);
         //使用PageHelper包装数据
         PageInfo<UserMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
@@ -90,7 +107,8 @@ public class InfoController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        List<GroupMember> list = groupMemberService.selectNSearch(search, user.getUserID());
+        search.put("userID", user.getUserID());
+        List<GroupMember> list = groupMemberService.selectNSearch(search);
         //使用PageHelper包装数据
         PageInfo<GroupMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
@@ -115,9 +133,9 @@ public class InfoController {
 
     @DeleteMapping("/groupDel")
     @ResponseBody
-    public ResponseData<String> adminDel(@RequestParam String userID) {
+    public ResponseData<String> adminDel(@RequestParam String groupID) {
         //Some Magic.
-        String[] IDS = userID.split(",");
+        String[] IDS = groupID.split(",");
         List<String> IDList = Arrays.asList(IDS);
         Boolean test = groupMemberService.deleteGroupMemberByList(IDList);
         if (test) {

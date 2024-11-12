@@ -7,7 +7,7 @@ import java.util.Map;
 
 public interface UserMemberService {
     //列表查找
-    List<UserMember> selectNSearch(Map<String, Object> search, Integer userID);
+    List<UserMember> selectNSearch(Map<String, Object> search);
 
     //添加
     Boolean addUserMember(UserMember userMember);

@@ -14,6 +14,7 @@
         <result property="userResume" column="userResume"/>
         <result property="reviewComments" column="reviewComments"/>
         <result property="userID" column="userID"/>
+        <result property="status" column="status"/>
     </resultMap>
 
     <insert id="addUserMember">
@@ -47,7 +48,7 @@
     <delete id="deleteUserMemberByList">
         DELETE FROM user_member
         WHERE
-        <foreach collection="arg0" item="infoID" separator=" , " open=" infoID in ( " close=" ) ">
+        <foreach collection="idList" item="infoID" separator=" , " open=" infoID in ( " close=" ) ">
             #{infoID}
         </foreach>
     </delete>
@@ -56,15 +57,15 @@
         SELECT *
         FROM user_member
         WHERE 1 = 1
-          AND (infoID LIKE '%${keywords}' OR
-               userName LIKE '%${keywords}' OR
-               userBirthday LIKE '%${keywords}' OR
-               userEthnicity LIKE '%${keywords}' OR
-               userParty LIKE '%${keywords}' OR
-               userWork LIKE '%${keywords}' OR
-               userPhone LIKE '%${keywords}' OR
-               userBirthPlace LIKE '%${keywords}')
---           AND userID = #{userID}
+          AND (infoID LIKE '%${keywords}%' OR
+               userName LIKE '%${keywords}%' OR
+               userBirthday LIKE '%${keywords}%' OR
+               userEthnicity LIKE '%${keywords}%' OR
+               userParty LIKE '%${keywords}%' OR
+               userWork LIKE '%${keywords}%' OR
+               userPhone LIKE '%${keywords}%' OR
+               userBirthPlace LIKE '%${keywords}%')
+          AND userID = '${userID}'
     </select>
 
     <select id="selectMemberById" resultType="com.phoenix.entity.UserMember" resultMap="BaseResult">

@@ -8,7 +8,7 @@ import java.util.Map;
 
 @Mapper
 public interface GroupMemberMapper {
-    List<GroupMember> selectNSearch(Map<String, Object> search, Integer userID);
+    List<GroupMember> selectNSearch(Map<String, Object> search);
 
     Boolean addGroupMember(GroupMember groupMember);
 

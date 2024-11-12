@@ -15,8 +15,8 @@ public class GroupMemberServiceImpl implements GroupMemberService {
     GroupMemberMapper groupMemberMapper;
 
     @Override
-    public List<GroupMember> selectNSearch(Map<String, Object> search, Integer userID) {
-        return groupMemberMapper.selectNSearch(search,userID);
+    public List<GroupMember> selectNSearch(Map<String, Object> search) {
+        return groupMemberMapper.selectNSearch(search);
     }
 
     @Override

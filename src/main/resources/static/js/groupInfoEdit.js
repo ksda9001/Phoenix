@@ -67,7 +67,11 @@ function info_del(t) {
         }
         layer.confirm('确认要删除选中的' + num + '条记录吗？', function () {
             $.ajax({
-                type: "delete", dataType: "json", url: $(t).attr("_href"), data: groupID.serialize(), async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+                type: "delete",
+                dataType: "json",
+                url: $(t).attr("_href"),
+                data: groupID.serialize(),
+                async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
                 success: function (data) {
                     if (data.code === 200) {
                         layer.msg('已删除!', {icon: 6, time: 1000});

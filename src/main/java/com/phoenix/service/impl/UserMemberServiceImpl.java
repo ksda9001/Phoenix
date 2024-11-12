@@ -15,8 +15,8 @@ public class UserMemberServiceImpl implements UserMemberService {
     UserMemberMapper userMemberMapper;
 
     @Override
-    public List<UserMember> selectNSearch(Map<String, Object> search, Integer userID) {
-        return userMemberMapper.selectNSearch(search, userID);
+    public List<UserMember> selectNSearch(Map<String, Object> search) {
+        return userMemberMapper.selectNSearch(search);
     }
 
     @Override

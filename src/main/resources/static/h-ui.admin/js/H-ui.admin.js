@@ -188,10 +188,10 @@ function layer_show(title,url,w,h){
 		url="404.html";
 	};
 	if (w == null || w == '') {
-		w=800;
+		w=($(window).width()-20);
 	};
 	if (h == null || h == '') {
-		h=($(window).height() - 50);
+		h=($(window).height()-80);
 	};
 	layer.open({
 		type: 2,
