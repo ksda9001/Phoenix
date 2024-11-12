@@ -56,15 +56,15 @@
         SELECT *
         FROM user_member
         WHERE 1 = 1
-          AND (infoID LIKE '%${search}' OR
-               userName LIKE '%${search}' OR
-               userBirthday LIKE '%${search}' OR
-               userEthnicity LIKE '%${search}' OR
-               userParty LIKE '%${search}' OR
-               userWork LIKE '%${search}' OR
-               userPhone LIKE '%${search}' OR
-               userBirthPlace LIKE '%${search}')
-          AND userID = #{userID}
+          AND (infoID LIKE '%${keywords}' OR
+               userName LIKE '%${keywords}' OR
+               userBirthday LIKE '%${keywords}' OR
+               userEthnicity LIKE '%${keywords}' OR
+               userParty LIKE '%${keywords}' OR
+               userWork LIKE '%${keywords}' OR
+               userPhone LIKE '%${keywords}' OR
+               userBirthPlace LIKE '%${keywords}')
+--           AND userID = #{userID}
     </select>
 
     <select id="selectMemberById" resultType="com.phoenix.entity.UserMember" resultMap="BaseResult">
