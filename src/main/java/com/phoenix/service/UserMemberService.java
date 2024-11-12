@@ -21,4 +21,6 @@ public interface UserMemberService {
     Boolean updateUserMember(UserMember userMember);
 
     UserMember selectMemberByID(String infoID);
+
+    List<UserMember> adminSelectNSearch(Map<String, Object> search);
 }

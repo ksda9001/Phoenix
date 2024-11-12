@@ -101,13 +101,27 @@ public class CommonController {
     public String editMember(Model model, String infoID) {
         UserMember userMember = userMemberService.selectMemberByID(infoID);
         model.addAttribute("userMember", userMember);
-        return "user/memberInfo";
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        if (user.getRole().equals("admin")){
+            return "admin/approvalMemberInfo";
+        }else{
+            return "user/memberInfo";
+        }
     }
 
     @GetMapping("/editGroup")
     public String editGroup(Model model, String groupID) {
         GroupMember groupMember = groupMemberService.selectGroupByID(groupID);
         model.addAttribute("groupMember", groupMember);
-        return "user/groupInfo";
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        if (user.getRole().equals("admin")){
+            return "admin/approvalGroupInfo";
+        }else{
+            return "user/groupInfo";
+        }
     }
 }

@@ -1,6 +1,7 @@
 package com.phoenix.service;
 
 import com.phoenix.entity.GroupMember;
+import com.phoenix.entity.UserMember;
 import com.phoenix.entity.Users;
 
 import java.util.List;
@@ -19,4 +20,6 @@ public interface GroupMemberService {
     Boolean updateGroupMember(GroupMember groupMember);
 
     GroupMember selectGroupByID(String groupID);
+
+    List<GroupMember> adminSelectNSearch(Map<String, Object> search);
 }

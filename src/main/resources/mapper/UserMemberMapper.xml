@@ -19,9 +19,9 @@
 
     <insert id="addUserMember">
         INSERT INTO user_member (userName, userSex, userBirthday, userEthnicity, userParty, userWork, userPhone,
-                                 userBirthPlace, userResume, reviewComments, userID)
+                                 userBirthPlace, userResume, reviewComments, userID, status)
         VALUES (#{userName}, #{userSex}, #{userBirthday}, #{userEthnicity}, #{userParty}, #{userWork}, #{userPhone},
-                #{userBirthPlace}, #{userResume}, #{reviewComments}, #{userID})
+                #{userBirthPlace}, #{userResume}, #{reviewComments}, #{userID}, #{status})
     </insert>
 
     <update id="updateUserMember">
@@ -35,7 +35,8 @@
             userPhone      = #{userPhone},
             userBirthPlace = #{userBirthPlace},
             userResume     = #{userResume},
-            reviewComments = #{reviewComments}
+            reviewComments = #{reviewComments},
+            status         = #{status}
         WHERE infoID = #{infoID}
     </update>
 
@@ -64,7 +65,8 @@
                userParty LIKE '%${keywords}%' OR
                userWork LIKE '%${keywords}%' OR
                userPhone LIKE '%${keywords}%' OR
-               userBirthPlace LIKE '%${keywords}%')
+               userBirthPlace LIKE '%${keywords}%' OR
+               status LIKE '%${keywords}%')
           AND userID = '${userID}'
     </select>
 
@@ -74,5 +76,19 @@
         WHERE infoID = #{infoID}
     </select>
 
+    <select id="adminSelectNSearch" resultType="com.phoenix.entity.UserMember">
+        SELECT *
+        FROM user_member
+        WHERE 1 = 1
+          AND (infoID LIKE '%${keywords}%' OR
+               userName LIKE '%${keywords}%' OR
+               userBirthday LIKE '%${keywords}%' OR
+               userEthnicity LIKE '%${keywords}%' OR
+               userParty LIKE '%${keywords}%' OR
+               userWork LIKE '%${keywords}%' OR
+               userPhone LIKE '%${keywords}%' OR
+               userBirthPlace LIKE '%${keywords}%' OR
+               status LIKE '%${keywords}%')
+    </select>
 
 </mapper>

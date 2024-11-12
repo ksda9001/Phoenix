@@ -1,6 +1,7 @@
 package com.phoenix.service.impl;
 
 import com.phoenix.entity.GroupMember;
+import com.phoenix.entity.UserMember;
 import com.phoenix.mapper.GroupMemberMapper;
 import com.phoenix.service.GroupMemberService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,5 +43,10 @@ public class GroupMemberServiceImpl implements GroupMemberService {
     @Override
     public GroupMember selectGroupByID(String groupID) {
         return groupMemberMapper.selectGroupByID(groupID);
+    }
+
+    @Override
+    public List<GroupMember> adminSelectNSearch(Map<String, Object> search) {
+        return groupMemberMapper.adminSelectNSearch(search);
     }
 }

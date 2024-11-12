@@ -1,0 +1,139 @@
+<!DOCTYPE HTML>
+<html lang="zh-hans" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="renderer" content="webkit|ie-comp|ie-stand">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1,minimum-scale=1.0,maximum-scale=1.0,user-scalable=yes"/>
+    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <!--[if lt IE 9]>
+    <script type="text/javascript" th:src="@{/lib/html5shiv.js}"></script>
+    <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
+    <![endif]-->
+    <link rel="stylesheet" type="text/css" th:href="@{/h-ui/css/H-ui.min.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/H-ui.admin.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/skin/red/skin.css}" id="skin"/>
+    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/style.css}"/>
+    <!--[if IE 6]>
+    <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
+    <script>DD_belatedPNG.fix('*');</script>
+    <![endif]-->
+    <title>未央区羽毛球协会会员信息登记表</title>
+</head>
+<body>
+<article class="page-container">
+    <form class="form form-horizontal" id="form-member-add" th:action="@{/info/userMemberAdd}" method="post">
+        <div class="row cl"></div>
+        <div class="row cl"></div>
+        <div class="row cl">
+            <input type="hidden" class="input-text" name="infoID" th:value="${userMember.infoID}">
+            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userName" th:value="${userMember.userName}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">性别：</label>
+            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
+                <div class="radio-box">
+                    <input name="userSex" type="radio" id="sex-1" value="男" checked
+                           th:selected="${userMember.userSex=='男'}">
+                    <label for="sex-1">男</label>
+                </div>
+                <div class="radio-box">
+                    <input type="radio" id="sex-2" value="女" name="userSex" th:selected="${userMember.userSex=='女'}">
+                    <label for="sex-2">女</label>
+                </div>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">出生日期：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text"
+                       onfocus="WdatePicker({ dateFmt:'yyyy-MM-dd' })"
+                       id="userBirthday" name="userBirthday" class="input-text Wdate"
+                       th:value="${userMember.userBirthday}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">民族：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userEthnicity" th:value="${userMember.userEthnicity}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">政治面貌：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userParty" th:value="${userMember.userParty}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">工作单位：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userWork" th:value="${userMember.userWork}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">联系电话：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userPhone" th:value="${userMember.userPhone}">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">籍贯：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input type="text" class="input-text" name="userBirthPlace" th:value="${userMember.userBirthPlace}">
+            </div>
+        </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">羽毛球专业相关履历：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <textarea maxlength="1500" name="userResume" cols="" rows="" class="textarea" datatype="*10-100"
+                          dragonfly="true"
+                          th:value="${userMember.userResume}"></textarea>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">羽协审核意见：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <textarea maxlength="1500" name="reviewComments" cols="" rows="" class="textarea"
+                          datatype="*10-100" dragonfly="true"
+                          th:value="${userMember.reviewComments}"></textarea>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">审批结果：</label>
+            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
+                <div class="radio-box">
+                    <input name="status" type="radio" id="status-1" value="通过" checked>
+                    <label for="status-1">通过</label>
+                </div>
+                <div class="radio-box">
+                    <input name="status" type="radio" id="status-2" value="驳回">
+                    <label for="status-2">驳回</label>
+                </div>
+            </div>
+        </div>
+        <div class="row cl">
+            <div class="col-xs-8 col-sm-9 col-xs-offset-4 col-sm-offset-3">
+                <input class="btn btn-primary radius" type="submit" value="&nbsp;&nbsp;提交&nbsp;&nbsp;">
+            </div>
+        </div>
+        <h1 style="font-size: 18px" th:text="${msg}"></h1>
+    </form>
+</article>
+
+<!--footer 作为公共模版分离出去-->
+<script type="text/javascript" th:src="@{/lib/jquery/1.9.1/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/lib/layer/2.4/layer.js}"></script>
+<script type="text/javascript" th:src="@{/h-ui/js/H-ui.min.js}"></script>
+<script type="text/javascript" th:src="@{/h-ui.admin/js/H-ui.admin.js}"></script>
+<script type="text/javascript" th:src="@{/lib/My97DatePicker/4.8/WdatePicker.js}"></script>
+<!--请在下方写此页面业务相关的脚本-->
+<script type="text/javascript" th:src="@{/lib/datatables/1.10.15/jquery.dataTables.min.js}"></script>
+<script type="text/javascript" th:src="@{/lib/laypage/1.2/laypage.js}"></script>
+</body>
+</html>

@@ -43,4 +43,9 @@ public class UserMemberServiceImpl implements UserMemberService {
     public UserMember selectMemberByID(String infoID) {
         return userMemberMapper.selectMemberById(infoID);
     }
+
+    @Override
+    public List<UserMember> adminSelectNSearch(Map<String, Object> search) {
+        return userMemberMapper.adminSelectNSearch(search);
+    }
 }

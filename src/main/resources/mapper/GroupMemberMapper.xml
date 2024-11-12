@@ -16,9 +16,9 @@
     </resultMap>
     <insert id="addGroupMember">
         INSERT INTO group_member (orgName, orgLoc, orgContact, orgPhone, orgEmail, orgMail, orgResume, reviewComments,
-                                  userID)
+                                  userID, status)
         VALUES (#{orgName}, #{orgLoc}, #{orgContact}, #{orgPhone}, #{orgEmail}, #{orgMail}, #{orgResume},
-                #{reviewComments}, #{userID})
+                #{reviewComments}, #{userID}, #{status})
     </insert>
 
     <update id="updateGroupMember">
@@ -30,7 +30,8 @@
             orgEmail       = #{orgEmail},
             orgMail        = #{orgMail},
             orgResume      = #{orgResume},
-            reviewComments = #{reviewComments}
+            reviewComments = #{reviewComments},
+            status         = #{status}
         WHERE groupID = #{groupID}
     </update>
 
@@ -53,13 +54,14 @@
         SELECT *
         FROM group_member
         WHERE 1 = 1
-          AND (groupID LIKE '%${search}' OR
-               orgName LIKE '%${search}' OR
-               orgLoc LIKE '%${search}' OR
-               orgContact LIKE '%${search}' OR
-               orgPhone LIKE '%${search}' OR
-               orgEmail LIKE '%${search}' OR
-               orgMail LIKE '%${search}')
+          AND (groupID LIKE '%${keywords}' OR
+               orgName LIKE '%${keywords}' OR
+               orgLoc LIKE '%${keywords}' OR
+               orgContact LIKE '%${keywords}' OR
+               orgPhone LIKE '%${keywords}' OR
+               orgEmail LIKE '%${keywords}' OR
+               orgMail LIKE '%${keywords}' OR
+               status LIKE '%${keywords}')
           AND userID = '${userID}'
     </select>
 
@@ -67,6 +69,20 @@
         SELECT *
         FROM group_member
         WHERE groupID = #{groupID}
+    </select>
+
+    <select id="adminSelectNSearch" resultType="com.phoenix.entity.GroupMember">
+        SELECT *
+        FROM group_member
+        WHERE 1 = 1
+          AND (groupID LIKE '%${keywords}' OR
+               orgName LIKE '%${keywords}' OR
+               orgLoc LIKE '%${keywords}' OR
+               orgContact LIKE '%${keywords}' OR
+               orgPhone LIKE '%${keywords}' OR
+               orgEmail LIKE '%${keywords}' OR
+               orgMail LIKE '%${keywords}' OR
+               status LIKE '%${keywords}')
     </select>
 
 </mapper>

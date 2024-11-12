@@ -10,6 +10,7 @@ import com.phoenix.service.GroupMemberService;
 import com.phoenix.service.UserMemberService;
 import com.phoenix.service.UserService;
 import org.apache.shiro.SecurityUtils;
+import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.*;
 
 @Controller
-@RequiresRoles(value = {"user"})
+@RequiresRoles(value = {"admin", "user"}, logical = Logical.OR)
 @RequestMapping("/info")
 public class InfoController {
     @Autowired
@@ -32,55 +33,77 @@ public class InfoController {
 
     @PostMapping("/userMemberAdd")
     public String userMemberAdd(Model model, UserMember userMember) {
-        if (userMember.getInfoID() != null){
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        if (user.getRole().equals("admin")){
             Boolean update = userMemberService.updateUserMember(userMember);
             if (update) {
-                model.addAttribute("msg", "修改成功");
+                model.addAttribute("msg", "审批成功");
             } else {
-                model.addAttribute("msg", "修改失败");
+                model.addAttribute("msg", "审批失败");
             }
-        }else{
-            Subject currentUser = SecurityUtils.getSubject();
-            String userName = (String) currentUser.getPrincipal();
-            Users user = userService.selectUserByUsername(userName);
-            userMember.setUserID(user.getUserID());
-            Boolean add = userMemberService.addUserMember(userMember);
-            if (add) {
-                model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+            return "admin/approvalMemberInfo";
+        }else {
+            userMember.setStatus("待审核");
+            if (userMember.getInfoID() != null) {
+                Boolean update = userMemberService.updateUserMember(userMember);
+                if (update) {
+                    model.addAttribute("msg", "修改成功");
+                } else {
+                    model.addAttribute("msg", "修改失败");
+                }
             } else {
-                model.addAttribute("msg", "提交失败");
+                userMember.setUserID(user.getUserID());
+                Boolean add = userMemberService.addUserMember(userMember);
+                if (add) {
+                    model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+                } else {
+                    model.addAttribute("msg", "提交失败");
+                }
             }
+            return "user/memberInfo";
         }
-        return "user/memberInfo";
     }
 
     @PostMapping("/groupMemberAdd")
     public String groupMemberAdd(Model model, GroupMember groupMember) {
-        if (groupMember.getGroupID() != null){
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        if (user.getRole().equals("admin")){
             Boolean update = groupMemberService.updateGroupMember(groupMember);
             if (update) {
-                model.addAttribute("msg", "修改成功");
+                model.addAttribute("msg", "审批成功");
             } else {
-                model.addAttribute("msg", "修改失败");
+                model.addAttribute("msg", "审批失败");
             }
+            return "admin/approvalGroupInfo";
         }else {
-            Subject currentUser = SecurityUtils.getSubject();
-            String userName = (String) currentUser.getPrincipal();
-            Users user = userService.selectUserByUsername(userName);
-            groupMember.setUserID(user.getUserID());
-            Boolean add = groupMemberService.addGroupMember(groupMember);
-            if (add) {
-                model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+            groupMember.setStatus("待审核");
+            if (groupMember.getGroupID() != null) {
+                Boolean update = groupMemberService.updateGroupMember(groupMember);
+                if (update) {
+                    model.addAttribute("msg", "修改成功");
+                } else {
+                    model.addAttribute("msg", "修改失败");
+                }
             } else {
-                model.addAttribute("msg", "提交失败");
+                groupMember.setUserID(user.getUserID());
+                Boolean add = groupMemberService.addGroupMember(groupMember);
+                if (add) {
+                    model.addAttribute("msg", "提交成功，如需修改请前往编辑页面");
+                } else {
+                    model.addAttribute("msg", "提交失败");
+                }
             }
+            return "user/groupInfo";
         }
-        return "user/groupInfo";
     }
 
     @RequestMapping("/userMemberEdit")
     public String userMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
-//进行分页，提供关键字查询
+    //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
@@ -88,8 +111,13 @@ public class InfoController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        search.put("userID", user.getUserID());
-        List<UserMember> list = userMemberService.selectNSearch(search);
+        List<UserMember> list;
+        if (user.getRole().equals("admin")) {
+            list = userMemberService.adminSelectNSearch(search);
+        } else {
+            search.put("userID", user.getUserID());
+            list = userMemberService.selectNSearch(search);
+        }
         //使用PageHelper包装数据
         PageInfo<UserMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
@@ -99,7 +127,7 @@ public class InfoController {
 
     @RequestMapping("/groupMemberEdit")
     public String groupMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
-//进行分页，提供关键字查询
+    //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
@@ -107,8 +135,13 @@ public class InfoController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        search.put("userID", user.getUserID());
-        List<GroupMember> list = groupMemberService.selectNSearch(search);
+        List<GroupMember> list;
+        if (user.getRole().equals("admin")) {
+            list = groupMemberService.adminSelectNSearch(search);
+        } else {
+            search.put("userID", user.getUserID());
+            list = groupMemberService.selectNSearch(search);
+        }
         //使用PageHelper包装数据
         PageInfo<GroupMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));

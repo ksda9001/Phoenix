@@ -1,10 +1,14 @@
 package com.phoenix.controller;
 
+import com.phoenix.entity.GroupMember;
 import com.phoenix.entity.ResponseData;
+import com.phoenix.entity.UserMember;
 import com.phoenix.entity.Users;
 import com.phoenix.service.UserService;
 import com.phoenix.service.AdminService;
+import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.RequiresRoles;
+import org.apache.shiro.subject.Subject;
 import org.springframework.stereotype.Controller;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -27,10 +31,7 @@ public class AdminController {
     UserService userService;
 
     @RequestMapping("/adminList")
-    public String adminList(Model model,
-                            @RequestParam(value = "keywords", defaultValue = "") String keywords,
-                            @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum,
-                            @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    public String adminList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();

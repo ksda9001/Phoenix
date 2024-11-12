@@ -1,6 +1,7 @@
 package com.phoenix.mapper;
 
 import com.phoenix.entity.GroupMember;
+import com.phoenix.entity.UserMember;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;
@@ -19,4 +20,6 @@ public interface GroupMemberMapper {
     Boolean deleteGroupMemberByList(List<String> idList);
 
     GroupMember selectGroupByID(String groupID);
+
+    List<GroupMember> adminSelectNSearch(Map<String, Object> search);
 }

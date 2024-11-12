@@ -19,4 +19,6 @@ public interface UserMemberMapper {
     Boolean deleteUserMemberByList(List<String> idList);
 
     UserMember selectMemberById(String infoID);
+
+    List<UserMember> adminSelectNSearch(Map<String, Object> search);
 }
