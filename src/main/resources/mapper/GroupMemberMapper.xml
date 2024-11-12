@@ -38,19 +38,34 @@
         FROM group_member
         WHERE groupID = #{groupID}
     </delete>
+
+    <delete id="deleteGroupMemberByList">
+        DELETE FROM group_member
+        WHERE
+        <foreach collection="arg0" item="groupID" separator=" , " open=" groupID in ( " close=" ) ">
+            #{groupID}
+        </foreach>
+    </delete>
+
     <!--    1=1使之始终生效-->
     <select id="selectNSearch" resultType="com.phoenix.entity.GroupMember" resultMap="BaseResult">
         SELECT *
         FROM group_member
         WHERE 1 = 1
-          AND (groupID LIKE '%${keywords}' OR
-               orgName LIKE '%${keywords}' OR
-               orgLoc LIKE '%${keywords}' OR
-               orgContact LIKE '%${keywords}' OR
-               orgPhone LIKE '%${keywords}' OR
-               orgEmail LIKE '%${keywords}' OR
-               orgMail LIKE '%${keywords}')
+          AND (groupID LIKE '%${search}' OR
+               orgName LIKE '%${search}' OR
+               orgLoc LIKE '%${search}' OR
+               orgContact LIKE '%${search}' OR
+               orgPhone LIKE '%${search}' OR
+               orgEmail LIKE '%${search}' OR
+               orgMail LIKE '%${search}')
           AND userID = #{userID}
+    </select>
+
+    <select id="selectGroupByID" resultType="com.phoenix.entity.GroupMember" resultMap="BaseResult">
+        SELECT *
+        FROM group_member
+        WHERE groupID = #{groupID}
     </select>
 
 </mapper>

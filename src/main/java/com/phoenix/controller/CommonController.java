@@ -1,6 +1,10 @@
 package com.phoenix.controller;
 
+import com.phoenix.entity.GroupMember;
+import com.phoenix.entity.UserMember;
 import com.phoenix.entity.Users;
+import com.phoenix.service.GroupMemberService;
+import com.phoenix.service.UserMemberService;
 import com.phoenix.service.UserService;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.subject.Subject;
@@ -14,6 +18,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class CommonController {
     @Autowired
     UserService userService;
+    @Autowired
+    UserMemberService userMemberService;
+    @Autowired
+    GroupMemberService groupMemberService;
+
+    @GetMapping({"/"})
+    public String main() {
+        return "control/login";
+    }
 
     @GetMapping({"/login"})
     public String login() {
@@ -71,22 +84,30 @@ public class CommonController {
     }
 
     @GetMapping("/memberInfo")
-    public String memberInfo() {
+    public String memberInfo(Model model) {
+        UserMember userMember = new UserMember();
+        model.addAttribute("userMember", userMember);
         return "user/memberInfo";
     }
 
     @GetMapping("/groupInfo")
-    public String groupInfo() {
+    public String groupInfo(Model model) {
+        GroupMember groupMember = new GroupMember();
+        model.addAttribute("groupMember", groupMember);
         return "user/groupInfo";
     }
 
-    @GetMapping("/editMemberInfo")
-    public String editMemberInfo() {
-        return "user/memberInfoEdit";
+    @GetMapping("/editMember")
+    public String editMember(Model model, String infoID) {
+        UserMember userMember = userMemberService.selectMemberByID(infoID);
+        model.addAttribute("userMember", userMember);
+        return "user/memberInfo";
     }
 
-    @GetMapping("/editGroupInfo")
-    public String editGroupInfo() {
-        return "user/groupInfoEdit";
+    @GetMapping("/editGroup")
+    public String editGroup(Model model, String groupID) {
+        GroupMember groupMember = groupMemberService.selectGroupByID(groupID);
+        model.addAttribute("groupMember", groupMember);
+        return "user/groupInfo";
     }
 }

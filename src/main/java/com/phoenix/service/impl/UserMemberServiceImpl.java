@@ -16,7 +16,7 @@ public class UserMemberServiceImpl implements UserMemberService {
 
     @Override
     public List<UserMember> selectNSearch(Map<String, Object> search, Integer userID) {
-        return userMemberMapper.selectNSearch(search,userID);
+        return userMemberMapper.selectNSearch(search, userID);
     }
 
     @Override
@@ -37,5 +37,10 @@ public class UserMemberServiceImpl implements UserMemberService {
     @Override
     public Boolean updateUserMember(UserMember userMember) {
         return userMemberMapper.updateUserMember(userMember);
+    }
+
+    @Override
+    public UserMember selectMemberByID(String infoID) {
+        return userMemberMapper.selectMemberById(infoID);
     }
 }

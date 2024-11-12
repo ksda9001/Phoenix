@@ -26,19 +26,19 @@
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-admin-add" th:action="@{/templates/admin/adminEdit}" method="post"
+    <form class="form form-horizontal" id="form-admin-add" th:action="@{/admin/adminEdit}" method="post"
           onsubmit="return passwordCheck()">
         <input class="hidden" name="userID" th:value="${user.userID}">
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-3">用户名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" disabled class="input-text" readonly="readonly" name="userName" th:value="${user.userName}">
+                <input type="text" class="input-text" readonly="readonly" name="userName" th:value="${user.userName}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-3">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" disabled class="input-text" readonly="readonly" name="userNick" th:value="${user.userNick}">
+                <input type="text" class="input-text" readonly="readonly" name="userNick" th:value="${user.userNick}">
             </div>
         </div>
         <div class="row cl">

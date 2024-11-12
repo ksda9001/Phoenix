@@ -24,58 +24,60 @@
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-admin-add" th:action="@{/info/groupMemberAdd}" method="post">
+    <form class="form form-horizontal" id="form-group-add" th:action="@{/info/groupMemberAdd}" method="post">
         <div class="row cl"></div>
         <div class="row cl"></div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">单位名称：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgName">
+                <input type="text" class="input-text" name="orgName" th:value="${groupMember.orgName}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">单位地址：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgLoc">
+                <input type="text" class="input-text" name="orgLoc" th:value="${groupMember.orgLoc}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">联系人：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgContact">
+                <input type="text" class="input-text" name="orgContact" th:value="${groupMember.orgContact}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">联系电话：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgPhone">
+                <input type="text" class="input-text" name="orgPhone" th:value="${groupMember.orgPhone}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">联系邮箱：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgEmail">
+                <input type="text" class="input-text" name="orgEmail" th:value="${groupMember.orgEmail}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">单位邮编：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="orgMail">
+                <input type="text" class="input-text" name="orgMail" th:value="${groupMember.orgMail}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">有否团体参加各级比赛及成绩：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <textarea maxlength="1500" name="orgResume" cols="" rows="" class="textarea" datatype="*10-100" dragonfly="true"
-                          ></textarea>
+                <textarea maxlength="1500" name="orgResume" cols="" rows="" class="textarea" datatype="*10-100"
+                          dragonfly="true"
+                          th:value="${groupMember.orgResume}"></textarea>
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">羽协审核意见：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <textarea maxlength="1500" disabled readonly name="reviewComments" cols="" rows="" class="textarea" datatype="*10-100"
+                <textarea maxlength="1500" disabled readonly name="reviewComments" cols="" rows="" class="textarea"
+                          datatype="*10-100"
                           dragonfly="true"
-                          ></textarea>
+                          th:value="${groupMember.reviewComments}"></textarea>
             </div>
         </div>
         <div class="row cl">

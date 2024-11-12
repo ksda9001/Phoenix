@@ -38,4 +38,9 @@ public class GroupMemberServiceImpl implements GroupMemberService {
     public Boolean updateGroupMember(GroupMember groupMember) {
         return groupMemberMapper.updateGroupMember(groupMember);
     }
+
+    @Override
+    public GroupMember selectGroupByID(String groupID) {
+        return groupMemberMapper.selectGroupByID(groupID);
+    }
 }

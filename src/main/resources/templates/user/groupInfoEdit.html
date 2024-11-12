@@ -13,7 +13,7 @@
     <script type="text/javascript" th:src="@{/lib/html5shiv.js}"></script>
     <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
     <![endif]-->
-    <script type="text/javascript" th:src="@{/js/adminList.js}"></script>
+    <script type="text/javascript" th:src="@{/js/groupInfoEdit.js}"></script>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui/css/H-ui.min.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/H-ui.admin.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}"/>
@@ -26,41 +26,42 @@
     <title>团体会员列表</title>
 </head>
 <body>
-<nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 管理员管理 <span
-        class="c-gray en">&gt;</span> 团体会员列表 <a class="btn btn-success radius r"
-                                                    style="line-height:1.6em;margin-top:3px"
-                                                    onclick="PageRefresh()" title="刷新"><i
-        class="Hui-iconfont">&#xe68f;</i></a></nav>
+<nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 团体会员信息管理
+    <span
+            class="c-gray en">&gt;</span> 团体会员列表 <a class="btn btn-success radius r"
+                                                          style="line-height:1.6em;margin-top:3px"
+                                                          onclick="PageRefresh()" title="刷新"><i
+            class="Hui-iconfont">&#xe68f;</i></a></nav>
 <div class="page-container">
     <form role="form">
         <div class="text-c">
             <input type="text" class="input-text" style="width:250px" placeholder="请输入关键字" th:value="${keywords}"
                    name="keywords">
-            <button class="btn btn-success" id="search-btn" name=""><i class="Hui-iconfont">&#xe665;</i> 搜用户</button>
+            <button class="btn btn-success" id="search-btn" name=""><i class="Hui-iconfont">&#xe665;</i> 搜索会员
+            </button>
         </div>
     </form>
     <div class="cl pd-5 bg-1 bk-gray mt-20"><span class="l"><a href="javascript:void(0);"
-                                                               th:attr="_href=@{/admin/adminDel}"
-                                                               onclick="admin_del(this)"
+                                                               th:attr="_href=@{/info/groupDel}"
+                                                               onclick="info_del(this)"
                                                                class="btn btn-danger radius"><i class="Hui-iconfont">&#xe6e2;</i> 批量删除</a> <a
-            href="javascript:void(0);" onclick="admin_add('添加管理员','/adminAdd','800','500')"
-            class="btn btn-primary radius"><i class="Hui-iconfont">&#xe600;</i> 添加用户</a>
-    <a class="btn btn-success radius" href="javascript:void(0);" onclick="editStatus(1);"><i class="Hui-iconfont">&#xe615;</i> 启用</a>
-                  <a class="btn btn-warning radius" href="javascript:void(0);" onclick="editStatus(0);"><i
-                          class="Hui-iconfont">&#xe631;</i> 停用</a>
+            href="javascript:void(0);" onclick="info_add('添加团体会员','/groupInfo','800','500')"
+            class="btn btn-primary radius"><i class="Hui-iconfont">&#xe600;</i> 添加团体会员</a>
     </span> <span
             class="r">共有数据：<strong>[[${result.data.total}]]</strong> 条</span></div>
     <table class="table table-border table-bordered table-bg">
         <thead>
         <tr>
-            <th scope="col" colspan="9">团体会员列表</th>
+            <th scope="col" colspan="10">团体会员列表</th>
         </tr>
         <tr class="text-c">
             <th width="25"><input type="checkbox" id='all'></th>
+            <th width="40">序号</th>
             <th width="40">单位名称</th>
             <th width="150">单位地址</th>
             <th width="90">手机</th>
             <th width="150">邮箱</th>
+            <th width="150">邮编</th>
             <th>角色</th>
             <th width="165">是否已启用</th>
             <th width="165">操作</th>
@@ -69,32 +70,23 @@
         <tbody>
         <!--		遍历传入数据-->
         <tr class="text-c" th:each="m : ${result.data.list}">
-            <td><input type="checkbox" class='item' th:value="${m.userID}" name="userID"/></td>
-            <td th:text="${m.userID}"></td>
+            <td><input type="checkbox" class='item' th:value="${m.groupID}" name="groupID"/></td>
             <!--            行计数器-->
-            <!--            <td th:text="${mStat.count}"></td>-->
-            <td th:utext="${m.userName}"></td>
-            <td th:utext="${m.userPhone}"></td>
-            <td th:utext="${m.userEmail}"></td>
-            <td th:utext="${m.role}"></td>
-            <td class="td-status"><span class="label label-success radius"
-                                        th:utext="${m.userStatus == 'enable'} ? '已启用' : ''"></span><span
-                    class="label label-default radius" th:utext="${m.userStatus != 'enable'} ? '已禁用' : ''"></span>
-            </td>
+            <td th:text="${mStat.count}"></td>
+            <td th:text="${m.orgName}"></td>
+            <td th:utext="${m.orgLoc}"></td>
+            <td th:utext="${m.orgContact}"></td>
+            <td th:utext="${m.orgPhone}"></td>
+            <td th:utext="${m.orgEmail}"></td>
+            <td th:utext="${m.orgMail}"></td>
             <td class="td-manage">
-                <a style="text-decoration:none"
-                   th:attr="_href=@{/admin/adminSS/{userID}(userID=${m.userID})}"
-                   th:onClick="${m.userStatus == 'enable'} ? 'admin_stop(this)' : 'admin_start(this)'"
-                   href="javascript:void(0);"
-                   th:title="${m.userStatus == 'enable'} ? '停用' : '启用'"><i class="Hui-iconfont"
-                                                                               th:utext="${m.userStatus == 'enable'} ? '&#xe631;' : '&#xe615;'"></i></a>
                 <a title="编辑"
                    href="javascript:void(0);"
-                   th:onclick="|admin_edit('管理员编辑','@{/editUser?userID={id}(id=${m.userID})}','800','500');|"
+                   th:onclick="|admin_edit('编辑','@{/editGroup?groupID={id}(id=${m.groupID})}','800','500');|"
                    class="ml-5"
                    style="text-decoration:none"><i
                         class="Hui-iconfont">&#xe6df;</i></a> <a title="删除" href="javascript:void(0);"
-                                                                 th:onclick="|deleteConfirm('@{/admin/del/{userID}(userID=${m.userID})}');|"
+                                                                 th:onclick="|deleteConfirm('@{/info/delGroup/{groupID}(groupID=${m.groupID})}');|"
                                                                  class="ml-5"
                                                                  style="text-decoration:none"><i class="Hui-iconfont">&#xe6e2;</i></a>
             </td>

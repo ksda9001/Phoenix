@@ -24,24 +24,25 @@
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-admin-add" th:action="@{/info/userMemberAdd}" method="post">
+    <form class="form form-horizontal" id="form-member-add" th:action="@{/info/userMemberAdd}" method="post">
         <div class="row cl"></div>
         <div class="row cl"></div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userName">
+                <input type="text" class="input-text" name="userName" th:value="${userMember.userName}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9 skin-minimal">
                 <div class="radio-box">
-                    <input name="userSex" type="radio" id="sex-1" value="男" checked>
+                    <input name="userSex" type="radio" id="sex-1" value="男" checked
+                           th:selected="${userMember.userSex=='男'}">
                     <label for="sex-1">男</label>
                 </div>
                 <div class="radio-box">
-                    <input type="radio" id="sex-2" value="女" name="userSex">
+                    <input type="radio" id="sex-2" value="女" name="userSex" th:selected="${userMember.userSex=='女'}">
                     <label for="sex-2">女</label>
                 </div>
             </div>
@@ -51,52 +52,55 @@
             <div class="formControls col-xs-8 col-sm-9">
                 <input type="text"
                        onfocus="WdatePicker({ dateFmt:'yyyy-MM-dd' })"
-                       id="userBirthday" name="userBirthday" class="input-text Wdate">
+                       id="userBirthday" name="userBirthday" class="input-text Wdate"
+                       th:value="${#dates.format(userMember.userBirthday, 'yyyy-MM-dd')}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">民族：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userEthnicity">
+                <input type="text" class="input-text" name="userEthnicity" th:value="${userMember.userEthnicity}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">政治面貌：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userParty">
+                <input type="text" class="input-text" name="userParty" th:value="${userMember.userParty}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">工作单位：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userWork">
+                <input type="text" class="input-text" name="userWork" th:value="${userMember.userWork}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">联系电话：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userPhone">
+                <input type="text" class="input-text" name="userPhone" th:value="${userMember.userPhone}">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">籍贯：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userBirthPlace">
+                <input type="text" class="input-text" name="userBirthPlace" th:value="${userMember.userBirthPlace}">
             </div>
         </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">羽毛球专业相关履历：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <textarea maxlength="1500" name="userResume" cols="" rows="" class="textarea" datatype="*10-100" dragonfly="true"
-                          ></textarea>
+                <textarea maxlength="1500" name="userResume" cols="" rows="" class="textarea" datatype="*10-100"
+                          dragonfly="true"
+                          th:value="${userMember.userResume}"></textarea>
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">羽协审核意见：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <textarea maxlength="1500" disabled readonly name="reviewComments" cols="" rows="" class="textarea" datatype="*10-100" dragonfly="true"
-                          ></textarea>
+                <textarea maxlength="1500" disabled readonly name="reviewComments" cols="" rows="" class="textarea"
+                          datatype="*10-100" dragonfly="true"
+                          th:value="${userMember.reviewComments}"></textarea>
             </div>
         </div>
         <div class="row cl">
@@ -108,7 +112,7 @@
     </form>
 </article>
 
-<!--_footer 作为公共模版分离出去-->
+<!--footer 作为公共模版分离出去-->
 <script type="text/javascript" th:src="@{/lib/jquery/1.9.1/jquery.min.js}"></script>
 <script type="text/javascript" th:src="@{/lib/layer/2.4/layer.js}"></script>
 <script type="text/javascript" th:src="@{/h-ui/js/H-ui.min.js}"></script>

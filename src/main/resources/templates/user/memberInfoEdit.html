@@ -13,7 +13,7 @@
     <script type="text/javascript" th:src="@{/lib/html5shiv.js}"></script>
     <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
     <![endif]-->
-    <script type="text/javascript" th:src="@{/js/adminList.js}"></script>
+    <script type="text/javascript" th:src="@{/js/memberInfoEdit.js}"></script>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui/css/H-ui.min.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/H-ui.admin.css}"/>
     <link rel="stylesheet" type="text/css" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}"/>
@@ -27,7 +27,7 @@
 </head>
 <body>
 <nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 会员信息管理 <span
-        class="c-gray en">&gt;</span> 用户列表 <a class="btn btn-success radius r"
+        class="c-gray en">&gt;</span> 会员信息列表 <a class="btn btn-success radius r"
                                                     style="line-height:1.6em;margin-top:3px"
                                                     onclick="PageRefresh()" title="刷新"><i
         class="Hui-iconfont">&#xe68f;</i></a></nav>
@@ -50,7 +50,7 @@
     <table class="table table-border table-bordered table-bg">
         <thead>
         <tr>
-            <th scope="col" colspan="9">会员列表</th>
+            <th scope="col" colspan="11">会员列表</th>
         </tr>
         <tr class="text-c">
             <th width="25"><input type="checkbox" id='all'></th>
@@ -87,7 +87,7 @@
             <td class="td-manage">
                 <a title="编辑"
                    href="javascript:void(0);"
-                   th:onclick="|member_edit('编辑','@{/editUser?userID={id}(id=${m.infoID})}','800','500');|"
+                   th:onclick="|member_edit('编辑','@{/editMember?infoID={id}(id=${m.infoID})}','800','500');|"
                    class="ml-5"
                    style="text-decoration:none"><i
                         class="Hui-iconfont">&#xe6df;</i></a> <a title="删除" href="javascript:void(0);"

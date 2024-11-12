@@ -17,10 +17,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.*;
 
 @Controller
 @RequiresRoles(value = {"user"})
@@ -89,7 +88,8 @@ public class InfoController {
         search.put("keywords", keywords);
         PageHelper.startPage(pageNum, pageSize);
         Subject currentUser = SecurityUtils.getSubject();
-        Users user = (Users) currentUser.getPrincipal();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
         List<GroupMember> list = groupMemberService.selectNSearch(search, user.getUserID());
         //使用PageHelper包装数据
         PageInfo<GroupMember> pageInfo = new PageInfo<>(list);
@@ -119,8 +119,8 @@ public class InfoController {
         //Some Magic.
         String[] IDS = userID.split(",");
         List<String> IDList = Arrays.asList(IDS);
-        int test = groupMemberService.deleteGroupMemberByList(IDList);
-        if (test > 0) {
+        Boolean test = groupMemberService.deleteGroupMemberByList(IDList);
+        if (test) {
             return new ResponseData<>(200, "删除成功！", null);
         } else {
             return new ResponseData<>(500, "删除失败！", null);

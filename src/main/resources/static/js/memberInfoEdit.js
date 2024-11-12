@@ -103,7 +103,7 @@ function PageRefresh() {
 //判断复选框多选
 function Check() {
     if (checkboxs("item") == false) { // checkboxname: checkbox的名字
-        layer.confirm('请至少选择一条要改变状态的数据！');
+        layer.confirm('请至少选择一条数据！');
         return false;
     }
     return true;

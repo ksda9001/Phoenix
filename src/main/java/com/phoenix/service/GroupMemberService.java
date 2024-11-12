@@ -17,4 +17,6 @@ public interface GroupMemberService {
     Boolean deleteGroupMemberByList(List<String> IDList);
     //修改
     Boolean updateGroupMember(GroupMember groupMember);
+
+    GroupMember selectGroupByID(String groupID);
 }

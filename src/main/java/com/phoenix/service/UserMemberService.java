@@ -15,9 +15,10 @@ public interface UserMemberService {
     //删除
     Boolean deleteUserMember(Integer infoID);
 
-
     Boolean deleteUserMemberByList(List<String> IDList);
 
     //修改
     Boolean updateUserMember(UserMember userMember);
+
+    UserMember selectMemberByID(String infoID);
 }
