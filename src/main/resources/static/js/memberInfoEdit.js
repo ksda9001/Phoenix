@@ -33,10 +33,7 @@ function info_add(title, url, w, h) {
 function deleteConfirm(u) {
     layer.confirm('确认要删除该记录吗？', function () {
         $.ajax({
-            type: "delete",
-            dataType: "json",
-            url: u,
-            async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+            type: "delete", dataType: "json", url: u, async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
             success: function (data) {
                 if (data.code === 200) {
                     layer.msg('已删除!', {icon: 6, time: 1000});
@@ -44,6 +41,24 @@ function deleteConfirm(u) {
                     setTimeout(() => location.replace(location.href), 1000);
                 } else {
                     layer.msg('删除失败!', {icon: 5, time: 1000});
+                    setTimeout(() => location.replace(location.href), 1000);
+                }
+            }
+        });
+    });
+}
+
+function printConfirm(u) {
+    layer.confirm('确认要打印该记录吗？', function () {
+        $.ajax({
+            type: "post", dataType: "json", url: u, async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+            success: function (data) {
+                if (data.code === 200) {
+                    layer.msg('已打印!', {icon: 6, time: 1000});
+                    //成功后定时刷新页面
+                    setTimeout(() => location.replace(location.href), 1000);
+                } else {
+                    layer.msg('打印失败!', {icon: 5, time: 1000});
                     setTimeout(() => location.replace(location.href), 1000);
                 }
             }
@@ -70,11 +85,7 @@ function info_del(t) {
         }
         layer.confirm('确认要删除选中的' + num + '条记录吗？', function () {
             $.ajax({
-                type: "delete",
-                dataType: "json",
-                url: $(t).attr("_href"),
-                data: infoID.serialize(),
-                async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+                type: "delete", dataType: "json", url: $(t).attr("_href"), data: infoID.serialize(), async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
                 success: function (data) {
                     if (data.code === 200) {
                         layer.msg('已删除!', {icon: 6, time: 1000});
@@ -84,6 +95,36 @@ function info_del(t) {
                         layer.msg('删除失败!', {icon: 5, time: 1000});
                         setTimeout(() => location.replace(location.href), 1000);
                     }
+                }
+            });
+        });
+    }
+}
+
+/*批量导出*/
+function info_print(t) {
+    var check = Check();
+    // 获取所有页面要删除的数据集合，并判断用户至少选择了一条数据
+    if (check) {
+        var infoID = $("input[name=infoID]");
+        var obj = Array.from(document.querySelectorAll('.item')); // 获取复选框
+        var objLen = obj.length; // 获取复选框总数
+        var i;
+        var num;
+        num = 0;
+        //统计选中复选框个数
+        for (i = 0; i < objLen; i++) {
+            if (obj[i].checked == true) {
+                num++;
+            }
+        }
+        layer.confirm('确认要导出选中的' + num + '条记录吗？', function () {
+            $.ajax({
+                type: "post", dataType: "json", url: $(t).attr("_href"), data: infoID.serialize(), async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+                success: function () {
+                    layer.msg('已导出!', {icon: 6, time: 1000});
+                    //成功后定时刷新页面
+                    setTimeout(() => location.replace(location.href), 1000);
                 }
             });
         });
@@ -124,7 +165,7 @@ function checkboxs(objNam) {
     return objYN;
 }
 
-function topage(num){
+function topage(num) {
     // 获取关键字输入框的值，为其序列化，
     var keywords = $("input[name=keywords]").serialize();
     // 获取当前路径 URL 然后为路径 url 拼接关键字参数并重新提交

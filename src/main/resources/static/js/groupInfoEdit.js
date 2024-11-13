@@ -48,6 +48,27 @@ function deleteConfirm(u) {
     });
 }
 
+function printConfirm(u) {
+    layer.confirm('确认要打印该记录吗？', function () {
+        $.ajax({
+            type: "post",
+            dataType: "json",
+            url: u,
+            async: false,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+            success: function (data) {
+                if (data.code === 200) {
+                    layer.msg('已打印!', {icon: 6, time: 1000});
+                    //成功后定时刷新页面
+                    setTimeout(() => location.replace(location.href), 1000);
+                } else {
+                    layer.msg('打印失败!', {icon: 5, time: 1000});
+                    setTimeout(() => location.replace(location.href), 1000);
+                }
+            }
+        });
+    });
+}
+
 /*批量删除*/
 function info_del(t) {
     var check = Check();
@@ -81,6 +102,40 @@ function info_del(t) {
                         layer.msg('删除失败!', {icon: 5, time: 1000});
                         setTimeout(() => location.replace(location.href), 1000);
                     }
+                }
+            });
+        });
+    }
+}
+
+/*批量导出*/
+function info_print(t) {
+    var check = Check();
+    // 获取所有页面要删除的数据集合，并判断用户至少选择了一条数据
+    if (check) {
+        var groupID = $("input[name=groupID]");
+        var obj = Array.from(document.querySelectorAll('.item')); // 获取复选框
+        var objLen = obj.length; // 获取复选框总数
+        var i;
+        var num;
+        num = 0;
+        //统计选中复选框个数
+        for (i = 0; i < objLen; i++) {
+            if (obj[i].checked == true) {
+                num++;
+            }
+        }
+        layer.confirm('确认要导出选中的' + num + '条记录吗？', function () {
+            $.ajax({
+                type: "post",
+                dataType: "json",
+                url: $(t).attr("_href"),
+                data: groupID.serialize(),
+                async: true,   // 设置 Ajax 之间的同步（该同步会让Ajax锁住浏览器请求响应交互，保证每次请求被响应之后才释放浏览器）
+                success: function () {
+                    layer.msg('已导出!', {icon: 6, time: 1000});
+                    //成功后定时刷新页面
+                    setTimeout(() => location.replace(location.href), 1000);
                 }
             });
         });

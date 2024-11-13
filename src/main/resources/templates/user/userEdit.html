@@ -38,13 +38,14 @@
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input type="text" class="input-text" name="userNick" th:value="${user.userNick}">
+                <input class="input-text" name="userNick" th:value="${user.userNick}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2"><span class="c-red">*</span>新密码：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input autocomplete="off" class="input-text" name="password" placeholder="密码必须由6到16位的字母或数字组合而成"
+                <input autocomplete="off" class="input-text" name="password"
+                       placeholder="密码必须由6到16位的字母或数字组合而成"
                        type="password">
             </div>
         </div>

@@ -1,18 +1,14 @@
 package com.phoenix.controller;
 
-import com.phoenix.entity.GroupMember;
-import com.phoenix.entity.ResponseData;
-import com.phoenix.entity.UserMember;
-import com.phoenix.entity.Users;
-import com.phoenix.service.UserService;
-import com.phoenix.service.AdminService;
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.authz.annotation.RequiresRoles;
-import org.apache.shiro.subject.Subject;
-import org.springframework.stereotype.Controller;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
+import com.phoenix.entity.ResponseData;
+import com.phoenix.entity.Users;
+import com.phoenix.service.AdminService;
+import com.phoenix.service.UserService;
+import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 

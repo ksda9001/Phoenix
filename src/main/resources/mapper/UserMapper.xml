@@ -25,7 +25,7 @@
             role       =#{role},
             userStatus =#{userStatus},
             userPhone  =#{userPhone}
-            WHERE userID = #{userID}
+        WHERE userID = #{userID}
     </update>
 
     <update id="updateUser">
@@ -35,7 +35,7 @@
             password  =#{password},
             salt      =#{salt},
             userPhone =#{userPhone}
-            WHERE userID = #{userID}
+        WHERE userID = #{userID}
     </update>
 
     <select id="getUserByUsername" parameterType="java.lang.String" resultMap="BaseResult">

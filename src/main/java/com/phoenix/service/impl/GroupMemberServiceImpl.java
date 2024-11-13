@@ -1,7 +1,6 @@
 package com.phoenix.service.impl;
 
 import com.phoenix.entity.GroupMember;
-import com.phoenix.entity.UserMember;
 import com.phoenix.mapper.GroupMemberMapper;
 import com.phoenix.service.GroupMemberService;
 import org.springframework.beans.factory.annotation.Autowired;

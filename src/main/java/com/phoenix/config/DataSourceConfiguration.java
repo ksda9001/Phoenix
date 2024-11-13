@@ -12,7 +12,7 @@ public class DataSourceConfiguration {
 
     @ConfigurationProperties(prefix = "spring.datasource.druid")
     @Bean
-    public DataSource dataSource(){
+    public DataSource dataSource() {
         return new DruidDataSource();
     }
 }

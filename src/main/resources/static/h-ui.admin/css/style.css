@@ -1,6 +1,6 @@
 @charset "utf-8";
 /* 你自己的样式 */
 /* 允许滚动 */
-body{
+body {
     overflow: auto;
 }

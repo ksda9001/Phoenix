@@ -1,17 +1,15 @@
 package com.phoenix.controller;
 
-import com.phoenix.service.UserService;
 import com.phoenix.entity.Users;
+import com.phoenix.service.UserService;
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.Subject;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class UserController {
@@ -60,7 +58,7 @@ public class UserController {
             userEntity.setPassword(null);
             user.setSalt(null);
             httpServletRequest.getSession().setAttribute("user", userEntity);
-            model.addAttribute("user",user);
+            model.addAttribute("user", user);
             if (userEntity.getRole().equals("user")) {
                 return "user/index";
             }

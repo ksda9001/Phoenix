@@ -1,16 +1,15 @@
 package com.phoenix.service.impl;
 
+import com.phoenix.entity.Users;
 import com.phoenix.mapper.UserMapper;
 import com.phoenix.service.UserService;
 import com.phoenix.util.ConfPassword;
 import com.phoenix.util.SaltRandom;
 import com.phoenix.util.XMLUtil;
-import com.phoenix.entity.Users;
-import org.springframework.stereotype.Service;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import java.util.List;
 import java.util.Objects;
 
 @Service

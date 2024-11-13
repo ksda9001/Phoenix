@@ -1,7 +1,6 @@
 package com.phoenix.mapper;
 
 import com.phoenix.entity.GroupMember;
-import com.phoenix.entity.UserMember;
 import org.apache.ibatis.annotations.Mapper;
 
 import java.util.List;

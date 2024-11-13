@@ -104,9 +104,9 @@ public class CommonController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        if (user.getRole().equals("admin")){
+        if (user.getRole().equals("admin")) {
             return "admin/approvalMemberInfo";
-        }else{
+        } else {
             return "user/memberInfo";
         }
     }
@@ -118,9 +118,9 @@ public class CommonController {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        if (user.getRole().equals("admin")){
+        if (user.getRole().equals("admin")) {
             return "admin/approvalGroupInfo";
-        }else{
+        } else {
             return "user/groupInfo";
         }
     }

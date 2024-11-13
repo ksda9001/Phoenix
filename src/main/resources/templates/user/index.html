@@ -2,22 +2,22 @@
 <html lang="zh-hans" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="utf-8">
-    <meta name="renderer" content="webkit|ie-comp|ie-stand">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport"
-          content="width=device-width,initial-scale=1,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
-    <meta http-equiv="Cache-Control" content="no-siteapp"/>
+    <meta content="webkit|ie-comp|ie-stand" name="renderer">
+    <meta content="IE=edge,chrome=1" http-equiv="X-UA-Compatible">
+    <meta content="width=device-width,initial-scale=1,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"
+          name="viewport"/>
+    <meta content="no-siteapp" http-equiv="Cache-Control"/>
     <link rel="Bookmark" th:href="@{/favicon.ico}">
     <link rel="Shortcut Icon" th:href="@{/favicon.ico}"/>
     <!--[if lt IE 9]>
     <script type="text/javascript" th:src="@{/lib/html5shiv.js}"></script>
     <script type="text/javascript" th:src="@{/lib/respond.min.js}"></script>
     <![endif]-->
-    <link rel="stylesheet" type="text/css" th:href="@{/h-ui/css/H-ui.min.css}"/>
-    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/H-ui.admin.css}"/>
-    <link rel="stylesheet" type="text/css" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}"/>
-    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/skin/green/skin.css}" id="skin"/>
-    <link rel="stylesheet" type="text/css" th:href="@{/h-ui.admin/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/h-ui/css/H-ui.min.css}" type="text/css"/>
+    <link rel="stylesheet" th:href="@{/h-ui.admin/css/H-ui.admin.css}" type="text/css"/>
+    <link rel="stylesheet" th:href="@{/lib/Hui-iconfont/1.0.8/iconfont.css}" type="text/css"/>
+    <link id="skin" rel="stylesheet" th:href="@{/h-ui.admin/skin/green/skin.css}" type="text/css"/>
+    <link rel="stylesheet" th:href="@{/h-ui.admin/css/style.css}" type="text/css"/>
     <!--[if IE 6]>
     <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
     <script>DD_belatedPNG.fix('*');</script>
@@ -31,25 +31,25 @@
             <a class="logo navbar-logo-m f-l mr-10 visible-xs">羽毛球信息平台</a>
             <span class="logo navbar-slogan f-l mr-10 hidden-xs">v1.0</span>
             <a aria-hidden="false" class="nav-toggle Hui-iconfont visible-xs" href="javascript:;">&#xe667;</a>
-            <nav id="Hui-userbar" class="nav navbar-nav navbar-userbar hidden-xs">
+            <nav class="nav navbar-nav navbar-userbar hidden-xs" id="Hui-userbar">
                 <ul class="cl">
                     <li class="dropDown dropDown_hover">
-                        <a href="#" class="dropDown_A"> <a th:text="${user.userName}"></a></a>
+                        <a class="dropDown_A" href="#"> <a th:text="${user.userName}"></a></a>
                         <ul class="dropDown-menu menu radius box-shadow">
-                            <li><a th:href="@{/editSelf}" target="mainContent">编辑账户信息</a></li>
+                            <li><a target="mainContent" th:href="@{/editSelf}">编辑账户信息</a></li>
                             <li><a href="/logout">退出</a></li>
                         </ul>
                     </li>
-                    <li id="Hui-skin" class="dropDown right dropDown_hover"><a href="javascript:;" class="dropDown_A"
+                    <li class="dropDown right dropDown_hover" id="Hui-skin"><a class="dropDown_A" href="javascript:;"
                                                                                title="换肤"><i class="Hui-iconfont"
                                                                                                style="font-size:18px">&#xe62a;</i></a>
                         <ul class="dropDown-menu menu radius box-shadow">
                             <li><a data-val="default" href="javascript:;" title="黑色">黑色</a></li>
-                            <li><a href="javascript:;" data-val="blue" title="蓝色">蓝色</a></li>
-                            <li><a href="javascript:;" data-val="green" title="默认（绿色）">绿色</a></li>
-                            <li><a href="javascript:;" data-val="red" title="红色">红色</a></li>
-                            <li><a href="javascript:;" data-val="yellow" title="黄色">黄色</a></li>
-                            <li><a href="javascript:;" data-val="orange" title="橙色">橙色</a></li>
+                            <li><a data-val="blue" href="javascript:;" title="蓝色">蓝色</a></li>
+                            <li><a data-val="green" href="javascript:;" title="默认（绿色）">绿色</a></li>
+                            <li><a data-val="red" href="javascript:;" title="红色">红色</a></li>
+                            <li><a data-val="yellow" href="javascript:;" title="黄色">黄色</a></li>
+                            <li><a data-val="orange" href="javascript:;" title="橙色">橙色</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -60,44 +60,44 @@
 <aside class="Hui-aside">
     <div class="menu_dropdown bk_2">
         <dl id="menu-member">
-            <dt><i class="Hui-iconfont">&#xe616;</i> 会员信息<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            <dt><i class="Hui-iconfont">&#xe62c;</i> 会员信息<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
             </dt>
             <dd>
                 <ul>
-                    <li><a data-href="/memberInfo" target="mainContent"
-                           th:href="@{/memberInfo}"
-                           data-title="会员信息登记">会员信息登记</a></li>
-                    <li><a data-href="/info/groupInfo" target="mainContent"
-                           th:href="@{/info/userMemberEdit}"
-                           data-title="编辑上报信息">编辑上报信息</a></li>
+                    <li><a data-href="/memberInfo" data-title="会员信息登记"
+                           target="mainContent"
+                           th:href="@{/memberInfo}">会员信息登记</a></li>
+                    <li><a data-href="/info/groupInfo" data-title="编辑上报信息"
+                           target="mainContent"
+                           th:href="@{/info/userMemberEdit}">编辑上报信息</a></li>
                 </ul>
             </dd>
         </dl>
         <dl id="menu-group">
-            <dt><i class="Hui-iconfont">&#xe616;</i> 团体会员<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            <dt><i class="Hui-iconfont">&#xe62b;</i> 团体会员<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
             </dt>
             <dd>
                 <ul>
-                    <li><a data-href="/info/groupInfo" target="mainContent"
-                           th:href="@{/groupInfo}"
-                           data-title="团体会员登记">团体会员登记</a></li>
-                    <li><a data-href="/info/groupInfo" target="mainContent"
-                           th:href="@{/info/groupMemberEdit}"
-                           data-title="编辑团体会员登记">编辑团体会员登记</a></li>
+                    <li><a data-href="/info/groupInfo" data-title="团体会员登记"
+                           target="mainContent"
+                           th:href="@{/groupInfo}">团体会员登记</a></li>
+                    <li><a data-href="/info/groupInfo" data-title="编辑团体会员登记"
+                           target="mainContent"
+                           th:href="@{/info/groupMemberEdit}">编辑团体会员登记</a></li>
                 </ul>
             </dd>
         </dl>
         <dl id="menu-info">
-            <dt><i class="Hui-iconfont">&#xe616;</i> 账户管理<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            <dt><i class="Hui-iconfont">&#xe602;</i> 账户管理<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
             </dt>
             <dd>
                 <ul>
-                    <li><a data-href="/editSelf" target="mainContent"
-                           th:href="@{/editSelf}"
-                           data-title="编辑账户信息">编辑账户信息</a></li>
+                    <li><a data-href="/editSelf" data-title="编辑账户信息"
+                           target="mainContent"
+                           th:href="@{/editSelf}">编辑账户信息</a></li>
                     <li><a data-href="/logout"
-                           th:href="@{/logout}"
-                           data-title="退出">退出</a></li>
+                           data-title="退出"
+                           th:href="@{/logout}">退出</a></li>
                 </ul>
             </dd>
         </dl>
@@ -108,20 +108,20 @@
 <section class="Hui-article-box">
     <div id="iframe_box">
         <div class="show_iframe">
-            <div style="display:none" class="loading"></div>
-            <iframe name="mainContent" id="iframe-welcome" data-scrolltop="0" scrolling="yes" frameborder="0"
+            <div class="loading" style="display:none"></div>
+            <iframe data-scrolltop="0" frameborder="0" id="iframe-welcome" name="mainContent" scrolling="yes"
                     th:src="@{/userWelcome}"></iframe>
         </div>
     </div>
 </section>
 <!--_footer 作为公共模版分离出去-->
-<script type="text/javascript" th:src="@{/lib/jquery/1.9.1/jquery.min.js}"></script>
-<script type="text/javascript" th:src="@{/lib/layer/2.4/layer.js}"></script>
-<script type="text/javascript" th:src="@{/h-ui/js/H-ui.min.js}"></script>
-<script type="text/javascript" th:src="@{/h-ui.admin/js/H-ui.admin.js}"></script>
+<script th:src="@{/lib/jquery/1.9.1/jquery.min.js}" type="text/javascript"></script>
+<script th:src="@{/lib/layer/2.4/layer.js}" type="text/javascript"></script>
+<script th:src="@{/h-ui/js/H-ui.min.js}" type="text/javascript"></script>
+<script th:src="@{/h-ui.admin/js/H-ui.admin.js}" type="text/javascript"></script>
 <!--/_footer 作为公共模版分离出去-->
 
 <!--请在下方写此页面业务相关的脚本-->
-<script type="text/javascript" th:src="@{/lib/jquery.contextmenu/jquery.contextmenu.r2.js}"></script>
+<script th:src="@{/lib/jquery.contextmenu/jquery.contextmenu.r2.js}" type="text/javascript"></script>
 </body>
 </html>

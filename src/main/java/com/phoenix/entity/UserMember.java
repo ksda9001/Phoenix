@@ -15,7 +15,7 @@ public class UserMember implements Serializable {
     private Integer infoID;
     private String userName;
     private String userSex;
-    @DateTimeFormat(pattern="yyyy-MM-dd")
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate userBirthday;
     private String userEthnicity;
     private String userParty;

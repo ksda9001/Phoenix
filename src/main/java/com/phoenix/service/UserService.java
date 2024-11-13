@@ -2,8 +2,6 @@ package com.phoenix.service;
 
 import com.phoenix.entity.Users;
 
-import java.util.List;
-
 public interface UserService {
     //用户注册
     Boolean register(Users user, String sw);

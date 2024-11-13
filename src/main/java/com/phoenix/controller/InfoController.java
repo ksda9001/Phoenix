@@ -9,6 +9,7 @@ import com.phoenix.entity.Users;
 import com.phoenix.service.GroupMemberService;
 import com.phoenix.service.UserMemberService;
 import com.phoenix.service.UserService;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresRoles;
@@ -18,7 +19,11 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.*;
+import java.io.UnsupportedEncodingException;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Controller
 @RequiresRoles(value = {"admin", "user"}, logical = Logical.OR)
@@ -32,19 +37,21 @@ public class InfoController {
     UserService userService;
 
     @PostMapping("/userMemberAdd")
-    public String userMemberAdd(Model model, UserMember userMember) {
+    public String userMemberAdd(HttpServletResponse response, Model model, UserMember userMember) throws UnsupportedEncodingException {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        if (user.getRole().equals("admin")){
+        if (user.getRole().equals("admin")) {
             Boolean update = userMemberService.updateUserMember(userMember);
             if (update) {
                 model.addAttribute("msg", "审批成功");
+                PDFController pdfController = new PDFController();
+                pdfController.exportMember(response, userMember);
             } else {
                 model.addAttribute("msg", "审批失败");
             }
             return "admin/approvalMemberInfo";
-        }else {
+        } else {
             userMember.setStatus("待审核");
             if (userMember.getInfoID() != null) {
                 Boolean update = userMemberService.updateUserMember(userMember);
@@ -67,19 +74,21 @@ public class InfoController {
     }
 
     @PostMapping("/groupMemberAdd")
-    public String groupMemberAdd(Model model, GroupMember groupMember) {
+    public String groupMemberAdd(HttpServletResponse response, Model model, GroupMember groupMember) throws UnsupportedEncodingException {
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
-        if (user.getRole().equals("admin")){
+        if (user.getRole().equals("admin")) {
             Boolean update = groupMemberService.updateGroupMember(groupMember);
             if (update) {
                 model.addAttribute("msg", "审批成功");
+                PDFController pdfController = new PDFController();
+                pdfController.exportGroup(response, groupMember);
             } else {
                 model.addAttribute("msg", "审批失败");
             }
             return "admin/approvalGroupInfo";
-        }else {
+        } else {
             groupMember.setStatus("待审核");
             if (groupMember.getGroupID() != null) {
                 Boolean update = groupMemberService.updateGroupMember(groupMember);
@@ -103,7 +112,7 @@ public class InfoController {
 
     @RequestMapping("/userMemberEdit")
     public String userMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
-    //进行分页，提供关键字查询
+        //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
@@ -127,7 +136,7 @@ public class InfoController {
 
     @RequestMapping("/groupMemberEdit")
     public String groupMemberList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
-    //进行分页，提供关键字查询
+        //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
