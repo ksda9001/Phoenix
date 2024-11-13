@@ -5,6 +5,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
 
 import java.util.HashMap;
@@ -33,7 +34,9 @@ public class EventsController {
     }
 
     @GetMapping("/eventsList")
-    public ModelAndView eventsList() {
+    public ModelAndView eventsList(@RequestParam(value = "keywords", defaultValue = "") String keywords) {
+        Map<String, Object> search = new HashMap<>();
+        search.put("keywords", keywords);
         ModelAndView mv = new ModelAndView();
         Map<String, Object> map = new HashMap<>();
         map.put("begin", 0);

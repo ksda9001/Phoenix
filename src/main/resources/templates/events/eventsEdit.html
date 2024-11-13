@@ -40,27 +40,18 @@
     <div class="ui container">
         <div class="ui form segment">
             <div class="fields inline">
-                <div class="field">
-                    <input type="text" name="title" placeholder="标题">
-                </div>
-                <input type="hidden" name="begin" value="0">
-                <input type="hidden" name="size" value="6">
-                <div class="field">
-                    <div class="ui selection dropdown">
-                        <input type="hidden" name="type">
-                        <i class="ui dropdown icon"></i>
-                        <div class="default text">分类</div>
-                        <div class="menu">
-                            <div class="item" th:each="type,iterStat:${types}" th:data-value="${type.getId()}"
-                                 th:text="${type.getName()}"></div>
-                        </div>
+                <form>
+                    <div class="field">
+                        <input type="text" name="title" placeholder="标题">
                     </div>
-                </div>
+                    <input type="hidden" name="begin" value="0">
+                    <input type="hidden" name="size" value="6">
+                    <div class="field right aligned">
+                        <button class="ui small teal basic button"><i class="search icon"></i>搜索
+                        </button>
+                    </div>
+                </form>
 
-                <div class="field right aligned">
-                    <button class="ui small teal basic button" onclick="initialization()"><i class="search icon"></i>搜索
-                    </button>
-                </div>
             </div>
         </div>
         <div id="table-container">
