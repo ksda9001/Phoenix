@@ -1,11 +1,11 @@
 package com.phoenix.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.springframework.format.annotation.DateTimeFormat;
 
-import java.time.LocalDate;
+import java.util.Date;
 
 @Data
 @NoArgsConstructor
@@ -14,6 +14,8 @@ public class Events {
     private Integer eventsID;
     private String eventsTitle;
     private String eventsContent;
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
-    private LocalDate eventsSendDate;
+    @JsonFormat(pattern = "yyyy-MM-dd hh", timezone = "GMT+8")
+    private Date eventsSendDate;
+    //状态0为保存，1为发布
+    private Integer status;
 }
