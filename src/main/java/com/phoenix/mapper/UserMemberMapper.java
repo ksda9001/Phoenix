@@ -20,5 +20,7 @@ public interface UserMemberMapper {
 
     UserMember selectMemberById(String infoID);
 
+    List<Integer> selectMemberIDByUserId(Integer userID);
+
     List<UserMember> adminSelectNSearch(Map<String, Object> search);
 }

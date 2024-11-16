@@ -91,4 +91,10 @@
                status LIKE '%${keywords}%')
     </select>
 
+    <select id="selectMemberIDByUserId" resultType="java.lang.Integer">
+        SELECT infoID
+        FROM user_member
+        WHERE userID = #{userID}
+    </select>
+
 </mapper>

@@ -70,8 +70,8 @@
                     <td th:text="${m.signStatus==0}?'已报名':'未报名'"></td>
                     <td>
                         <button class="ui button  red basic mini " th:attr="data-id=${m.eventsID}"
-                                th:onClick="${m.userStatus == 'enable'} ? 'unsignEvent(this)' : 'signEvent(this)'"
-                                th:title="${m.userStatus == 'enable'} ? '取消报名' : '报名'">
+                                th:onClick="${m.signStatus == 'enable'} ? 'unsignEvent(this)' : 'signEvent(this)'"
+                                th:title="${m.signStatus == 'enable'} ? '取消报名' : '报名'">
                         </button>
                     </td>
                 </tr>

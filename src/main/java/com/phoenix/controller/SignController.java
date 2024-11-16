@@ -44,20 +44,10 @@ public class SignController {
             model.addAttribute("signsTitle", "团体会员活动报名");
             search.put("type", "1");
             list = signService.selectNSearch(search);
-            for (Events events : list) {
-                if (events.getGroupID() == null) {
-                    events.setSignStatus("0");
-                }
-            }
         } else if (signType.equals("member")) {
             model.addAttribute("signsTitle", "会员活动报名");
             search.put("type", "2");
             list = signService.selectNSearch(search);
-            for (Events events : list) {
-                if (events.getInfoID() == null) {
-                    events.setSignStatus("0");
-                }
-            }
         } else {
             list = new ArrayList<>();
         }

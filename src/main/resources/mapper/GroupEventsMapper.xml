@@ -10,8 +10,10 @@
     <select id="selectSignsByID" resultType="com.phoenix.entity.GroupEvents" resultMap="BaseResult">
         SELECT *
         FROM group_events
-        WHERE groupID = #{groupID}
-        AND eventsID = #{eventsID}
+        WHERE
+        <foreach collection="groupID" item="groupID" separator=" , " open=" groupID in ( " close=" ) ">
+            #{groupID}
+        </foreach>
     </select>
 
     <insert id="groupSign">

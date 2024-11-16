@@ -3,9 +3,11 @@ package com.phoenix.mapper;
 import com.phoenix.entity.MemberEvents;
 import org.apache.ibatis.annotations.Mapper;
 
+import java.util.List;
+
 @Mapper
 public interface MemberEventsMapper {
-    MemberEvents selectSignsByID(Integer eventsID, Integer infoID);
+    MemberEvents selectSignsByID(List<Integer> infoID);
 
     Boolean memberSign(Integer eventsID, Integer infoID);
 

@@ -36,25 +36,30 @@ public class SignsServiceImpl implements SignsService {
         Users user = userService.selectUserByUsername(userName);
         MemberEvents memberEvents;
         GroupEvents groupEvents;
-        UserMember userMember;
-        GroupMember groupMember;
-        if (type.equals("1")) {
-            for (Events events: list){
-                memberEvents = memberEventsMapper.selectSignsByID(events.getEventsID(),user.getUserID());
-                if (memberEvents == null){
-                    events.setSignStatus("0");
-                }else events.setSignStatus("1");
+        List<Integer> userMemberList;
+        List<Integer> groupMemberList;
+        if (type.equals("2")) {
+            for (Events events : list) {
+                userMemberList = userMemberMapper.selectMemberIDByUserId(user.getUserID());
+                if (!userMemberList.isEmpty()){
+                    memberEvents = memberEventsMapper.selectSignsByID(userMemberList);
+                    if (memberEvents == null) {
+                        events.setSignStatus("0");
+                    } else events.setSignStatus("1");
+                }else events.setSignStatus("0");
             }
 
-        } else{
-            for (Events events: list){
-                groupEvents = groupEventsMapper.selectSignsByID(events.getEventsID(),user.getUserID());
-                if (groupEvents == null){
-                    events.setSignStatus("0");
-                }else events.setSignStatus("1");
+        } else {
+            for (Events events : list) {
+                groupMemberList = groupMemberMapper.selectMemberIDByUserId(user.getUserID());
+                if (!groupMemberList.isEmpty()){
+                    groupEvents = groupEventsMapper.selectSignsByID(groupMemberList);
+                    if (groupEvents == null) {
+                        events.setSignStatus("0");
+                    } else events.setSignStatus("1");
+                }else events.setSignStatus("0");
             }
         }
-
         return list;
     }
 
