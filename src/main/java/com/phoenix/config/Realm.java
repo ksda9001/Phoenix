@@ -3,7 +3,6 @@ package com.phoenix.config;
 import com.phoenix.entity.Users;
 import com.phoenix.service.UserService;
 import com.phoenix.util.ConfPassword;
-import com.phoenix.util.XMLUtil;
 import org.apache.shiro.authc.*;
 import org.apache.shiro.authz.AuthorizationInfo;
 import org.apache.shiro.authz.SimpleAuthorizationInfo;
@@ -51,9 +50,8 @@ public class Realm extends AuthorizingRealm {
         String pass = userEntity.getPassword();
         //传入密码与数据库校验
         ConfPassword confPassword = new ConfPassword();
-        XMLUtil xmlUtil = new XMLUtil();
         //此处进行了二次密码检验
-        if (confPassword.getPassword(password, userEntity.getSalt(), xmlUtil.getText()).equals(pass)) {
+        if (confPassword.getPassword(password, userEntity.getSalt(), 2).equals(pass)) {
             return new SimpleAuthenticationInfo(username, password, getName());
         }
         return null;

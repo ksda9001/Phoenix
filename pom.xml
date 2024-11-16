@@ -9,8 +9,9 @@
     <version>1.0</version>
 
     <properties>
-        <maven.compiler.source>23</maven.compiler.source>
-        <maven.compiler.target>23</maven.compiler.target>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <spring-boot.version>3.3.5</spring-boot.version>
@@ -190,10 +191,10 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
-                    <compilerArgs>
-                        <parameters>true</parameters>
-                        <arg>-parameters</arg>
-                    </compilerArgs>
+<!--                    <compilerArgs>-->
+<!--                        <parameters>true</parameters>-->
+<!--                        <arg>-parameters</arg>-->
+<!--                    </compilerArgs>-->
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
@@ -202,8 +203,17 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot-maven.version}</version>
                 <configuration>
-                    <mainClass>com.phoenix.Main</mainClass>
+                    <includeSystemScope>true</includeSystemScope>
+                    <mainClass>com.phoenix.PhoenixMainApplication</mainClass>
                 </configuration>
+                <executions>
+                    <execution>
+                        <id>repackage</id>
+                        <goals>
+                            <goal>repackage</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

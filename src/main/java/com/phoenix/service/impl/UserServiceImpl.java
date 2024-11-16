@@ -5,7 +5,6 @@ import com.phoenix.mapper.UserMapper;
 import com.phoenix.service.UserService;
 import com.phoenix.util.ConfPassword;
 import com.phoenix.util.SaltRandom;
-import com.phoenix.util.XMLUtil;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -38,11 +37,10 @@ public class UserServiceImpl implements UserService {
         if (user.getSalt() == null || user.getSalt().equals("")) {
             SaltRandom saltRandom = new SaltRandom();
             ConfPassword confPassword = new ConfPassword();
-            XMLUtil xmlUtil = new XMLUtil();
             String salt = saltRandom.getRandomSalt();
             //设置加盐
             user.setSalt(salt);
-            String password = confPassword.getPassword(user.getPassword(), user.getSalt(), xmlUtil.getText());
+            String password = confPassword.getPassword(user.getPassword(), user.getSalt(), 2);
             //设置密码
             user.setPassword(password);
         }
@@ -85,8 +83,7 @@ public class UserServiceImpl implements UserService {
         }
         ConfPassword confPassword = new ConfPassword();
         //获取配置文件中的迭代次数
-        XMLUtil xmlUtil = new XMLUtil();
-        String realpassword = confPassword.getPassword(password, user.getSalt(), xmlUtil.getText());
+        String realpassword = confPassword.getPassword(password, user.getSalt(), 2);
         if (realpassword.equals(user.getPassword())) {
             return true;
         }
@@ -121,11 +118,10 @@ public class UserServiceImpl implements UserService {
         if (user.getSalt() == null || user.getSalt().equals("")) {
             SaltRandom saltRandom = new SaltRandom();
             ConfPassword confPassword = new ConfPassword();
-            XMLUtil xmlUtil = new XMLUtil();
             String salt = saltRandom.getRandomSalt();
             //设置加盐
             user.setSalt(salt);
-            String password = confPassword.getPassword(user.getPassword(), user.getSalt(), xmlUtil.getText());
+            String password = confPassword.getPassword(user.getPassword(), user.getSalt(), 2);
             //设置密码
             user.setPassword(password);
         }
