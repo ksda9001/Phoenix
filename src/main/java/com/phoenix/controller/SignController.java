@@ -5,8 +5,10 @@ import com.github.pagehelper.PageInfo;
 import com.phoenix.entity.Events;
 import com.phoenix.entity.ResponseData;
 import com.phoenix.entity.Users;
+import com.phoenix.service.EventsService;
 import com.phoenix.service.SignsService;
 import com.phoenix.service.UserService;
+import com.phoenix.util.MarkdownUtil;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authz.annotation.Logical;
 import org.apache.shiro.authz.annotation.RequiresRoles;
@@ -25,6 +27,8 @@ import java.util.Map;
 @RequiresRoles(value = {"admin", "user"}, logical = Logical.OR)
 @RequestMapping("/sign")
 public class SignController {
+    @Autowired
+    EventsService eventsService;
 
     @Autowired
     SignsService signService;
@@ -32,25 +36,40 @@ public class SignController {
     @Autowired
     UserService userService;
 
-    @GetMapping("/signList")
-    public String signList(Model model, String signType, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    @GetMapping("/signListForGroup")
+    public String signListForGroup(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
         PageHelper.startPage(pageNum, pageSize);
-        List<Events> list;
-        if (signType.equals("group")) {
-            model.addAttribute("signsTitle", "团体会员活动报名");
-            search.put("type", "1");
-            list = signService.selectNSearch(search);
-        } else if (signType.equals("member")) {
-            model.addAttribute("signsTitle", "会员活动报名");
-            search.put("type", "2");
-            list = signService.selectNSearch(search);
-        } else {
-            list = new ArrayList<>();
-        }
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        model.addAttribute("signsTitle", "团体会员活动报名");
+        search.put("type", "1");
+        List<Events> list = signService.selectNSearch(search, user.getUserID());
+
+        //使用PageHelper包装数据
+        PageInfo<Events> pageInfo = new PageInfo<>(list);
+        model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
+        model.addAttribute("keywords", keywords);
+        return "/signs/signsListForMembers";
+    }
+
+    @GetMapping("/signListForMember")
+    public String signListForMember(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+        //进行分页，提供关键字查询
+        //pageSize为分页的行数
+        Map<String, Object> search = new HashMap<>();
+        search.put("keywords", keywords);
+        PageHelper.startPage(pageNum, pageSize);
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        model.addAttribute("signsTitle", "会员活动报名");
+        search.put("type", "2");
+        List<Events> list = signService.selectNSearch(search, user.getUserID());
 
         //使用PageHelper包装数据
         PageInfo<Events> pageInfo = new PageInfo<>(list);
@@ -85,4 +104,12 @@ public class SignController {
         }
     }
 
+    @GetMapping("/signsCheck/{id}")
+    public String signsCheck(Model model, @PathVariable Integer id) {
+        Events events = eventsService.selectEventsByID(id);
+        //markdown转html
+        events.setEventsContent(MarkdownUtil.markdownToHtmlExtens(events.getEventsContent()));
+        model.addAttribute("events", events);
+        return "events/eventsCheck";
+    }
 }

@@ -69,11 +69,14 @@
                     <td th:text="${#dates.format(m.eventsSendDate,'yyyy-MM-dd ')}"></td>
                     <td th:text="${m.status==0}?'草稿':'已发布'"></td>
                     <td>
+                        <a class="ui button teal inverted mini "
+                           th:href="@{'/sign/signsCheck/'+${m.eventsID}}">查看</a>
                         <a class="ui button  teal basic mini "
                            th:href="@{'/events/eventsEdit/'+${m.eventsID}}">编辑</a>
                         <button class="ui button  red basic mini " th:attr="data-id=${m.eventsID}"
                                 onclick="deleteEvent(this)">删除
                         </button>
+
                     </td>
                 </tr>
                 </tbody>

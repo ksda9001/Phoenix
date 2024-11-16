@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 
 public interface SignsService {
-    List<Events> selectNSearch(Map<String, Object> search);
+    List<Events> selectNSearch(Map<String, Object> search, Integer userID);
 
     Boolean signEvents(Integer eventsID, Integer userID, String type);
 

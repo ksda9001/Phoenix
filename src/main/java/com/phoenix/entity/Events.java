@@ -18,7 +18,5 @@ public class Events {
     private Date eventsSendDate;
     //状态0为保存，1为发布
     private Integer status;
-    private Integer infoID;
-    private Integer groupID;
     private String signStatus;
 }

@@ -21,43 +21,48 @@ public class SignsServiceImpl implements SignsService {
     @Autowired
     GroupEventsMapper groupEventsMapper;
     @Autowired
-    UserService userService;
-    @Autowired
     UserMemberMapper userMemberMapper;
     @Autowired
     GroupMemberMapper groupMemberMapper;
 
     @Override
-    public List<Events> selectNSearch(Map<String, Object> search) {
+    public List<Events> selectNSearch(Map<String, Object> search, Integer userID) {
         String type = (String) search.get("type");
         List<Events> list = eventsMapper.selectNSearch(search);
-        Subject currentUser = SecurityUtils.getSubject();
-        String userName = (String) currentUser.getPrincipal();
-        Users user = userService.selectUserByUsername(userName);
-        MemberEvents memberEvents;
-        GroupEvents groupEvents;
+        List<Integer> memberEventslist = List.of();
+        List<Integer> groupEventslist = List.of();
         List<Integer> userMemberList;
         List<Integer> groupMemberList;
-        if (type.equals("2")) {
-            for (Events events : list) {
-                userMemberList = userMemberMapper.selectMemberIDByUserId(user.getUserID());
-                if (!userMemberList.isEmpty()){
-                    memberEvents = memberEventsMapper.selectSignsByID(userMemberList);
-                    if (memberEvents == null) {
-                        events.setSignStatus("0");
-                    } else events.setSignStatus("1");
-                }else events.setSignStatus("0");
-            }
+        if (!list.isEmpty()) {
+            if (type.equals("2")) {
+                userMemberList = userMemberMapper.selectMemberIDByUserId(userID);
+                if (!userMemberList.isEmpty()) {
+                    memberEventslist = memberEventsMapper.selectSignsByID(userMemberList);
+                }
+                for (Events events : list) {
+                    if (!userMemberList.isEmpty()) {
+                        if (!memberEventslist.isEmpty()) {
+                            if (memberEventslist.stream().anyMatch(a -> a.equals(events.getEventsID()))) {
+                                events.setSignStatus("1");
+                            } else events.setSignStatus("0");
+                        } else events.setSignStatus("0");
+                    } else events.setSignStatus("0");
+                }
 
-        } else {
-            for (Events events : list) {
-                groupMemberList = groupMemberMapper.selectMemberIDByUserId(user.getUserID());
-                if (!groupMemberList.isEmpty()){
-                    groupEvents = groupEventsMapper.selectSignsByID(groupMemberList);
-                    if (groupEvents == null) {
-                        events.setSignStatus("0");
-                    } else events.setSignStatus("1");
-                }else events.setSignStatus("0");
+            } else {
+                groupMemberList = groupMemberMapper.selectMemberIDByUserId(userID);
+                if (!groupMemberList.isEmpty()) {
+                    groupEventslist = groupEventsMapper.selectSignsByID(groupMemberList);
+                }
+                for (Events events : list) {
+                    if (!groupMemberList.isEmpty()) {
+                        if (!groupEventslist.isEmpty()) {
+                            if (groupEventslist.stream().anyMatch(a -> a.equals(events.getEventsID()))) {
+                                events.setSignStatus("1");
+                            } else events.setSignStatus("0");
+                        } else events.setSignStatus("0");
+                    } else events.setSignStatus("0");
+                }
             }
         }
         return list;
@@ -66,14 +71,44 @@ public class SignsServiceImpl implements SignsService {
     @Override
     public Boolean signEvents(Integer eventsID, Integer userID, String type) {
         if (type.equals("团体会员活动报名")) {
-            return groupEventsMapper.groupSign(eventsID, userID);
-        } else return memberEventsMapper.memberSign(eventsID, userID);
+            List<Integer> groupMemberList = groupMemberMapper.selectMemberIDByUserId(userID);
+            if (!groupMemberList.isEmpty()) {
+                for (Integer i : groupMemberList) {
+                    groupEventsMapper.groupSign(eventsID, i);
+                }
+                return true;
+            } else return false;
+
+        } else {
+            List<Integer> userMemberList = userMemberMapper.selectMemberIDByUserId(userID);
+            if (!userMemberList.isEmpty()) {
+                for (Integer i : userMemberList) {
+                    groupEventsMapper.groupSign(eventsID, i);
+                }
+                return true;
+            } else return false;
+        }
     }
 
     @Override
     public Boolean unSignEvents(Integer eventsID, Integer userID, String type) {
         if (type.equals("团体会员活动报名")) {
-            return groupEventsMapper.groupUnSign(eventsID, userID);
-        } else return memberEventsMapper.memberUnSign(eventsID, userID);
+            List<Integer> groupMemberList = groupMemberMapper.selectMemberIDByUserId(userID);
+            if (!groupMemberList.isEmpty()) {
+                for (Integer i : groupMemberList) {
+                    groupEventsMapper.groupUnSign(eventsID, i);
+                }
+                return true;
+            } else return false;
+
+        } else {
+            List<Integer> userMemberList = userMemberMapper.selectMemberIDByUserId(userID);
+            if (!userMemberList.isEmpty()) {
+                for (Integer i : userMemberList) {
+                    memberEventsMapper.memberUnSign(eventsID, i);
+                }
+                return true;
+            } else return false;
+        }
     }
 }

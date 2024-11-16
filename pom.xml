@@ -24,6 +24,7 @@
         <spring-boot-maven.version>3.3.5</spring-boot-maven.version>
         <pdf.version>5.5.13.4</pdf.version>
         <pdfont.version>5.2.0</pdfont.version>
+        <markdown.version>0.24.0</markdown.version>
     </properties>
 
     <dependencies>
@@ -41,6 +42,25 @@
             <artifactId>spring-boot-devtools</artifactId>
             <scope>runtime</scope>
             <optional>true</optional>
+        </dependency>
+<!--        markdown-->
+        <!-- https://mvnrepository.com/artifact/org.commonmark/commonmark -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark</artifactId>
+            <version>${markdown.version}</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.commonmark/commonmark-ext-heading-anchor -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-heading-anchor</artifactId>
+            <version>${markdown.version}</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.commonmark/commonmark-ext-gfm-tables -->
+        <dependency>
+            <groupId>org.commonmark</groupId>
+            <artifactId>commonmark-ext-gfm-tables</artifactId>
+            <version>${markdown.version}</version>
         </dependency>
         <!-- https://mvnrepository.com/artifact/com.itextpdf/itextpdf -->
         <dependency>

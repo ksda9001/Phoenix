@@ -7,14 +7,6 @@
         <result property="infoID" column="infoID"/>
     </resultMap>
 
-    <select id="selectSignsByID" resultType="com.phoenix.entity.MemberEvents" resultMap="BaseResult">
-        SELECT *
-        FROM member_events
-        WHERE
-        <foreach collection="infoID" item="infoID" separator=" , " open=" infoID in ( " close=" ) ">
-            #{infoID}
-        </foreach>
-    </select>
 
     <insert id="memberSign">
         INSERT INTO member_events (eventsID, infoID)
@@ -27,4 +19,13 @@
         WHERE eventsID = #{eventsID}
           AND infoID = #{infoID}
     </delete>
+
+    <select id="selectSignsByID" resultType="java.lang.Integer">
+        SELECT eventsID
+        FROM member_events
+        WHERE
+        <foreach collection="infoID" item="infoID" separator=" , " open=" infoID in ( " close=" ) ">
+            #{infoID}
+        </foreach>
+    </select>
 </mapper>

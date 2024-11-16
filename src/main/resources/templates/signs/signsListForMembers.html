@@ -32,10 +32,10 @@
 </head>
 <body>
 <nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 活动管理 <span
-        class="c-gray en">&gt;</span><a id="100" th:text="${signsTitle}"></a><a class="btn btn-success radius r"
-                                                                                onclick="PageRefresh()"
-                                                                                style="line-height:1.6em;margin-top:3px" title="刷新"><i
-        class="Hui-iconfont">&#xe68f;</i></a></nav>
+        class="c-gray en">&gt;</span><a id="back_text" th:text="${signsTitle}"></a><a class="btn btn-success radius r"
+                                                                                      style="line-height:1.6em;margin-top:3px"
+                                                                                      onclick="PageRefresh()" title="刷新"><i
+        class="Hui-iconfont">&#xe68f;</i></a><</nav>
 <div class="m-container-small m-padded-tb-big">
     <div class="ui container">
         <div class="ui form segment">
@@ -67,11 +67,13 @@
                 <tr th:each="m : ${result.data.list}">
                     <td th:text="${m.eventsTitle}"></td>
                     <td th:text="${#dates.format(m.eventsSendDate,'yyyy-MM-dd ')}"></td>
-                    <td th:text="${m.signStatus==0}?'已报名':'未报名'"></td>
+                    <td th:text="${m.signStatus == '1'}?'已报名':'未报名'"></td>
                     <td>
-                        <button class="ui button  red basic mini " th:attr="data-id=${m.eventsID}"
-                                th:onClick="${m.signStatus == 'enable'} ? 'unsignEvent(this)' : 'signEvent(this)'"
-                                th:title="${m.signStatus == 'enable'} ? '取消报名' : '报名'">
+                        <a class="ui button teal inverted mini "
+                           th:href="@{'/sign/signsCheck/'+${m.eventsID}}">查看</a>
+                        <button class="ui button  blue basic mini " th:attr="data-id=${m.eventsID}"
+                                th:onClick="${m.signStatus == '1'} ? 'unsignEvent(this)' : 'signEvent(this)'"
+                                th:text="${m.signStatus == '1'} ? '取消报名' : '报名'">
                         </button>
                     </td>
                 </tr>

@@ -7,15 +7,6 @@
         <result property="groupID" column="groupID"/>
     </resultMap>
 
-    <select id="selectSignsByID" resultType="com.phoenix.entity.GroupEvents" resultMap="BaseResult">
-        SELECT *
-        FROM group_events
-        WHERE
-        <foreach collection="groupID" item="groupID" separator=" , " open=" groupID in ( " close=" ) ">
-            #{groupID}
-        </foreach>
-    </select>
-
     <insert id="groupSign">
         INSERT INTO group_events (eventsID, groupID)
         VALUES (#{eventsID}, #{groupID})
@@ -27,4 +18,14 @@
         WHERE eventsID = #{eventsID}
           AND groupID = #{groupID}
     </delete>
+
+    <select id="selectSignsByID" resultType="java.lang.Integer">
+        SELECT eventsID
+        FROM group_events
+        WHERE
+        <foreach collection="groupID" item="groupID" separator=" , " open=" groupID in ( " close=" ) ">
+            #{groupID}
+        </foreach>
+    </select>
+
 </mapper>

@@ -7,7 +7,7 @@ import java.util.List;
 
 @Mapper
 public interface MemberEventsMapper {
-    MemberEvents selectSignsByID(List<Integer> infoID);
+    List<Integer> selectSignsByID(List<Integer> infoID);
 
     Boolean memberSign(Integer eventsID, Integer infoID);
 

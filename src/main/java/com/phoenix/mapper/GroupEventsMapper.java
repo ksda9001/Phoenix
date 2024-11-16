@@ -7,7 +7,7 @@ import java.util.List;
 
 @Mapper
 public interface GroupEventsMapper {
-    GroupEvents selectSignsByID(List<Integer> groupID);
+    List<Integer> selectSignsByID(List<Integer> groupID);
 
     Boolean groupSign(Integer eventsID, Integer groupID);
 

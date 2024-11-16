@@ -6,6 +6,7 @@ import com.phoenix.entity.Events;
 import com.phoenix.entity.ResponseData;
 import com.phoenix.entity.Users;
 import com.phoenix.service.EventsService;
+import com.phoenix.util.MarkdownUtil;
 import org.apache.shiro.authz.annotation.RequiresRoles;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -67,15 +68,15 @@ public class EventsController {
 
     @PostMapping("/events")
     public String addEvents(Model model, Events events) {
-        model.addAttribute("events",events);
+        model.addAttribute("events", events);
         if (eventsService.addEvents(events)) {
-            if (events.getStatus() == 0){
+            if (events.getStatus() == 0) {
                 model.addAttribute("message", "活动保存成功!");
             } else if (events.getStatus() == 1) {
                 model.addAttribute("message", "活动发布成功!");
             }
         } else {
-            if (events.getStatus() == 0){
+            if (events.getStatus() == 0) {
                 model.addAttribute("message", "活动保存失败!");
             } else if (events.getStatus() == 1) {
                 model.addAttribute("message", "活动发布失败!");
@@ -86,7 +87,7 @@ public class EventsController {
 
     @PutMapping("/events")
     public String update(Model model, Events events) throws InterruptedException {
-        model.addAttribute("events",events);
+        model.addAttribute("events", events);
         if (eventsService.updateEvents(events)) {
             model.addAttribute("message", "活动更新成功!");
         } else {

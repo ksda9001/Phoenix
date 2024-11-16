@@ -25,12 +25,12 @@ public class CommonController {
     @Autowired
     GroupMemberService groupMemberService;
 
-    @GetMapping({"/"})
-    public String main() {
+    @GetMapping("/")
+    public String mainPage() {
         return "control/login";
     }
 
-    @GetMapping({"/login"})
+    @GetMapping("/login")
     public String login() {
         return "control/login";
     }
