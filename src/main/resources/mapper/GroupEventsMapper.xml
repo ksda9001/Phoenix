@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phoenix.mapper.GroupEventsMapper">
+    <resultMap id="BaseResult" type="com.phoenix.entity.GroupEvents">
+        <id property="ID" column="ID"/>
+        <result property="eventsID" column="eventsID"/>
+        <result property="groupID" column="groupID"/>
+    </resultMap>
+
+    <select id="selectSignsByID" resultType="com.phoenix.entity.GroupEvents" resultMap="BaseResult">
+        SELECT *
+        FROM group_events
+        WHERE groupID = #{groupID}
+        AND eventsID = #{eventsID}
+    </select>
+
+    <insert id="groupSign">
+        INSERT INTO group_events (eventsID, groupID)
+        VALUES (#{eventsID}, #{groupID})
+    </insert>
+
+    <delete id="groupUnSign">
+        DELETE
+        FROM group_events
+        WHERE eventsID = #{eventsID}
+          AND groupID = #{groupID}
+    </delete>
+</mapper>

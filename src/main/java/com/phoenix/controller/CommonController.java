@@ -126,4 +126,6 @@ public class CommonController {
             return "user/groupInfo";
         }
     }
+
+
 }
