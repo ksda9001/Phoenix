@@ -38,7 +38,7 @@ public class AdminController {
         PageInfo<Users> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/admin/adminList";
+        return "admin/adminList";
     }
 
     @PutMapping("/editStatus/{userStatus}")
@@ -120,7 +120,7 @@ public class AdminController {
         }
         //修改完成后将数据带回前端
         model.addAttribute("user", user);
-        return "/admin/adminEdit";
+        return "admin/adminEdit";
     }
 
     @PutMapping("/adminSS/{userID}/{status}")

@@ -90,6 +90,6 @@ public class UserController {
         //修改完成后将数据带回前端
         model.addAttribute("user", user);
 
-        return "/user/userEdit";
+        return "user/userEdit";
     }
 }

@@ -53,7 +53,7 @@ public class EventsController {
         PageInfo<Events> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/events/eventsList";
+        return "events/eventsList";
     }
 
     @DeleteMapping("/deleteEvents")

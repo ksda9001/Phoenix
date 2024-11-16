@@ -54,7 +54,7 @@ public class SignController {
         PageInfo<Events> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/signs/signsListForMembers";
+        return "signs/signsListForMembers";
     }
 
     @GetMapping("/signListForMember")
@@ -75,7 +75,7 @@ public class SignController {
         PageInfo<Events> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/signs/signsListForMembers";
+        return "signs/signsListForMembers";
     }
 
     @DeleteMapping("/unsign")

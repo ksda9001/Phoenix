@@ -131,7 +131,7 @@ public class InfoController {
         PageInfo<UserMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/user/memberInfoEdit";
+        return "user/memberInfoEdit";
     }
 
     @RequestMapping("/groupMemberEdit")
@@ -155,7 +155,7 @@ public class InfoController {
         PageInfo<GroupMember> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "/user/groupInfoEdit";
+        return "user/groupInfoEdit";
     }
 
     //批量删除
