@@ -191,10 +191,10 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
-<!--                    <compilerArgs>-->
+                    <compilerArgs>
 <!--                        <parameters>true</parameters>-->
-<!--                        <arg>-parameters</arg>-->
-<!--                    </compilerArgs>-->
+                        <arg>-parameters</arg>
+                    </compilerArgs>
                     <encoding>UTF-8</encoding>
                 </configuration>
             </plugin>
