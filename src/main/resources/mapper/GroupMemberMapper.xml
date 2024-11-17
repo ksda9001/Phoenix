@@ -91,4 +91,10 @@
         WHERE userID = #{userID}
     </select>
 
+    <select id="selectOrgNameByInfoID" resultType="java.lang.String">
+        SELECT orgName
+        FROM group_member
+        WHERE groupID = #{groupID}
+    </select>
+
 </mapper>

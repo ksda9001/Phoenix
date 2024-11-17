@@ -83,7 +83,7 @@ public class SignsServiceImpl implements SignsService {
             List<Integer> userMemberList = userMemberMapper.selectMemberIDByUserId(userID);
             if (!userMemberList.isEmpty()) {
                 for (Integer i : userMemberList) {
-                    groupEventsMapper.groupSign(eventsID, i);
+                    memberEventsMapper.memberSign(eventsID, i);
                 }
                 return true;
             } else return false;
@@ -110,5 +110,27 @@ public class SignsServiceImpl implements SignsService {
                 return true;
             } else return false;
         }
+    }
+
+    @Override
+    public EventsSigns eventsSigns(Integer eventsID) {
+        List<Integer> memberSignsEventslist = memberEventsMapper.selectMemberEventsByID(eventsID);
+        List<Integer> groupSignsEventslist = groupEventsMapper.selectGroupEventsByID(eventsID);
+        String tempMemberName;
+        String tempGroupName;
+        EventsSigns eventsSigns = new EventsSigns();
+        if (!memberSignsEventslist.isEmpty()) {
+            for (Integer i : memberSignsEventslist) {
+                tempMemberName = userMemberMapper.selectUserNameByInfoID(i);
+                eventsSigns.setObjectsName(eventsSigns.getObjectsName() + "," + tempMemberName);
+            }
+        }
+        if (!groupSignsEventslist.isEmpty()) {
+            for (Integer i : groupSignsEventslist) {
+                tempGroupName = groupMemberMapper.selectOrgNameByInfoID(i);
+                eventsSigns.setObjectsName(eventsSigns.getObjectsName() + "," + tempGroupName);
+            }
+        }
+        return eventsSigns;
     }
 }

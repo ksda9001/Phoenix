@@ -191,8 +191,8 @@
                 <configuration>
                     <source>21</source>
                     <target>21</target>
+<!--                    <parameters>true</parameters>-->
                     <compilerArgs>
-<!--                        <parameters>true</parameters>-->
                         <arg>-parameters</arg>
                     </compilerArgs>
                     <encoding>UTF-8</encoding>

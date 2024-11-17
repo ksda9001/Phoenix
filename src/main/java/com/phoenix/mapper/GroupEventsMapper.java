@@ -12,4 +12,6 @@ public interface GroupEventsMapper {
     Boolean groupSign(Integer eventsID, Integer groupID);
 
     Boolean groupUnSign(Integer eventsID, Integer groupID);
+
+    List<Integer> selectGroupEventsByID(Integer eventsID);
 }

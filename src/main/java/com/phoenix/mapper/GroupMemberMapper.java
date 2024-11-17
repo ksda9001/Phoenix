@@ -23,4 +23,6 @@ public interface GroupMemberMapper {
     List<Integer> selectMemberIDByUserId(Integer userID);
 
     List<GroupMember> adminSelectNSearch(Map<String, Object> search);
+
+    String selectOrgNameByInfoID(Integer groupID);
 }

@@ -13,4 +13,6 @@ public interface MemberEventsMapper {
 
     Boolean memberUnSign(Integer eventsID, Integer infoID);
 
+    List<Integer> selectMemberEventsByID(Integer eventsID);
+
 }

@@ -73,6 +73,8 @@
                            th:href="@{'/sign/signsCheck/'+${m.eventsID}}">查看</a>
                         <a class="ui button  teal basic mini "
                            th:href="@{'/events/eventsEdit/'+${m.eventsID}}">编辑</a>
+                        <a class="ui button  teal olive mini "
+                           th:href="@{'/sign/eventsSigns/'+${m.eventsID}}">报名情况</a>
                         <button class="ui button  red basic mini " th:attr="data-id=${m.eventsID}"
                                 onclick="deleteEvent(this)">删除
                         </button>

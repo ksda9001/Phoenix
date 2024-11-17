@@ -28,4 +28,10 @@
             #{infoID}
         </foreach>
     </select>
+
+    <select id="selectMemberEventsByID" resultType="java.lang.Integer">
+        SELECT infoID
+        FROM member_events
+        WHERE eventsID = #{eventsID}
+    </select>
 </mapper>

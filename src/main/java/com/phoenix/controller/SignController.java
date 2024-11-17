@@ -3,6 +3,7 @@ package com.phoenix.controller;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.phoenix.entity.Events;
+import com.phoenix.entity.EventsSigns;
 import com.phoenix.entity.ResponseData;
 import com.phoenix.entity.Users;
 import com.phoenix.service.EventsService;
@@ -111,5 +112,13 @@ public class SignController {
         events.setEventsContent(MarkdownUtil.markdownToHtmlExtens(events.getEventsContent()));
         model.addAttribute("events", events);
         return "events/eventsCheck";
+    }
+
+    @GetMapping("/eventsSigns/{eventsID}")
+    public String eventsSigns(Model model, @PathVariable Integer eventsID) {
+        Events events = eventsService.selectEventsByID(eventsID);
+        EventsSigns eventsSigns = signService.eventsSigns(eventsID);
+        model.addAttribute("eventsSigns", eventsSigns);
+        return "events/eventsSignsList";
     }
 }
