@@ -23,11 +23,11 @@
     <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
     <script>DD_belatedPNG.fix('*');</script>
     <![endif]-->
-    <title>编辑会员上报信息</title>
+    <title>编辑个人会员信息</title>
 </head>
 <body>
-<nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 会员信息 <span
-        class="c-gray en">&gt;</span> 编辑会员上报信息 <a class="btn btn-success radius r"
+<nav class="breadcrumb"><i class="Hui-iconfont">&#xe67f;</i> 首页 <span class="c-gray en">&gt;</span> 个人会员 <span
+        class="c-gray en">&gt;</span> 编辑个人会员信息 <a class="btn btn-success radius r"
                                                       onclick="PageRefresh()"
                                                       style="line-height:1.6em;margin-top:3px" title="刷新"><i
         class="Hui-iconfont">&#xe68f;</i></a></nav>
@@ -36,7 +36,7 @@
         <div class="text-c">
             <input class="input-text" name="keywords" placeholder="请输入关键字" style="width:250px" th:value="${keywords}"
                    type="text">
-            <button class="btn btn-success" id="search-btn" name=""><i class="Hui-iconfont">&#xe665;</i> 搜索会员
+            <button class="btn btn-success" id="search-btn" name=""><i class="Hui-iconfont">&#xe665;</i> 搜索个人会员
             </button>
         </div>
     </form>
@@ -45,7 +45,7 @@
                                                                onclick="info_del(this)"
                                                                th:attr="_href=@{/info/memberDel}"><i class="Hui-iconfont">&#xe6e2;</i> 批量删除</a> <a
             class="btn btn-primary radius" href="javascript:void(0);"
-            onclick="info_add('添加会员','/memberInfo','','')"><i class="Hui-iconfont">&#xe600;</i> 添加会员</a>
+            onclick="info_add('添加会员','/memberInfo','','')"><i class="Hui-iconfont">&#xe600;</i> 添加个人会员</a>
         <a class="btn btn-danger radius"
            href="javascript:void(0);"
            onclick="info_print(this)"
@@ -55,7 +55,7 @@
     <table class="table table-border table-bordered table-bg">
         <thead>
         <tr>
-            <th colspan="11" scope="col">会员列表</th>
+            <th colspan="11" scope="col">个人会员列表</th>
         </tr>
         <tr class="text-c">
             <th width="10"><input id='all' type="checkbox"></th>

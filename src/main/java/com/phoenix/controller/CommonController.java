@@ -127,5 +127,13 @@ public class CommonController {
         }
     }
 
+    @GetMapping("/memberChampionships")
+    public String memberChampionships(){
+        return "championships/memberChampionships";
+    }
 
+    @GetMapping("/groupChampionships")
+    public String groupChampionships(){
+        return "championships/groupChampionships";
+    }
 }
