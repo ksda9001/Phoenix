@@ -55,7 +55,12 @@
             </div>
             <label class="form-label col-xs-4 col-sm-2">性质：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="singlePlayerRole" th:value="${memberChampionship.singlePlayerRole}" type="text">
+               <span class="select-box" style="width:150px;">
+			<select class="select" name="groupPlayerRole" size="1">
+				<option th:selected="${memberChampionship.singlePlayerRole} eq '男单'" value="男单">男单</option>
+				<option th:selected="${memberChampionship.singlePlayerRole} eq '女单'" value="女单">女单</option>
+			</select>
+			</span></div>
             </div>
         </div>
 
@@ -88,7 +93,7 @@
             <div class="formControls col-xs-8 col-sm-9"> <span class="select-box" style="width:150px;">
 			<select class="select" name="groupPlayerRole" size="1">
 				<option th:selected="${memberChampionship.groupPlayerRole} eq '男双'" value="男双">男双</option>
-				<option th:selected="${memberChampionship.groupPlayerRole} eq '男双'" value="男双">男双</option>
+				<option th:selected="${memberChampionship.groupPlayerRole} eq '女双'" value="女双">女双</option>
 			</select>
 			</span></div>
             <label class="form-label col-xs-4 col-sm-2">双打选手2：</label>
@@ -118,9 +123,8 @@
             <label class="form-label col-xs-4 col-sm-2">性质：</label>
             <div class="formControls col-xs-8 col-sm-9"> <span class="select-box" style="width:150px;">
 			<select class="select" name="groupPlayerRole2" size="1">
-				<option value="sadmin">超级管理员</option>
-				<option value="admin">管理员</option>
-				<option value="user">用户</option>
+				<option th:selected="${memberChampionship.groupPlayerRole2} eq '男双'" value="男双">男双</option>
+				<option th:selected="${memberChampionship.groupPlayerRole2} eq '女双'" value="女双">女双</option>
 			</select>
 			</span></div>
         </div>

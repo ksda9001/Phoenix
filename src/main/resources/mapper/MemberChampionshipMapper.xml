@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phoenix.mapper.MemberChampionshipMapper">
+    <resultMap id="BaseResult" type="com.phoenix.entity.MemberChampionship">
+        <id property="ID" column="ID"/>
+        <result property="eventsID" column="eventsID"/>
+        <result property="groupID" column="groupID"/>
+    </resultMap>
+
+    <insert id="groupSign">
+        INSERT INTO group_events (eventsID, groupID)
+        VALUES (#{eventsID}, #{groupID})
+    </insert>
+
+    <delete id="groupUnSign">
+        DELETE
+        FROM group_events
+        WHERE eventsID = #{eventsID}
+          AND groupID = #{groupID}
+    </delete>
+
+    <select id="selectSignsByID" resultType="java.lang.Integer">
+        SELECT eventsID
+        FROM group_events
+        WHERE
+        <foreach collection="groupID" item="groupID" separator=" , " open=" groupID in ( " close=" ) ">
+            #{groupID}
+        </foreach>
+    </select>
+
+    <select id="selectGroupEventsByID" resultType="java.lang.Integer">
+        SELECT groupID
+        FROM group_events
+        WHERE eventsID = #{eventsID}
+    </select>
+
+</mapper>

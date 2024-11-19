@@ -9,7 +9,7 @@ import java.io.Serializable;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class MemberChampionship  implements Serializable {
+public class MemberChampionship implements Serializable {
     //采用宽表设计
     private Integer ID;
     //单打

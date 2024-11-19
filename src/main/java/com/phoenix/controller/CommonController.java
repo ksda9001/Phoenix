@@ -1,6 +1,7 @@
 package com.phoenix.controller;
 
 import com.phoenix.entity.GroupMember;
+import com.phoenix.entity.MemberChampionship;
 import com.phoenix.entity.UserMember;
 import com.phoenix.entity.Users;
 import com.phoenix.service.GroupMemberService;
@@ -128,12 +129,22 @@ public class CommonController {
     }
 
     @GetMapping("/memberChampionships")
-    public String memberChampionships(){
+    public String memberChampionships(Model model) {
+        MemberChampionship memberChampionship = new MemberChampionship();
+        //设置默认值
+        memberChampionship.setSinglePlayerSex("男");
+        memberChampionship.setGroupPlayerSex("男");
+        memberChampionship.setGroupPlayerSex2("男");
+        memberChampionship.setSinglePlayerRole("男单");
+        memberChampionship.setGroupPlayerRole("男双");
+        memberChampionship.setGroupPlayerRole2("男双");
+
+        model.addAttribute("memberChampionship", memberChampionship);
         return "championships/memberChampionships";
     }
 
     @GetMapping("/groupChampionships")
-    public String groupChampionships(){
+    public String groupChampionships() {
         return "championships/groupChampionships";
     }
 }

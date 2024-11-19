@@ -16,21 +16,21 @@ public class MemberChampionshipServiceImpl implements MemberChampionshipService 
 
     @Override
     public Boolean addMemberChampionship(MemberChampionship memberChampionship) {
-        return null;
+        return memberChampionshipMapper.addMemberChampionship(memberChampionship);
     }
 
     @Override
     public Boolean memberChampionshipDelete(List<String> idList) {
-        return null;
+        return memberChampionshipMapper.memberChampionshipDelete(idList);
     }
 
     @Override
     public Boolean memberChampionshipDeleteSingle(String id) {
-        return null;
+        return memberChampionshipMapper.memberChampionshipDeleteSingle(id);
     }
 
     @Override
     public List<MemberChampionship> selectNSearch(Map<String, Object> search) {
-        return List.of();
+        return memberChampionshipMapper.selectNSearch(search);
     }
 }
