@@ -24,30 +24,38 @@
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-group-add" method="post" th:action="@{/championship/addMemberChampionship}">
+    <form class="form form-horizontal" id="form-group-add" method="post"
+          th:action="@{/championship/addMemberChampionship}">
         <div class="row cl"></div>
         <div class="row cl"></div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">单打：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgLoc" th:value="${groupMember.orgLoc}" type="text">
+                <input class="input-text" name="singlePlayerName" th:value="${memberChampionship.singlePlayerName}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgContact" th:value="${groupMember.orgContact}" type="text">
+                <input class="input-text" name="singlePlayerIDCard" th:value="${memberChampionship.singlePlayerIDCard}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgPhone" th:value="${groupMember.orgPhone}" type="text">
+            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
+                <div class="radio-box">
+                    <input id="msex-1" name="singlePlayerSex" type="radio" value="男" th:checked="${memberChampionship.singlePlayerSex} eq '男' ">
+                    <label for="msex-1">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-2" name="singlePlayerSex" type="radio" value="女" th:checked="${memberChampionship.singlePlayerSex} eq '女' ">
+                    <label for="msex-2">女</label>
+                </div>
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgEmail" th:value="${groupMember.orgEmail}" type="text">
+                <input class="input-text" name="singlePlayerAge" th:value="${memberChampionship.singlePlayerAge}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性质：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="singlePlayerRole" th:value="${memberChampionship.singlePlayerRole}" type="text">
             </div>
         </div>
 
@@ -55,73 +63,66 @@
             <label class="form-label col-xs-4 col-sm-2">双打选手1：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgLoc" th:value="${groupMember.orgLoc}" type="text">
+                <input class="input-text" name="groupPlayerName" th:value="${memberChampionship.groupPlayerName}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgContact" th:value="${groupMember.orgContact}" type="text">
+                <input class="input-text" name="orgContact" th:value="${memberChampionship.groupPlayerIDCard}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9 skin-minimal">
                 <div class="radio-box">
-                    <input name="userSex" type="radio" id="sex-1" value="男" checked>
-                    <label for="sex-1">男</label>
+                    <input checked id="gsex-1" name="groupPlayerSex" type="radio" value="男" th:checked="${memberChampionship.groupPlayerSex} eq '男'>
+                    <label for="gsex-1">男</label>
                 </div>
                 <div class="radio-box">
-                    <input type="radio" id="sex-2" value="女" name="userSex">
-                    <label for="sex-2">女</label>
+                    <input id="gsex-2" name="groupPlayerSex" type="radio" value="女" th:checked="${memberChampionship.groupPlayerSex} eq '女'>
+                    <label for="gsex-2">女</label>
                 </div>
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgEmail" th:value="${groupMember.orgEmail}" type="text">
+                <input class="input-text" name="orgEmail" th:value="${memberChampionship.groupPlayerAge}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性质：</label>
-            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
-                <div class="radio-box">
-                    <input name="userSex" type="radio" id="sex-1" value="男" checked>
-                    <label for="sex-1">男</label>
-                </div>
-                <div class="radio-box">
-                    <input type="radio" id="sex-2" value="女" name="userSex">
-                    <label for="sex-2">女</label>
-                </div>
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">双打选手1：</label>
+            <div class="formControls col-xs-8 col-sm-9"> <span class="select-box" style="width:150px;">
+			<select class="select" name="groupPlayerRole" size="1">
+				<option th:selected="${memberChampionship.groupPlayerRole} eq '男双'" value="男双">男双</option>
+				<option th:selected="${memberChampionship.groupPlayerRole} eq '男双'" value="男双">男双</option>
+			</select>
+			</span></div>
+            <label class="form-label col-xs-4 col-sm-2">双打选手2：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgLoc" th:value="${groupMember.orgLoc}" type="text">
+                <input class="input-text" name="orgLoc" th:value="${memberChampionship.groupPlayerName2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgContact" th:value="${groupMember.orgContact}" type="text">
+                <input class="input-text" name="orgContact" th:value="${memberChampionship.groupPlayerIDCard2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9 skin-minimal">
                 <div class="radio-box">
-                    <input name="userSex" type="radio" id="sex-1" value="男" checked>
-                    <label for="sex-1">男</label>
+                    <input checked id="ggsex-1" name="groupPlayerSex2" type="radio" value="男" th:checked="${memberChampionship.groupPlayerSex2} eq '男'>
+                    <label for="ggsex-1">男</label>
                 </div>
                 <div class="radio-box">
-                    <input type="radio" id="sex-2" value="女" name="userSex">
-                    <label for="sex-2">女</label>
+                    <input id="ggsex-2" name="groupPlayerSex2" type="radio" value="女" th:checked="${memberChampionship.groupPlayerSex2} eq '女'>
+                    <label for="ggsex-2">女</label>
                 </div>
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgEmail" th:value="${groupMember.orgEmail}" type="text">
+                <input class="input-text" name="groupPlayerAge2" th:value="${memberChampionship.groupPlayerAge2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性质：</label>
-            <div class="formControls col-xs-8 col-sm-9 skin-minimal">
-                <div class="radio-box">
-                    <input name="userSex" type="radio" id="sex-1" value="男" checked>
-                    <label for="sex-1">男</label>
-                </div>
-                <div class="radio-box">
-                    <input type="radio" id="sex-2" value="女" name="userSex">
-                    <label for="sex-2">女</label>
-                </div>
-            </div>
+            <div class="formControls col-xs-8 col-sm-9"> <span class="select-box" style="width:150px;">
+			<select class="select" name="groupPlayerRole2" size="1">
+				<option value="sadmin">超级管理员</option>
+				<option value="admin">管理员</option>
+				<option value="user">用户</option>
+			</select>
+			</span></div>
         </div>
 
         <div class="row cl">
