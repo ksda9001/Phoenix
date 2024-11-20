@@ -6,7 +6,7 @@
 
     <groupId>com.phoenix</groupId>
     <artifactId>Phoenix</artifactId>
-    <version>1.0</version>
+    <version>1.25.0</version>
 
     <properties>
         <java.version>21</java.version>
