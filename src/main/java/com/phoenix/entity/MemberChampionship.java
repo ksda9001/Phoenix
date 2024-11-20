@@ -12,6 +12,7 @@ import java.io.Serializable;
 public class MemberChampionship implements Serializable {
     //采用宽表设计
     private Integer ID;
+    private Integer userID;
     //单打
     private String singlePlayerName;
     private String singlePlayerIDCard;

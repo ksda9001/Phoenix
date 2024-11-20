@@ -33,4 +33,19 @@ public class GroupChampionshipServiceImpl implements GroupChampionshipService {
     public List<GroupChampionship> selectNSearch(Map<String, Object> search) {
         return groupChampionshipMapper.selectNSearch(search);
     }
+
+    @Override
+    public List<GroupChampionship> selectNSearchForUser(Map<String, Object> search) {
+        return groupChampionshipMapper.selectNSearchForUser(search);
+    }
+
+    @Override
+    public GroupChampionship getGroupChampionshipByID(Integer ID) {
+        return groupChampionshipMapper.getGroupChampionshipByID(ID);
+    }
+
+    @Override
+    public Boolean updateGroupChampionship(GroupChampionship groupChampionship) {
+        return groupChampionshipMapper.updateGroupChampionship(groupChampionship);
+    }
 }

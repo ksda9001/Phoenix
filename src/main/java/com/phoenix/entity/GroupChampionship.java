@@ -11,6 +11,7 @@ import java.io.Serializable;
 @AllArgsConstructor
 public class GroupChampionship  implements Serializable {
     //使用宽表设计
+    private Integer userID;
     private Integer ID;
     private String groupName;
     private String teamLeaderName;

@@ -3,6 +3,7 @@
 <mapper namespace="com.phoenix.mapper.MemberChampionshipMapper">
     <resultMap id="BaseResult" type="com.phoenix.entity.MemberChampionship">
         <id property="ID" column="ID"/>
+        <result property="userID" column="userID"/>
         <result property="singlePlayerName" column="singlePlayerName"/>
         <result property="singlePlayerIDCard" column="singlePlayerIDCard"/>
         <result property="singlePlayerSex" column="singlePlayerSex"/>
@@ -21,20 +22,40 @@
     </resultMap>
 
     <insert id="addMemberChampionship">
-        INSERT INTO member_championship (singlePlayerName, singlePlayerIDCard,singlePlayerSex,
-        singlePlayerAge,singlePlayerRole,groupPlayerName,groupPlayerIDCard,
-        groupPlayerSex,groupPlayerAge,groupPlayerRole,groupPlayerName2,
-        groupPlayerIDCard2,groupPlayerSex2,groupPlayerAge2,groupPlayerRole2)
-        VALUES (#{singlePlayerName}, #{singlePlayerIDCard}, #{singlePlayerSex},
-        #{singlePlayerAge},#{singlePlayerRole},#{groupPlayerName},#{groupPlayerIDCard},
-        #{groupPlayerSex},#{groupPlayerAge},#{groupPlayerRole},#{groupPlayerName2},
-        #{groupPlayerIDCard2},#{groupPlayerSex2},#{groupPlayerAge2},#{groupPlayerRole2})
+        INSERT INTO member_championship (userID, singlePlayerName, singlePlayerIDCard, singlePlayerSex,
+                                         singlePlayerAge, singlePlayerRole, groupPlayerName, groupPlayerIDCard,
+                                         groupPlayerSex, groupPlayerAge, groupPlayerRole, groupPlayerName2,
+                                         groupPlayerIDCard2, groupPlayerSex2, groupPlayerAge2, groupPlayerRole2)
+        VALUES (#{userID}, #{singlePlayerName}, #{singlePlayerIDCard}, #{singlePlayerSex},
+                #{singlePlayerAge}, #{singlePlayerRole}, #{groupPlayerName}, #{groupPlayerIDCard},
+                #{groupPlayerSex}, #{groupPlayerAge}, #{groupPlayerRole}, #{groupPlayerName2},
+                #{groupPlayerIDCard2}, #{groupPlayerSex2}, #{groupPlayerAge2}, #{groupPlayerRole2})
     </insert>
+
+    <update id="updateMemberChampionship">
+        UPDATE member_championship
+        SET singlePlayerName   = #{singlePlayerName},
+            singlePlayerIDCard = #{singlePlayerIDCard},
+            singlePlayerSex    = #{singlePlayerSex},
+            singlePlayerAge    = #{singlePlayerAge},
+            singlePlayerRole   = #{singlePlayerRole},
+            groupPlayerName    = #{groupPlayerName},
+            groupPlayerIDCard  = #{groupPlayerIDCard},
+            groupPlayerSex     = #{groupPlayerSex},
+            groupPlayerAge     = #{groupPlayerAge},
+            groupPlayerRole    = #{groupPlayerRole},
+            groupPlayerName2   = #{groupPlayerName2},
+            groupPlayerIDCard2 = #{groupPlayerIDCard2},
+            groupPlayerSex2    = #{groupPlayerSex2},
+            groupPlayerAge2    = #{groupPlayerAge2},
+            groupPlayerRole2   = #{groupPlayerRole2}
+        WHERE ID = #{ID}
+    </update>
 
     <delete id="memberChampionshipDelete">
         DELETE
         FROM member_championship
-        WHERE 
+        WHERE
         <foreach collection="ID" item="ID" separator=" , " open=" ID in ( " close=" ) ">
             #{ID}
         </foreach>
@@ -50,13 +71,33 @@
         SELECT *
         FROM member_championship
         WHERE (
+                  singlePlayerName LIKE '%${keywords}%' OR
+                  singlePlayerIDCard LIKE '%${keywords}' OR
+                  groupPlayerName LIKE '%${keywords}%' OR
+                  groupPlayerIDCard LIKE '%${keywords}' OR
+                  groupPlayerName2 LIKE '%${keywords}%' OR
+                  groupPlayerIDCard2 LIKE '%${keywords}'
+                  )
+    </select>
+
+    <select id="selectNSearchForUser" resultType="com.phoenix.entity.MemberChampionship">
+        SELECT *
+        FROM member_championship
+        WHERE (
             singlePlayerName LIKE '%${keywords}%' OR
-            singlePlayerIDCard LIKE '%${keywords}'
+            singlePlayerIDCard LIKE '%${keywords}' OR
             groupPlayerName LIKE '%${keywords}%' OR
             groupPlayerIDCard LIKE '%${keywords}' OR
             groupPlayerName2 LIKE '%${keywords}%' OR
             groupPlayerIDCard2 LIKE '%${keywords}'
-        )
+            )
+          AND userID = '%${userID}'
+    </select>
+
+    <select id="getMemberChampionshipByID" resultType="com.phoenix.entity.MemberChampionship">
+        SELECT *
+        FROM member_championship
+        WHERE ID = '%${ID}'
     </select>
 
 </mapper>

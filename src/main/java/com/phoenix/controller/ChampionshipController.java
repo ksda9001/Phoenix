@@ -2,12 +2,12 @@ package com.phoenix.controller;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import com.phoenix.entity.Events;
-import com.phoenix.entity.GroupChampionship;
-import com.phoenix.entity.MemberChampionship;
-import com.phoenix.entity.ResponseData;
+import com.phoenix.entity.*;
 import com.phoenix.service.GroupChampionshipService;
 import com.phoenix.service.MemberChampionshipService;
+import com.phoenix.service.UserService;
+import org.apache.shiro.SecurityUtils;
+import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,6 +25,8 @@ public class ChampionshipController {
     GroupChampionshipService groupChampionshipService;
     @Autowired
     MemberChampionshipService memberChampionshipService;
+    @Autowired
+    UserService userService;
 
     //单项赛
     @GetMapping("/memberChampionshipList")
@@ -34,20 +36,30 @@ public class ChampionshipController {
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
         PageHelper.startPage(pageNum, pageSize);
-        List<MemberChampionship> list = memberChampionshipService.selectNSearch(search);
         //使用PageHelper包装数据
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        List<MemberChampionship> list;
+        if (user.getRole().equals("admin")) {
+            list = memberChampionshipService.selectNSearch(search);
+        } else {
+            search.put("keywords", user.getUserID());
+            list = memberChampionshipService.selectNSearchForUser(search);
+        }
         PageInfo<MemberChampionship> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "events/eventsList";
+
+        return "championships/memberChampionshipsList";
     }
 
     @PostMapping("/addMemberChampionship")
-    public ResponseData<String> addMemberChampionship(Model model, MemberChampionship memberChampionship){
+    public ResponseData<String> addMemberChampionship(Model model, MemberChampionship memberChampionship) {
         Boolean addMemberChampionship = memberChampionshipService.addMemberChampionship(memberChampionship);
-        if (addMemberChampionship){
+        if (addMemberChampionship) {
             return new ResponseData<>(200, "上传成功！", null);
-        }else {
+        } else {
             return new ResponseData<>(500, "上传失败！", null);
         }
     }
@@ -66,7 +78,7 @@ public class ChampionshipController {
         }
     }
 
-    @DeleteMapping("/delMC/{submitID}")
+    @DeleteMapping("/delMC/{ID}")
     @ResponseBody
     public ResponseData<String> delMC(@PathVariable String ID) {
         Boolean test = memberChampionshipService.memberChampionshipDeleteSingle(ID);
@@ -77,7 +89,28 @@ public class ChampionshipController {
         }
     }
 
-   //团体赛
+    @GetMapping("/memberChampionshipEditPage/{ID}")
+    public String memberChampionshipEditPage(Model model, @PathVariable Integer ID) {
+        MemberChampionship memberChampionship = memberChampionshipService.getMemberChampionshipByID(ID);
+        model.addAttribute("memberChampionship", memberChampionship);
+        model.addAttribute("method", "put");
+        return "championships/memberChampionships";
+    }
+
+    @PutMapping("/memberChampionshipEdit")
+    public String memberChampionshipEdit(Model model, MemberChampionship memberChampionship) throws InterruptedException {
+        model.addAttribute("memberChampionship", memberChampionship);
+        if (memberChampionshipService.updateMemberChampionship(memberChampionship)) {
+            model.addAttribute("message", "更新成功!");
+        } else {
+            model.addAttribute("message", "更新失败!");
+            wait(1000);
+            return "championships/memberChampionshipsList";
+        }
+        return "championships/memberChampionships";
+    }
+
+    //团体赛
     @GetMapping("/groupChampionshipList")
     public String groupChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
         //进行分页，提供关键字查询
@@ -85,20 +118,29 @@ public class ChampionshipController {
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
         PageHelper.startPage(pageNum, pageSize);
-        List<GroupChampionship> list = groupChampionshipService.selectNSearch(search);
         //使用PageHelper包装数据
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        List<GroupChampionship> list;
+        if (user.getRole().equals("admin")) {
+            list = groupChampionshipService.selectNSearch(search);
+        } else {
+            search.put("keywords", user.getUserID());
+            list = groupChampionshipService.selectNSearchForUser(search);
+        }
         PageInfo<GroupChampionship> pageInfo = new PageInfo<>(list);
         model.addAttribute("result", new ResponseData<>(200, "ok", pageInfo));
         model.addAttribute("keywords", keywords);
-        return "events/eventsList";
+        return "championships/groupChampionshipsList";
     }
 
     @PostMapping("/addGroupChampionship")
-    public ResponseData<String> addMemberChampionship(Model model, GroupChampionship groupChampionship){
+    public ResponseData<String> addMemberChampionship(Model model, GroupChampionship groupChampionship) {
         Boolean addMemberChampionship = groupChampionshipService.addGroupChampionship(groupChampionship);
-        if (addMemberChampionship){
+        if (addMemberChampionship) {
             return new ResponseData<>(200, "上传成功！", null);
-        }else {
+        } else {
             return new ResponseData<>(500, "上传失败！", null);
         }
     }
@@ -116,8 +158,8 @@ public class ChampionshipController {
             return new ResponseData<>(500, "删除失败！", null);
         }
     }
-    
-    @DeleteMapping("/delGC/{submitID}")
+
+    @DeleteMapping("/delGC/{ID}")
     @ResponseBody
     public ResponseData<String> delGC(@PathVariable String ID) {
         Boolean test = groupChampionshipService.groupChampionshipDeleteSingle(ID);
@@ -126,5 +168,26 @@ public class ChampionshipController {
         } else {
             return new ResponseData<>(500, "删除失败！", null);
         }
+    }
+
+    @GetMapping("/groupChampionshipEditPage/{ID}")
+    public String groupChampionshipEditPage(Model model, @PathVariable Integer ID) {
+        GroupChampionship groupChampionship = groupChampionshipService.getGroupChampionshipByID(ID);
+        model.addAttribute("groupChampionship", groupChampionship);
+        model.addAttribute("method", "put");
+        return "championships/memberChampionships";
+    }
+
+    @PutMapping("/groupChampionshipEdit")
+    public String groupChampionshipEdit(Model model, GroupChampionship groupChampionship) throws InterruptedException {
+        model.addAttribute("groupChampionship", groupChampionship);
+        if (groupChampionshipService.updateGroupChampionship(groupChampionship)) {
+            model.addAttribute("message", "更新成功!");
+        } else {
+            model.addAttribute("message", "更新失败!");
+            wait(1000);
+            return "championships/groupChampionshipsList";
+        }
+        return "championships/groupChampionships";
     }
 }

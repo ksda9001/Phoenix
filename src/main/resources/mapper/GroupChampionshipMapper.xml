@@ -3,6 +3,7 @@
 <mapper namespace="com.phoenix.mapper.GroupChampionshipMapper">
     <resultMap id="BaseResult" type="com.phoenix.entity.GroupChampionship">
         <id property="ID" column="ID"/>
+        <result property="userID" column="userID"/>
         <result property="groupName" column="groupName"/>
         <result property="teamLeaderName" column="teamLeaderName"/>
         <result property="teamLeaderPhone" column="teamLeaderPhone"/>
@@ -66,49 +67,116 @@
     </resultMap>
 
     <insert id="addGroupChampionship">
-        INSERT INTO group_championship (
-        groupName,
-        teamLeaderName,teamLeaderPhone,
-        coachName,coachPhone,
-        athleteName,athleteSex,athleteAge,athleteIDCard,
-        athleteName2,athleteSex2,athleteAge2,athleteIDCard2,
-        athleteName3,athleteSex3,athleteAge3,athleteIDCard3,
-        athleteName4,athleteSex4,athleteAge4,athleteIDCard4,
-        athleteName5,athleteSex5,athleteAge5,athleteIDCard5,
-        athleteName6,athleteSex6,athleteAge6,athleteIDCard6,
-        athleteName7,athleteSex7,athleteAge7,athleteIDCard7,
-        athleteName8,athleteSex8,athleteAge8,athleteIDCard8,
-        athleteName9,athleteSex9,athleteAge9,athleteIDCard9,
-        athleteName10,athleteSex10,athleteAge10,athleteIDCard10,
-        substituteName,substituteSex,substituteAge,substituteIDCard,
-        substituteName2,substituteSex2,substituteAge2,substituteIDCard2,
-        substituteName3,substituteSex3,substituteAge3,substituteIDCard3,
-        substituteName4,substituteSex4,substituteAge4,substituteIDCard4)
-        VALUES (
-            #{groupName},
-        #{teamLeaderName},#{teamLeaderPhone},
-        #{coachName},#{coachPhone},
-        #{athleteName},#{athleteSex},#{athleteAge},#{athleteIDCard},
-        #{athleteName2},#{athleteSex2},#{athleteAge2},#{athleteIDCard2},
-        #{athleteName3},#{athleteSex3},#{athleteAge3},#{athleteIDCard3},
-        #{athleteName4},#{athleteSex4},#{athleteAge4},#{athleteIDCard4},
-        #{athleteName5},#{athleteSex5},#{athleteAge5},#{athleteIDCard5},
-        #{athleteName6},#{athleteSex6},#{athleteAge6},#{athleteIDCard6},
-        #{athleteName7},#{athleteSex7},#{athleteAge7},#{athleteIDCard7},
-        #{athleteName8},#{athleteSex8},#{athleteAge8},#{athleteIDCard8},
-        #{athleteName9},#{athleteSex9},#{athleteAge9},#{athleteIDCard9},
-        #{athleteName10},#{athleteSex10},#{athleteAge10},#{athleteIDCard10},
-        #{substituteName},#{substituteSex},#{substituteAge},#{substituteIDCard},
-        #{substituteName2},#{substituteSex2},#{substituteAge2},#{substituteIDCard2},
-        #{substituteName3},#{substituteSex3},#{substituteAge3},#{substituteIDCard3},
-        #{substituteName4},#{substituteSex4},#{substituteAge4},#{substituteIDCard4}
-        )
+        INSERT INTO group_championship (userID,
+                                        groupName,
+                                        teamLeaderName, teamLeaderPhone,
+                                        coachName, coachPhone,
+                                        athleteName, athleteSex, athleteAge, athleteIDCard,
+                                        athleteName2, athleteSex2, athleteAge2, athleteIDCard2,
+                                        athleteName3, athleteSex3, athleteAge3, athleteIDCard3,
+                                        athleteName4, athleteSex4, athleteAge4, athleteIDCard4,
+                                        athleteName5, athleteSex5, athleteAge5, athleteIDCard5,
+                                        athleteName6, athleteSex6, athleteAge6, athleteIDCard6,
+                                        athleteName7, athleteSex7, athleteAge7, athleteIDCard7,
+                                        athleteName8, athleteSex8, athleteAge8, athleteIDCard8,
+                                        athleteName9, athleteSex9, athleteAge9, athleteIDCard9,
+                                        athleteName10, athleteSex10, athleteAge10, athleteIDCard10,
+                                        substituteName, substituteSex, substituteAge, substituteIDCard,
+                                        substituteName2, substituteSex2, substituteAge2, substituteIDCard2,
+                                        substituteName3, substituteSex3, substituteAge3, substituteIDCard3,
+                                        substituteName4, substituteSex4, substituteAge4, substituteIDCard4)
+        VALUES (#{userID},
+                #{groupName},
+                #{teamLeaderName}, #{teamLeaderPhone},
+                #{coachName}, #{coachPhone},
+                #{athleteName}, #{athleteSex}, #{athleteAge}, #{athleteIDCard},
+                #{athleteName2}, #{athleteSex2}, #{athleteAge2}, #{athleteIDCard2},
+                #{athleteName3}, #{athleteSex3}, #{athleteAge3}, #{athleteIDCard3},
+                #{athleteName4}, #{athleteSex4}, #{athleteAge4}, #{athleteIDCard4},
+                #{athleteName5}, #{athleteSex5}, #{athleteAge5}, #{athleteIDCard5},
+                #{athleteName6}, #{athleteSex6}, #{athleteAge6}, #{athleteIDCard6},
+                #{athleteName7}, #{athleteSex7}, #{athleteAge7}, #{athleteIDCard7},
+                #{athleteName8}, #{athleteSex8}, #{athleteAge8}, #{athleteIDCard8},
+                #{athleteName9}, #{athleteSex9}, #{athleteAge9}, #{athleteIDCard9},
+                #{athleteName10}, #{athleteSex10}, #{athleteAge10}, #{athleteIDCard10},
+                #{substituteName}, #{substituteSex}, #{substituteAge}, #{substituteIDCard},
+                #{substituteName2}, #{substituteSex2}, #{substituteAge2}, #{substituteIDCard2},
+                #{substituteName3}, #{substituteSex3}, #{substituteAge3}, #{substituteIDCard3},
+                #{substituteName4}, #{substituteSex4}, #{substituteAge4}, #{substituteIDCard4})
     </insert>
+
+    <update id="updateGroupChampionship">
+    UPDATE group_championship
+    SET
+        userID = #{userID},
+        groupName = #{groupName},
+        teamLeaderName = #{teamLeaderName},
+        teamLeaderPhone = #{teamLeaderPhone},
+        coachName = #{coachName},
+        coachPhone = #{coachPhone},
+        athleteName = #{athleteName},
+        athleteSex = #{athleteSex},
+        athleteAge = #{athleteAge},
+        athleteIDCard = #{athleteIDCard},
+        athleteName2 = #{athleteName2},
+        athleteSex2 = #{athleteSex2},
+        athleteAge2 = #{athleteAge2},
+        athleteIDCard2 = #{athleteIDCard2},
+        athleteName3 = #{athleteName3},
+        athleteSex3 = #{athleteSex3},
+        athleteAge3 = #{athleteAge3},
+        athleteIDCard3 = #{athleteIDCard3},
+        athleteName4 = #{athleteName4},
+        athleteSex4 = #{athleteSex4},
+        athleteAge4 = #{athleteAge4},
+        athleteIDCard4 = #{athleteIDCard4},
+        athleteName5 = #{athleteName5},
+        athleteSex5 = #{athleteSex5},
+        athleteAge5 = #{athleteAge5},
+        athleteIDCard5 = #{athleteIDCard5},
+        athleteName6 = #{athleteName6},
+        athleteSex6 = #{athleteSex6},
+        athleteAge6 = #{athleteAge6},
+        athleteIDCard6 = #{athleteIDCard6},
+        athleteName7 = #{athleteName7},
+        athleteSex7 = #{athleteSex7},
+        athleteAge7 = #{athleteAge7},
+        athleteIDCard7 = #{athleteIDCard7},
+        athleteName8 = #{athleteName8},
+        athleteSex8 = #{athleteSex8},
+        athleteAge8 = #{athleteAge8},
+        athleteIDCard8 = #{athleteIDCard8},
+        athleteName9 = #{athleteName9},
+        athleteSex9 = #{athleteSex9},
+        athleteAge9 = #{athleteAge9},
+        athleteIDCard9 = #{athleteIDCard9},
+        athleteName10 = #{athleteName10},
+        athleteSex10 = #{athleteSex10},
+        athleteAge10 = #{athleteAge10},
+        athleteIDCard10 = #{athleteIDCard10},
+        substituteName = #{substituteName},
+        substituteSex = #{substituteSex},
+        substituteAge = #{substituteAge},
+        substituteIDCard = #{substituteIDCard},
+        substituteName2 = #{substituteName2},
+        substituteSex2 = #{substituteSex2},
+        substituteAge2 = #{substituteAge2},
+        substituteIDCard2 = #{substituteIDCard2},
+        substituteName3 = #{substituteName3},
+        substituteSex3 = #{substituteSex3},
+        substituteAge3 = #{substituteAge3},
+        substituteIDCard3 = #{substituteIDCard3},
+        substituteName4 = #{substituteName4},
+        substituteSex4 = #{substituteSex4},
+        substituteAge4 = #{substituteAge4},
+        substituteIDCard4 = #{substituteIDCard4}
+    WHERE ID = #{ID}
+    </update>
 
     <delete id="groupChampionshipDelete">
         DELETE
         FROM group_championship
-        WHERE 
+        WHERE
         <foreach collection="ID" item="ID" separator=" , " open=" ID in ( " close=" ) ">
             #{ID}
         </foreach>
@@ -124,12 +192,31 @@
         SELECT *
         FROM group_championship
         WHERE (
+                  groupName LIKE '%${keywords}%' OR
+                  teamLeaderName LIKE '%${keywords}' OR
+                  teamLeaderPhone LIKE '%${keywords}%' OR
+                  coachName LIKE '%${keywords}' OR
+                  coachPhone LIKE '%${keywords}%'
+                  )
+    </select>
+
+    <select id="selectNSearchForUser" resultType="com.phoenix.entity.MemberChampionship" resultMap="BaseResult">
+        SELECT *
+        FROM group_championship
+        WHERE (
             groupName LIKE '%${keywords}%' OR
-            teamLeaderName LIKE '%${keywords}'
+            teamLeaderName LIKE '%${keywords}' OR
             teamLeaderPhone LIKE '%${keywords}%' OR
             coachName LIKE '%${keywords}' OR
             coachPhone LIKE '%${keywords}%'
-        )
+            )
+          AND userID = '%${userID}'
+    </select>
+
+    <select id="getGroupChampionshipByID" resultType="com.phoenix.entity.GroupChampionship">
+        SELECT *
+        FROM group_championship
+        WHERE userID = '%${userID}'
     </select>
 
 </mapper>

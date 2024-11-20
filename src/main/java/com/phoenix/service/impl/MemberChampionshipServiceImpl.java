@@ -33,4 +33,19 @@ public class MemberChampionshipServiceImpl implements MemberChampionshipService 
     public List<MemberChampionship> selectNSearch(Map<String, Object> search) {
         return memberChampionshipMapper.selectNSearch(search);
     }
+
+    @Override
+    public List<MemberChampionship> selectNSearchForUser(Map<String, Object> search) {
+        return memberChampionshipMapper.selectNSearchForUser(search);
+    }
+
+    @Override
+    public MemberChampionship getMemberChampionshipByID(Integer ID) {
+        return memberChampionshipMapper.getMemberChampionshipByID(ID);
+    }
+
+    @Override
+    public Boolean updateMemberChampionship(MemberChampionship memberChampionship) {
+        return memberChampionshipMapper.updateMemberChampionship(memberChampionship);
+    }
 }

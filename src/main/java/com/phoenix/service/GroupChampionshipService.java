@@ -13,4 +13,10 @@ public interface GroupChampionshipService {
     Boolean groupChampionshipDeleteSingle(String id);
 
     List<GroupChampionship> selectNSearch(Map<String, Object> search);
+
+    List<GroupChampionship> selectNSearchForUser(Map<String, Object> search);
+
+    GroupChampionship getGroupChampionshipByID(Integer ID);
+
+    Boolean updateGroupChampionship(GroupChampionship groupChampionship);
 }
