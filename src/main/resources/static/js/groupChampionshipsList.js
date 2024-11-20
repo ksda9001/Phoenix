@@ -29,7 +29,7 @@ function groupChampionships_add(title, url, w, h) {
 }
 
 function deleteConfirm(u) {
-    layer.confirm('确认要删除该账户吗？', function () {
+    layer.confirm('确认要删除该条目吗？', function () {
         $.ajax({
             type: "delete",
             dataType: "json",
@@ -65,7 +65,7 @@ function groupChampionships_del(t) {
                 num++;
             }
         }
-        layer.confirm('确认要删除选中的' + num + '个账户吗？', function () {
+        layer.confirm('确认要删除选中的' + num + '个条目吗？', function () {
             $.ajax({
                 type: "delete",
                 dataType: "json",

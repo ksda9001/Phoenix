@@ -44,7 +44,7 @@ public class ChampionshipController {
         if (user.getRole().equals("admin")) {
             list = memberChampionshipService.selectNSearch(search);
         } else {
-            search.put("keywords", user.getUserID());
+            search.put("userID", user.getUserID());
             list = memberChampionshipService.selectNSearchForUser(search);
         }
         PageInfo<MemberChampionship> pageInfo = new PageInfo<>(list);
@@ -56,11 +56,15 @@ public class ChampionshipController {
 
     @PostMapping("/addMemberChampionship")
     public String addMemberChampionship(Model model, MemberChampionship memberChampionship) {
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        memberChampionship.setUserID(user.getUserID());
         Boolean addMemberChampionship = memberChampionshipService.addMemberChampionship(memberChampionship);
         if (addMemberChampionship) {
-            model.addAttribute("msg","上传成功！");
+            model.addAttribute("msg", "上传成功！");
         } else {
-            model.addAttribute("msg","上传失败！");
+            model.addAttribute("msg", "上传失败！");
         }
         return "championships/memberChampionships";
     }
@@ -90,24 +94,25 @@ public class ChampionshipController {
         }
     }
 
-    @GetMapping("/memberChampionshipEditPage/{ID}")
-    public String memberChampionshipEditPage(Model model, @PathVariable Integer ID) {
+    @GetMapping("/memberChampionshipEditPage")
+    public String memberChampionshipEditPage(Model model, Integer ID) {
         MemberChampionship memberChampionship = memberChampionshipService.getMemberChampionshipByID(ID);
         model.addAttribute("memberChampionship", memberChampionship);
         model.addAttribute("method", "put");
         return "championships/memberChampionships";
     }
 
-    @PutMapping("/memberChampionshipEdit")
+    @PutMapping("/addMemberChampionship")
     public String memberChampionshipEdit(Model model, MemberChampionship memberChampionship) throws InterruptedException {
         model.addAttribute("memberChampionship", memberChampionship);
         if (memberChampionshipService.updateMemberChampionship(memberChampionship)) {
-            model.addAttribute("message", "更新成功!");
+            model.addAttribute("msg", "更新成功!");
         } else {
-            model.addAttribute("message", "更新失败!");
+            model.addAttribute("msg", "更新失败!");
             wait(1000);
             return "championships/memberChampionshipsList";
         }
+        model.addAttribute("method", "put");
         return "championships/memberChampionships";
     }
 
@@ -127,7 +132,7 @@ public class ChampionshipController {
         if (user.getRole().equals("admin")) {
             list = groupChampionshipService.selectNSearch(search);
         } else {
-            search.put("keywords", user.getUserID());
+            search.put("userID", user.getUserID());
             list = groupChampionshipService.selectNSearchForUser(search);
         }
         PageInfo<GroupChampionship> pageInfo = new PageInfo<>(list);
@@ -138,11 +143,15 @@ public class ChampionshipController {
 
     @PostMapping("/addGroupChampionship")
     public String addMemberChampionship(Model model, GroupChampionship groupChampionship) {
+        Subject currentUser = SecurityUtils.getSubject();
+        String userName = (String) currentUser.getPrincipal();
+        Users user = userService.selectUserByUsername(userName);
+        groupChampionship.setUserID(user.getUserID());
         Boolean addMemberChampionship = groupChampionshipService.addGroupChampionship(groupChampionship);
         if (addMemberChampionship) {
-            model.addAttribute("msg","上传成功！");
+            model.addAttribute("msg", "上传成功！");
         } else {
-            model.addAttribute("msg","上传失败！");
+            model.addAttribute("msg", "上传失败！");
         }
         return "championships/groupChampionships";
     }
@@ -172,24 +181,25 @@ public class ChampionshipController {
         }
     }
 
-    @GetMapping("/groupChampionshipEditPage/{ID}")
-    public String groupChampionshipEditPage(Model model, @PathVariable Integer ID) {
+    @GetMapping("/groupChampionshipEditPage")
+    public String groupChampionshipEditPage(Model model, Integer ID) {
         GroupChampionship groupChampionship = groupChampionshipService.getGroupChampionshipByID(ID);
         model.addAttribute("groupChampionship", groupChampionship);
         model.addAttribute("method", "put");
-        return "championships/memberChampionships";
+        return "championships/groupChampionships";
     }
 
-    @PutMapping("/groupChampionshipEdit")
+    @PutMapping("/addGroupChampionship")
     public String groupChampionshipEdit(Model model, GroupChampionship groupChampionship) throws InterruptedException {
         model.addAttribute("groupChampionship", groupChampionship);
         if (groupChampionshipService.updateGroupChampionship(groupChampionship)) {
-            model.addAttribute("message", "更新成功!");
+            model.addAttribute("msg", "更新成功!");
         } else {
-            model.addAttribute("message", "更新失败!");
+            model.addAttribute("msg", "更新失败!");
             wait(1000);
             return "championships/groupChampionshipsList";
         }
+        model.addAttribute("method", "put");
         return "championships/groupChampionships";
     }
 }

@@ -177,7 +177,7 @@
         DELETE
         FROM group_championship
         WHERE
-        <foreach collection="ID" item="ID" separator=" , " open=" ID in ( " close=" ) ">
+        <foreach collection="idList" item="ID" separator=" , " open=" ID in ( " close=" ) ">
             #{ID}
         </foreach>
     </delete>
@@ -191,7 +191,9 @@
     <select id="selectNSearch" resultType="com.phoenix.entity.MemberChampionship" resultMap="BaseResult">
         SELECT *
         FROM group_championship
-        WHERE (
+        WHERE
+            1 = 1
+            AND(
                   groupName LIKE '%${keywords}%' OR
                   teamLeaderName LIKE '%${keywords}' OR
                   teamLeaderPhone LIKE '%${keywords}%' OR
@@ -203,20 +205,22 @@
     <select id="selectNSearchForUser" resultType="com.phoenix.entity.MemberChampionship" resultMap="BaseResult">
         SELECT *
         FROM group_championship
-        WHERE (
+        WHERE
+            1 = 1
+            AND(
             groupName LIKE '%${keywords}%' OR
             teamLeaderName LIKE '%${keywords}' OR
             teamLeaderPhone LIKE '%${keywords}%' OR
             coachName LIKE '%${keywords}' OR
             coachPhone LIKE '%${keywords}%'
             )
-          AND userID = '%${userID}'
+          AND userID = '${userID}'
     </select>
 
     <select id="getGroupChampionshipByID" resultType="com.phoenix.entity.GroupChampionship">
         SELECT *
         FROM group_championship
-        WHERE ID = '%${ID}'
+        WHERE ID = #{ID}
     </select>
 
 </mapper>
