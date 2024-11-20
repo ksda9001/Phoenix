@@ -16,21 +16,21 @@ public class GroupChampionshipServiceImpl implements GroupChampionshipService {
 
     @Override
     public Boolean addGroupChampionship(GroupChampionship groupChampionship) {
-        return null;
+        return groupChampionshipMapper.addGroupChampionship(groupChampionship);
     }
 
     @Override
     public Boolean groupChampionshipDelete(List<String> idList) {
-        return null;
+        return groupChampionshipMapper.groupChampionshipDelete(idList);
     }
 
     @Override
     public Boolean groupChampionshipDeleteSingle(String id) {
-        return null;
+        return groupChampionshipMapper.groupChampionshipDeleteSingle(id);
     }
 
     @Override
     public List<GroupChampionship> selectNSearch(Map<String, Object> search) {
-        return List.of();
+        return groupChampionshipMapper.selectNSearch(search);
     }
 }

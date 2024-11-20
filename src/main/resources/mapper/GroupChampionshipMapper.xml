@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.phoenix.mapper.GroupChampionshipMapper">
+    <resultMap id="BaseResult" type="com.phoenix.entity.GroupChampionship">
+        <id property="ID" column="ID"/>
+        <result property="groupName" column="groupName"/>
+        <result property="teamLeaderName" column="teamLeaderName"/>
+        <result property="teamLeaderPhone" column="teamLeaderPhone"/>
+        <result property="coachName" column="coachName"/>
+        <result property="coachPhone" column="coachPhone"/>
+        <result property="athleteName" column="athleteName"/>
+        <result property="athleteSex" column="athleteSex"/>
+        <result property="athleteAge" column="athleteAge"/>
+        <result property="athleteIDCard" column="athleteIDCard"/>
+        <result property="athleteName2" column="athleteName2"/>
+        <result property="athleteSex2" column="athleteSex2"/>
+        <result property="athleteAge2" column="athleteAge2"/>
+        <result property="athleteIDCard2" column="athleteIDCard2"/>
+        <result property="athleteName3" column="athleteName3"/>
+        <result property="athleteSex3" column="athleteSex3"/>
+        <result property="athleteAge3" column="athleteAge3"/>
+        <result property="athleteIDCard3" column="athleteIDCard3"/>
+        <result property="athleteName4" column="athleteName4"/>
+        <result property="athleteSex4" column="athleteSex4"/>
+        <result property="athleteAge4" column="athleteAge4"/>
+        <result property="athleteIDCard4" column="athleteIDCard4"/>
+        <result property="athleteName5" column="athleteName5"/>
+        <result property="athleteSex5" column="athleteSex5"/>
+        <result property="athleteAge5" column="athleteAge5"/>
+        <result property="athleteIDCard5" column="athleteIDCard5"/>
+        <result property="athleteName6" column="athleteName6"/>
+        <result property="athleteSex6" column="athleteSex6"/>
+        <result property="athleteAge6" column="athleteAge6"/>
+        <result property="athleteIDCard6" column="athleteIDCard6"/>
+        <result property="athleteName7" column="athleteName7"/>
+        <result property="athleteSex7" column="athleteSex7"/>
+        <result property="athleteAge7" column="athleteAge7"/>
+        <result property="athleteIDCard7" column="athleteIDCard7"/>
+        <result property="athleteName8" column="athleteName8"/>
+        <result property="athleteSex8" column="athleteSex8"/>
+        <result property="athleteAge8" column="athleteAge8"/>
+        <result property="athleteIDCard8" column="athleteIDCard8"/>
+        <result property="athleteName9" column="athleteName9"/>
+        <result property="athleteSex9" column="athleteSex9"/>
+        <result property="athleteAge9" column="athleteAge9"/>
+        <result property="athleteIDCard9" column="athleteIDCard9"/>
+        <result property="athleteName10" column="athleteName10"/>
+        <result property="athleteSex10" column="athleteSex10"/>
+        <result property="athleteAge10" column="athleteAge10"/>
+        <result property="substituteName" column="substituteName"/>
+        <result property="substituteSex" column="substituteSex"/>
+        <result property="substituteAge" column="substituteAge"/>
+        <result property="substituteIDCard" column="substituteIDCard"/>
+        <result property="substituteName2" column="substituteName2"/>
+        <result property="substituteSex2" column="substituteSex2"/>
+        <result property="substituteAge2" column="substituteAge2"/>
+        <result property="substituteIDCard2" column="substituteIDCard2"/>
+        <result property="substituteName3" column="substituteName3"/>
+        <result property="substituteSex3" column="substituteSex3"/>
+        <result property="substituteAge3" column="substituteAge3"/>
+        <result property="substituteIDCard3" column="substituteIDCard3"/>
+        <result property="substituteName4" column="substituteName4"/>
+        <result property="substituteSex4" column="substituteSex4"/>
+        <result property="substituteAge4" column="substituteAge4"/>
+        <result property="substituteIDCard4" column="substituteIDCard4"/>
+    </resultMap>
+
+    <insert id="addGroupChampionship">
+        INSERT INTO group_championship (
+        groupName,
+        teamLeaderName,teamLeaderPhone,
+        coachName,coachPhone,
+        athleteName,athleteSex,athleteAge,athleteIDCard,
+        athleteName2,athleteSex2,athleteAge2,athleteIDCard2,
+        athleteName3,athleteSex3,athleteAge3,athleteIDCard3,
+        athleteName4,athleteSex4,athleteAge4,athleteIDCard4,
+        athleteName5,athleteSex5,athleteAge5,athleteIDCard5,
+        athleteName6,athleteSex6,athleteAge6,athleteIDCard6,
+        athleteName7,athleteSex7,athleteAge7,athleteIDCard7,
+        athleteName8,athleteSex8,athleteAge8,athleteIDCard8,
+        athleteName9,athleteSex9,athleteAge9,athleteIDCard9,
+        athleteName10,athleteSex10,athleteAge10,athleteIDCard10,
+        substituteName,substituteSex,substituteAge,substituteIDCard,
+        substituteName2,substituteSex2,substituteAge2,substituteIDCard2,
+        substituteName3,substituteSex3,substituteAge3,substituteIDCard3,
+        substituteName4,substituteSex4,substituteAge4,substituteIDCard4)
+        VALUES (
+            #{groupName},
+        #{teamLeaderName},#{teamLeaderPhone},
+        #{coachName},#{coachPhone},
+        #{athleteName},#{athleteSex},#{athleteAge},#{athleteIDCard},
+        #{athleteName2},#{athleteSex2},#{athleteAge2},#{athleteIDCard2},
+        #{athleteName3},#{athleteSex3},#{athleteAge3},#{athleteIDCard3},
+        #{athleteName4},#{athleteSex4},#{athleteAge4},#{athleteIDCard4},
+        #{athleteName5},#{athleteSex5},#{athleteAge5},#{athleteIDCard5},
+        #{athleteName6},#{athleteSex6},#{athleteAge6},#{athleteIDCard6},
+        #{athleteName7},#{athleteSex7},#{athleteAge7},#{athleteIDCard7},
+        #{athleteName8},#{athleteSex8},#{athleteAge8},#{athleteIDCard8},
+        #{athleteName9},#{athleteSex9},#{athleteAge9},#{athleteIDCard9},
+        #{athleteName10},#{athleteSex10},#{athleteAge10},#{athleteIDCard10},
+        #{substituteName},#{substituteSex},#{substituteAge},#{substituteIDCard},
+        #{substituteName2},#{substituteSex2},#{substituteAge2},#{substituteIDCard2},
+        #{substituteName3},#{substituteSex3},#{substituteAge3},#{substituteIDCard3},
+        #{substituteName4},#{substituteSex4},#{substituteAge4},#{substituteIDCard4}
+        )
+    </insert>
+
+    <delete id="groupChampionshipDelete">
+        DELETE
+        FROM group_championship
+        WHERE 
+        <foreach collection="ID" item="ID" separator=" , " open=" ID in ( " close=" ) ">
+            #{ID}
+        </foreach>
+    </delete>
+
+    <delete id="groupChampionshipDeleteSingle">
+        DELETE
+        FROM group_championship
+        WHERE ID = #{ID}
+    </delete>
+
+    <select id="selectNSearch" resultType="com.phoenix.entity.MemberChampionship" resultMap="BaseResult">
+        SELECT *
+        FROM group_championship
+        WHERE (
+            groupName LIKE '%${keywords}%' OR
+            teamLeaderName LIKE '%${keywords}'
+            teamLeaderPhone LIKE '%${keywords}%' OR
+            coachName LIKE '%${keywords}' OR
+            coachPhone LIKE '%${keywords}%'
+        )
+    </select>
+
+</mapper>

@@ -28,21 +28,21 @@
         <div class="row cl"></div>
         <div class="row cl"></div>
         <div class="row cl">
-            <input class="input-text" name="groupID" th:value="${groupMember.groupID}" type="hidden">
+            <input class="input-text" name="ID" th:value="${groupChampionship.ID}" type="hidden">
             <label class="form-label col-xs-4 col-sm-2">队名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgName" th:value="${groupMember.orgName}" type="text">
+                <input class="input-text" name="groupName" th:value="${groupChampionship.groupName}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">领队：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgLoc" th:value="${groupMember.orgLoc}" type="text">
+                <input class="input-text" name="teamLeaderName" th:value="${groupChampionship.teamLeaderName}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">电话：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgContact" th:value="${groupMember.orgContact}" type="text">
+                <input class="input-text" name="teamLeaderPhone" th:value="${groupChampionship.teamLeaderPhone}" type="text">
             </div>
         </div>
 
@@ -50,11 +50,11 @@
             <label class="form-label col-xs-4 col-sm-2">教练：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgPhone" th:value="${groupMember.orgPhone}" type="text">
+                <input class="input-text" name="coachName" th:value="${groupChampionship.coachName}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">电话：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgEmail" th:value="${groupMember.orgEmail}" type="text">
+                <input class="input-text" name="coachPhone" th:value="${groupChampionship.coachPhone}" type="text">
             </div>
         </div>
 
@@ -63,190 +63,190 @@
             <label class="form-label col-xs-4 col-sm-2">运动员1：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName" th:value="${groupChampionship.athleteName}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex" th:value="${groupChampionship.athleteSex}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge" th:value="${groupChampionship.athleteAge}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard" th:value="${groupChampionship.athleteIDCard}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员2：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName2" th:value="${groupChampionship.athleteName2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex2" th:value="${groupChampionship.athleteSex2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge2" th:value="${groupChampionship.athleteAge2}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard2" th:value="${groupChampionship.athleteIDCard2}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员3：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName3" th:value="${groupChampionship.athleteName3}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex3" th:value="${groupChampionship.athleteSex3}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge3" th:value="${groupChampionship.athleteAge3}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard3" th:value="${groupChampionship.athleteIDCard3}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员4：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName4" th:value="${groupChampionship.athleteName4}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex4" th:value="${groupChampionship.athleteSex4}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge4" th:value="${groupChampionship.athleteAge4}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard4" th:value="${groupChampionship.athleteIDCard4}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员5：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName5" th:value="${groupChampionship.athleteName5}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex5" th:value="${groupChampionship.athleteSex5}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge5" th:value="${groupChampionship.athleteAge5}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard5" th:value="${groupChampionship.athleteIDCard5}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员6：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName6" th:value="${groupChampionship.athleteName6}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex6" th:value="${groupChampionship.athleteSex6}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge6" th:value="${groupChampionship.athleteAge6}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard6" th:value="${groupChampionship.athleteIDCard6}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员7：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName7" th:value="${groupChampionship.athleteName7}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex7" th:value="${groupChampionship.athleteSex7}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge7" th:value="${groupChampionship.athleteAge7}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard7" th:value="${groupChampionship.athleteIDCard7}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员8：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName8" th:value="${groupChampionship.athleteName8}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex8" th:value="${groupChampionship.athleteSex8}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge8" th:value="${groupChampionship.athleteAge8}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard8" th:value="${groupChampionship.athleteIDCard8}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员9：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName9" th:value="${groupChampionship.athleteName9}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex9" th:value="${groupChampionship.athleteSex9}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge9" th:value="${groupChampionship.athleteAge9}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard9" th:value="${groupChampionship.athleteIDCard9}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员10：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteName10" th:value="${groupChampionship.athleteName10}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteSex10" th:value="${groupChampionship.athleteSex10}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteAge10" th:value="${groupChampionship.athleteAge10}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="athleteIDCard10" th:value="${groupChampionship.athleteIDCard10}" type="text">
             </div>
         </div>
 
@@ -255,76 +255,76 @@
             <label class="form-label col-xs-4 col-sm-2">替补1：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补2：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补3：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
         </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补4：</label>
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupMember.orgMail}" type="text">
+                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
             </div>
         </div>
         <div class="row cl">
