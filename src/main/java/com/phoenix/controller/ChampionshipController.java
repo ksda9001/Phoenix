@@ -26,6 +26,7 @@ public class ChampionshipController {
     @Autowired
     MemberChampionshipService memberChampionshipService;
 
+    //单项赛
     @GetMapping("/memberChampionshipList")
     public String memberChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
         //进行分页，提供关键字查询
@@ -40,7 +41,7 @@ public class ChampionshipController {
         model.addAttribute("keywords", keywords);
         return "events/eventsList";
     }
-    //单项赛
+
     @PostMapping("/addMemberChampionship")
     public ResponseData<String> addMemberChampionship(Model model, MemberChampionship memberChampionship){
         Boolean addMemberChampionship = memberChampionshipService.addMemberChampionship(memberChampionship);
@@ -50,6 +51,7 @@ public class ChampionshipController {
             return new ResponseData<>(500, "上传失败！", null);
         }
     }
+
     @DeleteMapping("/deleteMemberChampionship")
     @ResponseBody
     public ResponseData<String> deleteMemberChampionship(@RequestParam String ID) {
@@ -63,6 +65,7 @@ public class ChampionshipController {
             return new ResponseData<>(500, "删除失败！", null);
         }
     }
+
     @DeleteMapping("/delMC/{submitID}")
     @ResponseBody
     public ResponseData<String> delMC(@PathVariable String ID) {
@@ -74,6 +77,7 @@ public class ChampionshipController {
         }
     }
 
+   //团体赛
     @GetMapping("/groupChampionshipList")
     public String groupChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
         //进行分页，提供关键字查询
@@ -88,7 +92,7 @@ public class ChampionshipController {
         model.addAttribute("keywords", keywords);
         return "events/eventsList";
     }
-    //团体赛
+
     @PostMapping("/addGroupChampionship")
     public ResponseData<String> addMemberChampionship(Model model, GroupChampionship groupChampionship){
         Boolean addMemberChampionship = groupChampionshipService.addGroupChampionship(groupChampionship);
@@ -98,6 +102,7 @@ public class ChampionshipController {
             return new ResponseData<>(500, "上传失败！", null);
         }
     }
+
     @DeleteMapping("/deleteGroupChampionship")
     @ResponseBody
     public ResponseData<String> adminDel(@RequestParam String ID) {
@@ -111,6 +116,7 @@ public class ChampionshipController {
             return new ResponseData<>(500, "删除失败！", null);
         }
     }
+    
     @DeleteMapping("/delGC/{submitID}")
     @ResponseBody
     public ResponseData<String> delGC(@PathVariable String ID) {

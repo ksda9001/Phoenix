@@ -60,14 +60,14 @@
 <aside class="Hui-aside">
     <div class="menu_dropdown bk_2">
         <dl id="menu-member">
-            <dt><i class="Hui-iconfont">&#xe62c;</i> 会员信息<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            <dt><i class="Hui-iconfont">&#xe62c;</i> 个人会员<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
             </dt>
             <dd>
                 <ul>
-                    <li><a data-href="/memberInfo" data-title="会员信息登记"
+                    <li><a data-href="/memberInfo" data-title="个人会员登记"
                            target="mainContent"
                            th:href="@{/memberInfo}">个人会员登记</a></li>
-                    <li><a data-href="/info/groupInfo" data-title="编辑会员上报信息"
+                    <li><a data-href="/info/groupInfo" data-title="编辑个人会员登记"
                            target="mainContent"
                            th:href="@{/info/userMemberEdit}">编辑个人会员登记</a></li>
                 </ul>
@@ -84,6 +84,26 @@
                     <li><a data-href="/info/groupInfo" data-title="编辑团体会员登记"
                            target="mainContent"
                            th:href="@{/info/groupMemberEdit}">编辑团体会员登记</a></li>
+                </ul>
+            </dd>
+        </dl>
+        <dl id="menu-championship">
+            <dt><i class="Hui-iconfont">&#xe637;</i> 赛事报名<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            </dt>
+            <dd>
+                <ul>
+                    <li><a data-href="/memberChampionships" data-title="单项赛报名"
+                           target="mainContent"
+                           th:href="${'/memberChampionships'}">单项赛报名</a></li>
+                           <li><a data-href="/championship/memberChampionshipList" data-title="单项赛报名编辑"
+                            target="mainContent"
+                            th:href="${'/championship/memberChampionshipList'}">单项赛报名编辑</a></li>
+                    <li><a data-href="/groupChampionships" data-title="团体赛报名"
+                           target="mainContent"
+                           th:href="${'/groupChampionships'}">团体赛报名</a></li>
+                           <li><a data-href="/championship/groupChampionshipList" data-title="团体赛报名编辑"
+                            target="mainContent"
+                            th:href="${'/championship/groupChampionshipList'}">团体赛报名编辑</a></li>
                 </ul>
             </dd>
         </dl>
