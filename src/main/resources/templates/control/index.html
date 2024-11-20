@@ -22,13 +22,13 @@
     <script type="text/javascript" th:src="@{/lib/DD_belatedPNG_0.0.8a-min.js}"></script>
     <script>DD_belatedPNG.fix('*');</script>
     <![endif]-->
-    <title>羽毛球管理平台</title>
+    <title>西安市未央区羽毛球协会管理平台 管理端</title>
 </head>
 <body>
 <header class="navbar-wrapper">
     <div class="navbar navbar-fixed-top">
-        <div class="container-fluid cl"><a class="logo navbar-logo f-l mr-10 hidden-xs">羽毛球管理平台</a>
-            <a class="logo navbar-logo-m f-l mr-10 visible-xs">羽毛球管理平台</a>
+        <div class="container-fluid cl"><a class="logo navbar-logo f-l mr-10 hidden-xs">西安市未央区羽毛球协会管理平台 管理端</a>
+            <a class="logo navbar-logo-m f-l mr-10 visible-xs">西安市未央区羽毛球协会管理平台 管理端</a>
             <span class="logo navbar-slogan f-l mr-10 hidden-xs">v1.25.0</span>
             <a aria-hidden="false" class="nav-toggle Hui-iconfont visible-xs" href="javascript:;">&#xe667;</a>
             <nav class="nav navbar-nav navbar-userbar hidden-xs" id="Hui-userbar">
@@ -81,6 +81,20 @@
                            target="mainContent" th:href="@{/events/addEventsPage}">活动发布</a></li>
                     <li><a data-href="/events/eventsList" data-title="活动编辑" href="javascript:void(0)"
                            target="mainContent" th:href="@{/events/eventsList}">活动编辑</a></li>
+                </ul>
+            </dd>
+        </dl>
+        <dl id="menu-championship">
+            <dt><i class="Hui-iconfont">&#xe727;</i> 赛事报名<i class="Hui-iconfont menu_dropdown-arrow">&#xe6d5;</i>
+            </dt>
+            <dd>
+                <ul>
+                    <li><a data-href="/championship/memberChampionshipList" data-title="单项赛报名编辑"
+                           target="mainContent"
+                           th:href="${'/championship/memberChampionshipList'}">单项赛报名编辑</a></li>
+                    <li><a data-href="/championship/groupChampionshipList" data-title="团体赛报名编辑"
+                           target="mainContent"
+                           th:href="${'/championship/groupChampionshipList'}">团体赛报名编辑</a></li>
                 </ul>
             </dd>
         </dl>
