@@ -55,13 +55,14 @@ public class ChampionshipController {
     }
 
     @PostMapping("/addMemberChampionship")
-    public ResponseData<String> addMemberChampionship(Model model, MemberChampionship memberChampionship) {
+    public String addMemberChampionship(Model model, MemberChampionship memberChampionship) {
         Boolean addMemberChampionship = memberChampionshipService.addMemberChampionship(memberChampionship);
         if (addMemberChampionship) {
-            return new ResponseData<>(200, "上传成功！", null);
+            model.addAttribute("msg","上传成功！");
         } else {
-            return new ResponseData<>(500, "上传失败！", null);
+            model.addAttribute("msg","上传失败！");
         }
+        return "championships/memberChampionships";
     }
 
     @DeleteMapping("/deleteMemberChampionship")
@@ -136,13 +137,14 @@ public class ChampionshipController {
     }
 
     @PostMapping("/addGroupChampionship")
-    public ResponseData<String> addMemberChampionship(Model model, GroupChampionship groupChampionship) {
+    public String addMemberChampionship(Model model, GroupChampionship groupChampionship) {
         Boolean addMemberChampionship = groupChampionshipService.addGroupChampionship(groupChampionship);
         if (addMemberChampionship) {
-            return new ResponseData<>(200, "上传成功！", null);
+            model.addAttribute("msg","上传成功！");
         } else {
-            return new ResponseData<>(500, "上传失败！", null);
+            model.addAttribute("msg","上传失败！");
         }
+        return "championships/groupChampionships";
     }
 
     @DeleteMapping("/deleteGroupChampionship")

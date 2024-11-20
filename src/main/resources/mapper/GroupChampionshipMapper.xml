@@ -216,7 +216,7 @@
     <select id="getGroupChampionshipByID" resultType="com.phoenix.entity.GroupChampionship">
         SELECT *
         FROM group_championship
-        WHERE userID = '%${userID}'
+        WHERE ID = '%${ID}'
     </select>
 
 </mapper>

@@ -24,7 +24,9 @@
 </head>
 <body>
 <article class="page-container">
-    <form class="form form-horizontal" id="form-group-add" method="post" th:action="@{/championship/addGroupChampionship}">
+    <form class="form form-horizontal" id="form-group-add" method="post"
+          th:action="@{/championship/addGroupChampionship}">
+        <input name="_method" th:value="${method}" type="hidden"/>
         <div class="row cl"></div>
         <div class="row cl"></div>
         <div class="row cl">
@@ -34,297 +36,637 @@
                 <input class="input-text" name="groupName" th:value="${groupChampionship.groupName}" type="text">
             </div>
         </div>
+        <br>
+        <div class="line"></div>
+        <br>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">领队：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="teamLeaderName" th:value="${groupChampionship.teamLeaderName}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">电话：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="teamLeaderPhone" th:value="${groupChampionship.teamLeaderPhone}" type="text">
+                <input class="input-text" name="teamLeaderName" th:value="${groupChampionship.teamLeaderName}"
+                       type="text">
             </div>
         </div>
-
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">电话：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="teamLeaderPhone" th:value="${groupChampionship.teamLeaderPhone}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="line"></div>
+        <br>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">教练：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="coachName" th:value="${groupChampionship.coachName}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">电话：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="coachPhone" th:value="${groupChampionship.coachPhone}" type="text">
             </div>
         </div>
-
-        <label class="form-label col-xs-4 col-sm-2">运动员：</label>
+        <br>
+        <div class="line"></div>
+        <br>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">运动员：</label>
+        </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员1：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName" th:value="${groupChampionship.athleteName}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex" th:value="${groupChampionship.athleteSex}" type="text">
+                <div class="radio-box">
+                    <input id="msex-1" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '男' "
+                           type="radio"
+                           value="男">
+                    <label for="msex-1">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-2" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '女' "
+                           type="radio"
+                           value="女">
+                    <label for="msex-2">女</label>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge" th:value="${groupChampionship.athleteAge}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard" th:value="${groupChampionship.athleteIDCard}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard" th:value="${groupChampionship.athleteIDCard}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员2：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName2" th:value="${groupChampionship.athleteName2}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex2" th:value="${groupChampionship.athleteSex2}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-11" name="athleteSex" th:checked="${groupChampionship.athleteSex2} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-11">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-22" name="athleteSex" th:checked="${groupChampionship.athleteSex2} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-22">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge2" th:value="${groupChampionship.athleteAge2}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard2" th:value="${groupChampionship.athleteIDCard2}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard2" th:value="${groupChampionship.athleteIDCard2}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员3：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName3" th:value="${groupChampionship.athleteName3}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex3" th:value="${groupChampionship.athleteSex3}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-111" name="athleteSex" th:checked="${groupChampionship.athleteSex3} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-222" name="athleteSex" th:checked="${groupChampionship.athleteSex3} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge3" th:value="${groupChampionship.athleteAge3}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard3" th:value="${groupChampionship.athleteIDCard3}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard3" th:value="${groupChampionship.athleteIDCard3}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员4：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName4" th:value="${groupChampionship.athleteName4}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex4" th:value="${groupChampionship.athleteSex4}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-1111" name="athleteSex" th:checked="${groupChampionship.athleteSex4} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-1111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-2222" name="athleteSex" th:checked="${groupChampionship.athleteSex4} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-2222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge4" th:value="${groupChampionship.athleteAge4}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard4" th:value="${groupChampionship.athleteIDCard4}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard4" th:value="${groupChampionship.athleteIDCard4}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员5：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName5" th:value="${groupChampionship.athleteName5}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex5" th:value="${groupChampionship.athleteSex5}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-11111" name="athleteSex" th:checked="${groupChampionship.athleteSex5} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-11111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-22222" name="athleteSex" th:checked="${groupChampionship.athleteSex5} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-22222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge5" th:value="${groupChampionship.athleteAge5}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard5" th:value="${groupChampionship.athleteIDCard5}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard5" th:value="${groupChampionship.athleteIDCard5}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员6：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName6" th:value="${groupChampionship.athleteName6}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex6" th:value="${groupChampionship.athleteSex6}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-111111" name="athleteSex" th:checked="${groupChampionship.athleteSex6} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-111111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-222222" name="athleteSex" th:checked="${groupChampionship.athleteSex6} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-222222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge6" th:value="${groupChampionship.athleteAge6}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard6" th:value="${groupChampionship.athleteIDCard6}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard6" th:value="${groupChampionship.athleteIDCard6}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员7：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName7" th:value="${groupChampionship.athleteName7}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex7" th:value="${groupChampionship.athleteSex7}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-1111111" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex7} eq '男' " type="radio"
+                               value="男">
+                        <label for="msex-1111111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-2222222" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex7} eq '女' " type="radio"
+                               value="女">
+                        <label for="msex-2222222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge7" th:value="${groupChampionship.athleteAge7}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard7" th:value="${groupChampionship.athleteIDCard7}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard7" th:value="${groupChampionship.athleteIDCard7}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员8：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName8" th:value="${groupChampionship.athleteName8}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex8" th:value="${groupChampionship.athleteSex8}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-11111111" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex8} eq '男' " type="radio"
+                               value="男">
+                        <label for="msex-11111111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-22222222" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex8} eq '女' " type="radio"
+                               value="女">
+                        <label for="msex-22222222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge8" th:value="${groupChampionship.athleteAge8}" type="text">
             </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard8" th:value="${groupChampionship.athleteIDCard8}" type="text">
-            </div>
         </div>
         <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteIDCard8" th:value="${groupChampionship.athleteIDCard8}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">运动员9：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteName9" th:value="${groupChampionship.athleteName9}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex9" th:value="${groupChampionship.athleteSex9}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-1111111111" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex9} eq '男' " type="radio"
+                               value="男">
+                        <label for="msex-1111111111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-2222222222" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex9} eq '女' " type="radio"
+                               value="女">
+                        <label for="msex-2222222222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge9" th:value="${groupChampionship.athleteAge9}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard9" th:value="${groupChampionship.athleteIDCard9}" type="text">
+                <input class="input-text" name="athleteIDCard9" th:value="${groupChampionship.athleteIDCard9}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">运动员10：</label>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="athleteName10" th:value="${groupChampionship.athleteName10}"
+                       type="text">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-2">运动员10：</label>
-            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteName10" th:value="${groupChampionship.athleteName10}" type="text">
-            </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteSex10" th:value="${groupChampionship.athleteSex10}" type="text">
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-11111111111" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex10} eq '男' " type="radio"
+                               value="男">
+                        <label for="msex-11111111111">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-22222222222" name="athleteSex"
+                               th:checked="${groupChampionship.athleteSex10} eq '女' " type="radio"
+                               value="女">
+                        <label for="msex-22222222222">女</label>
+                    </div>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
                 <input class="input-text" name="athleteAge10" th:value="${groupChampionship.athleteAge10}" type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="athleteIDCard10" th:value="${groupChampionship.athleteIDCard10}" type="text">
+                <input class="input-text" name="athleteIDCard10" th:value="${groupChampionship.athleteIDCard10}"
+                       type="text">
             </div>
         </div>
-
-        <label class="form-label col-xs-4 col-sm-2">替补：</label>
+        <br>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">替补：</label>
+        </div>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补1：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">性别：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <input class="input-text" name="substituteName" th:value="${groupChampionship.substituteName}"
+                       type="text">
             </div>
         </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">性别：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <div class="radio-box">
+                    <input id="msex-111111111111" name="substituteSex"
+                           th:checked="${groupChampionship.substituteSex} eq '男' " type="radio"
+                           value="男">
+                    <label for="msex-111111111111">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-222222222222" name="substituteSex"
+                           th:checked="${groupChampionship.substituteSex} eq '女' " type="radio"
+                           value="女">
+                    <label for="msex-222222222222">女</label>
+                </div>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteAge" th:value="${groupChampionship.substituteAge}"
+                       type="text">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteIDCard" th:value="${groupChampionship.substituteIDCard}"
+                       type="text">
+            </div>
+        </div>
+        <br>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补2：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">性别：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <input class="input-text" name="substituteName2" th:value="${groupChampionship.substituteName2}"
+                       type="text">
             </div>
         </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">性别：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <div class="radio-box">
+                    <input id="msex-1111111111111" name="substituteSex2"
+                           th:checked="${groupChampionship.substituteSex2} eq '男' " type="radio"
+                           value="男">
+                    <label for="msex-111111111111">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-2222222222222" name="substituteSex2"
+                           th:checked="${groupChampionship.substituteSex2} eq '女' " type="radio"
+                           value="女">
+                    <label for="msex-222222222222">女</label>
+                </div>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteAge2" th:value="${groupChampionship.substituteAge2}"
+                       type="text">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteIDCard2" th:value="${groupChampionship.substituteIDCard2}"
+                       type="text">
+            </div>
+        </div>
+        <br>
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">替补3：</label>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">姓名：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">性别：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
-            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <input class="input-text" name="substituteName3" th:value="${groupChampionship.substituteName3}"
+                       type="text">
             </div>
         </div>
         <div class="row cl">
-            <label class="form-label col-xs-4 col-sm-2">替补4：</label>
-            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
-            <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
-            </div>
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <div class="radio-box">
+                    <input id="msex-11111111111111" name="substituteSex3"
+                           th:checked="${groupChampionship.substituteSex3} eq '男' " type="radio"
+                           value="男">
+                    <label for="msex-1111111111111">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-22222222222222" name="substituteSex3"
+                           th:checked="${groupChampionship.substituteSex3} eq '女' " type="radio"
+                           value="女">
+                    <label for="msex-2222222222222">女</label>
+                </div>
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">年龄：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <input class="input-text" name="substituteAge3" th:value="${groupChampionship.substituteAge3}"
+                       type="text">
             </div>
+        </div>
+        <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">身份证：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <input class="input-text" name="orgMail" th:value="${groupChampionship.orgMail}" type="text">
+                <input class="input-text" name="substituteIDCard3" th:value="${groupChampionship.substituteIDCard3}"
+                       type="text">
+            </div>
+        </div>
+        <br>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">替补4：</label>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">姓名：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteName4" th:value="${groupChampionship.substituteName4}"
+                       type="text">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">性别：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <div class="radio-box">
+                    <input id="msex-111111111111111" name="substituteSex4"
+                           th:checked="${groupChampionship.substituteSex4} eq '男' " type="radio"
+                           value="男">
+                    <label for="msex-11111111111111">男</label>
+                </div>
+                <div class="radio-box">
+                    <input id="msex-222222222222222" name="substituteSex4"
+                           th:checked="${groupChampionship.substituteSex4} eq '女' " type="radio"
+                           value="女">
+                    <label for="msex-22222222222222">女</label>
+                </div>
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">年龄：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteAge4" th:value="${groupChampionship.substituteAge4}"
+                       type="text">
+            </div>
+        </div>
+        <div class="row cl">
+            <label class="form-label col-xs-4 col-sm-2">身份证：</label>
+            <div class="formControls col-xs-8 col-sm-9">
+                <input class="input-text" name="substituteIDCard4" th:value="${groupChampionship.substituteIDCard4}"
+                       type="text">
             </div>
         </div>
         <div class="row cl">
