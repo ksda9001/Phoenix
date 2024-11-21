@@ -8,10 +8,7 @@ import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
@@ -68,25 +65,16 @@ public class ExcelUtil {
             row.createCell(4).setCellValue(memberChampionship.getGroupPlayerAge2());
             row.createCell(5).setCellValue(memberChampionship.getGroupPlayerRole2());
 
-
-            ServletOutputStream outputStream = null;
+            response.reset();
+            response.setCharacterEncoding("UTF-8");
+            response.setContentType("application/octet-stream"); // 改成输出excel文件
+            response.setHeader("Content-disposition", "attachment; filename=" + URLEncoder.encode(memberChampionship.getSinglePlayerName() + "单项赛.xlsx", "UTF-8"));
             try {
-                outputStream = response.getOutputStream();
-                response.setCharacterEncoding("UTF-8");
-                response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-                response.setHeader("Pragma", "No-cache");
-                response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(memberChampionship.getSinglePlayerName() + "单项赛.xlsx", StandardCharsets.UTF_8));
-                workbook.write(outputStream);
-                outputStream.flush();
+                ServletOutputStream out = response.getOutputStream();
+                workbook.write(out);
+                out.flush();
             } catch (IOException e) {
-            } finally {
-                if (outputStream != null) {
-                    try {
-                        outputStream.close();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
-                }
+                e.printStackTrace();
             }
         }
     }
@@ -176,43 +164,18 @@ public class ExcelUtil {
             row.createCell(2).setCellValue(groupChampionship.getAthleteSex10());
             row.createCell(3).setCellValue(groupChampionship.getAthleteAge10());
             row.createCell(4).setCellValue(groupChampionship.getAthleteIDCard10());
-// 设置Excel文件路径
-            File file = new File("C:\\Users\\ksda9\\Downloads");
 
+            response.reset();
+            response.setCharacterEncoding("UTF-8");
+            response.setContentType("application/octet-stream"); // 改成输出excel文件
+            response.setHeader("Content-disposition", "attachment; filename=" + URLEncoder.encode(groupChampionship.getGroupName() + "团体赛.xlsx", "UTF-8"));
             try {
-                // 创建指向该路径的输出流
-                FileOutputStream stream = new FileOutputStream(file);
-
-                // 将数据导出到Excel表格
-                workbook.write(stream);
-
-                // 关闭输出流
-                stream.close();
-            } catch (FileNotFoundException e) {
-                e.printStackTrace();
+                ServletOutputStream out = response.getOutputStream();
+                workbook.write(out);
+                out.flush();
             } catch (IOException e) {
                 e.printStackTrace();
             }
         }
-
-//            ServletOutputStream outputStream = null;
-//            try {
-//                outputStream = response.getOutputStream();
-//                response.setCharacterEncoding("UTF-8");
-//                response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-//                response.setHeader("Pragma", "No-cache");
-//                response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(groupChampionship.getGroupName() + "团体赛.xlsx", StandardCharsets.UTF_8));
-//                workbook.write(outputStream);
-//                outputStream.flush();
-//            } catch (IOException e) {
-//            } finally {
-//                if (outputStream != null) {
-//                    try {
-//                        outputStream.close();
-//                    } catch (IOException e) {
-//                        e.printStackTrace();
-//                    }
-//                }
-//            }
     }
 }
