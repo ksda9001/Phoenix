@@ -6,13 +6,19 @@ import com.phoenix.entity.*;
 import com.phoenix.service.GroupChampionshipService;
 import com.phoenix.service.MemberChampionshipService;
 import com.phoenix.service.UserService;
+import com.phoenix.util.ExcelUtil;
+import jakarta.servlet.http.HttpServletResponse;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.subject.Subject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
+import java.io.IOException;
+import java.io.UnsupportedEncodingException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -116,6 +122,21 @@ public class ChampionshipController {
         return "championships/memberChampionships";
     }
 
+    @RequestMapping("/exportMemberChampionship/{ID}")
+    @ResponseBody
+    public void exportMemberChampionship(@PathVariable Integer ID) throws IOException {
+        ServletRequestAttributes attr = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        HttpServletResponse response = null;
+        if (attr != null) {
+            response = attr.getResponse();
+        }
+        MemberChampionship memberChampionship = memberChampionshipService.getMemberChampionshipByID(ID);
+        ExcelUtil excelUtil = new ExcelUtil();
+        if (response != null) {
+            excelUtil.exportForMember(response, memberChampionship);
+        }
+    }
+
     //团体赛
     @GetMapping("/groupChampionshipList")
     public String groupChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
@@ -201,5 +222,20 @@ public class ChampionshipController {
         }
         model.addAttribute("method", "put");
         return "championships/groupChampionships";
+    }
+
+    @RequestMapping("/exportGroupChampionship/{ID}")
+    @ResponseBody
+    public void exportGroupChampionship(@PathVariable Integer ID) throws IOException {
+        ServletRequestAttributes attr = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        HttpServletResponse response = null;
+        if (attr != null) {
+            response = attr.getResponse();
+        }
+        GroupChampionship groupChampionship = groupChampionshipService.getGroupChampionshipByID(ID);
+        ExcelUtil excelUtil = new ExcelUtil();
+        if (response != null) {
+            excelUtil.exportForGroup(response, groupChampionship);
+        }
     }
 }

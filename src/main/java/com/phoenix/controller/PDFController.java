@@ -117,7 +117,9 @@ public class PDFController {
         HttpServletResponse response = attr.getResponse();
         GroupMember groupMember = groupMemberService.selectGroupByID(groupID);
         PDFController pdfController = new PDFController();
-        pdfController.exportGroup(response, groupMember);
+        if (response != null) {
+            pdfController.exportGroup(response, groupMember);
+        }
     }
 
     @RequestMapping("/exportAllMember")

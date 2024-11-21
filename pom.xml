@@ -26,6 +26,7 @@
         <pdf.version>5.5.13.4</pdf.version>
         <pdfont.version>5.2.0</pdfont.version>
         <markdown.version>0.24.0</markdown.version>
+        <poi.version>5.3.0</poi.version>
     </properties>
 
     <dependencies>
@@ -75,6 +76,19 @@
             <artifactId>itext-asian</artifactId>
             <version>${pdfont.version}</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+        <!-- https://mvnrepository.com/artifact/org.apache.poi/poi-ooxml -->
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi-ooxml</artifactId>
+            <version>${poi.version}</version>
+        </dependency>
+
         <!-- pagehelper分页依赖 -->
         <dependency>
             <groupId>com.github.pagehelper</groupId>
