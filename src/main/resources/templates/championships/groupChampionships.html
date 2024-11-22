@@ -92,17 +92,19 @@
         <div class="row cl">
             <label class="form-label col-xs-4 col-sm-2">性别：</label>
             <div class="formControls col-xs-8 col-sm-9">
-                <div class="radio-box">
-                    <input id="msex-1" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '男' "
-                           type="radio"
-                           value="男">
-                    <label for="msex-1">男</label>
-                </div>
-                <div class="radio-box">
-                    <input id="msex-2" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '女' "
-                           type="radio"
-                           value="女">
-                    <label for="msex-2">女</label>
+                <div class="formControls col-xs-8 col-sm-9">
+                    <div class="radio-box">
+                        <input id="msex-1" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '男' "
+                               type="radio"
+                               value="男">
+                        <label for="msex-1">男</label>
+                    </div>
+                    <div class="radio-box">
+                        <input id="msex-2" name="athleteSex" th:checked="${groupChampionship.athleteSex} eq '女' "
+                               type="radio"
+                               value="女">
+                        <label for="msex-2">女</label>
+                    </div>
                 </div>
             </div>
         </div>
@@ -302,13 +304,15 @@
             <div class="formControls col-xs-8 col-sm-9">
                 <div class="formControls col-xs-8 col-sm-9">
                     <div class="radio-box">
-                        <input id="msex-111111" name="athleteSex6" th:checked="${groupChampionship.athleteSex6} eq '男' "
+                        <input id="msex-111111" name="athleteSex6"
+                               th:checked="${groupChampionship.athleteSex6} eq '男' "
                                type="radio"
                                value="男">
                         <label for="msex-111111">男</label>
                     </div>
                     <div class="radio-box">
-                        <input id="msex-222222" name="athleteSex6" th:checked="${groupChampionship.athleteSex6} eq '女' "
+                        <input id="msex-222222" name="athleteSex6"
+                               th:checked="${groupChampionship.athleteSex6} eq '女' "
                                type="radio"
                                value="女">
                         <label for="msex-222222">女</label>
