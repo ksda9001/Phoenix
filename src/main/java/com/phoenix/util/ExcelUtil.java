@@ -113,7 +113,7 @@ public class ExcelUtil {
             row.createCell(1).setCellValue("姓名");
             row.createCell(2).setCellValue("性别");
             row.createCell(3).setCellValue("年龄");
-            row.createCell(3).setCellValue("身份证");
+            row.createCell(4).setCellValue("身份证");
             row = sheet.createRow(6);
             row.createCell(1).setCellValue(groupChampionship.getAthleteName());
             row.createCell(2).setCellValue(groupChampionship.getAthleteSex());
