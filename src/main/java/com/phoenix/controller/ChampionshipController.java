@@ -36,16 +36,16 @@ public class ChampionshipController {
 
     //单项赛
     @GetMapping("/memberChampionshipList")
-    public String memberChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    public String memberChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "5") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
-        PageHelper.startPage(pageNum, pageSize);
         //使用PageHelper包装数据
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
+        PageHelper.startPage(pageNum, pageSize);
         List<MemberChampionship> list;
         if (user.getRole().equals("admin")) {
             list = memberChampionshipService.selectNSearch(search);
@@ -139,16 +139,16 @@ public class ChampionshipController {
 
     //团体赛
     @GetMapping("/groupChampionshipList")
-    public String groupChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    public String groupChampionshipList(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "5") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
-        PageHelper.startPage(pageNum, pageSize);
-        //使用PageHelper包装数据
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
+        PageHelper.startPage(pageNum, pageSize);
+        //使用PageHelper包装数据
         List<GroupChampionship> list;
         if (user.getRole().equals("admin")) {
             list = groupChampionshipService.selectNSearch(search);

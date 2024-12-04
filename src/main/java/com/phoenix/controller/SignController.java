@@ -38,17 +38,17 @@ public class SignController {
     UserService userService;
 
     @GetMapping("/signListForGroup")
-    public String signListForGroup(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    public String signListForGroup(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "5") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
-        PageHelper.startPage(pageNum, pageSize);
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
         model.addAttribute("signsTitle", "团体会员活动报名");
         search.put("type", "1");
+        PageHelper.startPage(pageNum, pageSize);
         List<Events> list = signService.selectNSearch(search, user.getUserID());
 
         //使用PageHelper包装数据
@@ -59,17 +59,17 @@ public class SignController {
     }
 
     @GetMapping("/signListForMember")
-    public String signListForMember(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "10") Integer pageSize) {
+    public String signListForMember(Model model, @RequestParam(value = "keywords", defaultValue = "") String keywords, @RequestParam(value = "pageNum", defaultValue = "1") Integer pageNum, @RequestParam(value = "pageSize", defaultValue = "5") Integer pageSize) {
         //进行分页，提供关键字查询
         //pageSize为分页的行数
         Map<String, Object> search = new HashMap<>();
         search.put("keywords", keywords);
-        PageHelper.startPage(pageNum, pageSize);
         Subject currentUser = SecurityUtils.getSubject();
         String userName = (String) currentUser.getPrincipal();
         Users user = userService.selectUserByUsername(userName);
         model.addAttribute("signsTitle", "会员活动报名");
         search.put("type", "2");
+        PageHelper.startPage(pageNum, pageSize);
         List<Events> list = signService.selectNSearch(search, user.getUserID());
 
         //使用PageHelper包装数据
