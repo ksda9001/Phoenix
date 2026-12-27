@@ -4,6 +4,17 @@
 
 A Spring Boot web management system covering event registration, individual and team member records, awards, and administrative approval. The Maven POM identifies the current repository version as 1.25.0.
 
+## First walkthrough: event creation and registration
+
+This is for event/competition administration, not a generic CMS. A local practice workflow would be:
+
+1. With an isolated test database and test identities, open the configured local service; CommonController provides homepage, login, and registration routes.
+2. Create an invented event, such as Test Event A, in the admin side and confirm it appears in the event list.
+3. Use a test member account to complete individual/team details and try registration; inspect the registration and approval record in administration.
+4. Inspect individual/team award records and check whether the relevant export module generates the expected file. Use no real personal information.
+
+Database settings come from spring.datasource.druid.* in application.properties; server.port specifies the listening port. Do not reuse historical credentials. A connection failure calls for checking the isolated database. Missing-table/column errors require a complete schema matching the Mappers. The repo does not establish a verified one-click database initializer or seed script.
+
 ## Modules
 
 | Module | Purpose |
